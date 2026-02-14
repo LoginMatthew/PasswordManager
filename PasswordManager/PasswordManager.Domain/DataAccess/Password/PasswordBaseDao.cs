@@ -32,7 +32,7 @@ namespace PasswordManager.Domain.DataAccess.Password
 
         public virtual async Task<IEnumerable<T>> GetAllItem(SettingModel setting)
         {
-            return await getAllItemCommand.Excute(setting);
+            return await getAllItemCommand.Execute(setting);
         }
         public virtual async Task<SettingModel> AddItem(T item, SettingModel setting)
         {

@@ -1,7 +1,11 @@
 ﻿using PasswordManager.Commands;
+using PasswordManager.Commands.UpdateCommands;
 using PasswordManager.Domain.Models;
+using PasswordManager.Services;
 using PasswordManager.Stores;
+using PasswordManager.ViewModels.PopUpViewModels;
 using System.Collections.ObjectModel;
+using System.Security.Policy;
 using System.Windows.Input;
 
 namespace PasswordManager.ViewModels
@@ -9,10 +13,21 @@ namespace PasswordManager.ViewModels
     public class SettingViewModel : ViewModelBase
     { 
         //Fields
-        public SettingDataStore SettingDataStore;
-
-
+        private readonly SettingDataStore settingDataStore;
+        private string selectedSourceFileType;
+        private string sourceFileName;
+        private string selectedSourceEncrpytionType;
+        private string symetricKey;
+        private string encryptionKey;
+        private string messageText;
         private bool embededDataSetting;
+        private string exportPath;
+        private string importPath;
+        private bool useEncryption;
+        private bool useUniqueSymetricKey;
+        
+        private string selectedTheme;
+
         public bool EmbededDataSetting
         {
             get => embededDataSetting;
@@ -22,8 +37,6 @@ namespace PasswordManager.ViewModels
                 OnPropertyChanged(nameof(EmbededDataSetting));
             }            
         }
-
-        private bool useUniqueSymetricKey;
 
         public bool UseUniqueSymetricKey
         {
@@ -35,8 +48,6 @@ namespace PasswordManager.ViewModels
             }
         }
 
-        private bool useEncryption;
-
         public bool UseEncryption
         {
             get => useEncryption;
@@ -46,10 +57,7 @@ namespace PasswordManager.ViewModels
                 OnPropertyChanged(nameof(UseEncryption));
             }
         }
-
-        #region FileType
-
-        private string selectedSourceFileType;
+                
         public string SelectedSourceFileType
         {
             get => selectedSourceFileType;
@@ -59,9 +67,7 @@ namespace PasswordManager.ViewModels
                 OnPropertyChanged(nameof(SelectedSourceFileType));
             }
         }
-
-
-        private string sourceFileName;
+                
         public string SourceFileName
         { 
             get => sourceFileName;
@@ -74,15 +80,9 @@ namespace PasswordManager.ViewModels
 
         public ObservableCollection<string> FileTypeList
         {
-            get => SettingDataStore.FileTypeList;
-            set => SettingDataStore.FileTypeList = value;
+            get => settingDataStore.FileTypeList;
+            set => settingDataStore.FileTypeList = value;
         }
-
-        #endregion
-
-        #region Encryption Type
-
-        private string selectedSourceEncrpytionType;
 
         public string SelectedSourceEncrpytionType
         {
@@ -94,8 +94,6 @@ namespace PasswordManager.ViewModels
             }
         }
 
-        private string symetricKey;
-
         public string SymetricKey
         {
             get => symetricKey;
@@ -106,7 +104,6 @@ namespace PasswordManager.ViewModels
             }
         }
 
-        private string encryptionKey;
         public string EncryptionKey
         {
             get => encryptionKey;
@@ -119,12 +116,10 @@ namespace PasswordManager.ViewModels
 
         public ObservableCollection<string> EncyptionDataList
         {
-            get => SettingDataStore.EncyptionDataList;
-            set => SettingDataStore.EncyptionDataList = value;
+            get => settingDataStore.EncyptionDataList;
+            set => settingDataStore.EncyptionDataList = value;
         }
-        #endregion
-
-        private string messageText;
+        
         public string MessageText
         {
             get => messageText;
@@ -136,26 +131,99 @@ namespace PasswordManager.ViewModels
             }
         }
 
-        public ICommand ApplyCommand { get; }
-
-        public SettingViewModel(SettingDataStore settingDataStore, PasswordListStore passwordListStore)
+        public string ExportPath
         {
-            this.SettingDataStore = settingDataStore;
+            get => exportPath;
+            set
+            {
+                exportPath = value;
+                OnPropertyChanged(nameof(ExportPath));
+                OnPropertyChanged(nameof(CanExportCommand));
+            }
+        }
+
+        public string ImportPath
+        {
+            get => importPath;
+            set
+            {
+                importPath = value;
+                OnPropertyChanged(nameof(ImportPath));
+                OnPropertyChanged(nameof(CanImportCommand));
+            }
+        }
+
+        public ObservableCollection<string> Themes
+        {
+            get => settingDataStore.Themes;
+            set => settingDataStore.Themes = value;
+        }
+
+        public string SelectedTheme
+        {
+            get => selectedTheme;
+            set
+            {
+                selectedTheme = value;
+                OnPropertyChanged(nameof(SelectedTheme));
+            }
+        }
+
+        public object ContentViewModel { get; } = new DummyContentViewModel();
+
+        //Commands
+        public ICommand ApplyCommand { get; }
+        public ICommand ExportCommand { get; }
+        public ICommand ImportCommand { get; }
+
+        public ICommand SearchCommand => new RelayCommand(_ => { }, _ => false);
+        public ICommand AddSiteCommand => new RelayCommand(_ => { }, _ => false);
+        public ICommand ReloadCommand => new RelayCommand(_ => { }, _ => false);
+
+
+        public SettingViewModel(SettingDataStore settingDataStore,
+            PasswordListStore passwordListStore,
+            INavigationService closeNavigationService,
+            ModalNavigationStore modalNavigationStore)
+        {
+            this.settingDataStore = settingDataStore;
             this.ApplyCommand = new ApplySettingChangeAsyncCommand(this, settingDataStore, passwordListStore);
+            this.ExportCommand = new ExportDataCommand(this, settingDataStore, passwordListStore);
 
-            this.SourceFileName = SettingDataStore.Setting.SourceSettingDataModel.FileName;
-            this.SelectedSourceFileType = SettingDataStore.Setting.SourceSettingDataModel.SelectedFileType;
-            this.EmbededDataSetting = SettingDataStore.Setting.UseEmbeddedDefaultDataSetting;
-            this.UseEncryption = SettingDataStore.Setting.UseEncryption;
-            this.SelectedSourceEncrpytionType = SettingDataStore.Setting.SourceSettingDataModel.SelectedEncryptionType;
-            this.SymetricKey = SettingDataStore.Setting.SourceSettingDataModel.SymetricKey;
+            var conformation = new ConformationViewModel("Import", "Do you really want to import Data? All current password(s) and setting will be overwritten!!");
+            conformation.SetCommands(new ImportDataCommand(this, settingDataStore, passwordListStore, closeNavigationService), new NavigateCommand(closeNavigationService));
+            NavigationModalService<ConformationViewModel> conformationImportService = new NavigationModalService<ConformationViewModel>(modalNavigationStore, () => conformation);
+            this.ImportCommand = new NavigateCommand(conformationImportService);
+            
 
-            this.SettingDataStore.SettingModelUpdatedAction += UpdateSettingViewDueToModicationInSettingFile;
+            this.SourceFileName = settingDataStore.Setting.SourceSettingDataModel.FileName;
+            this.SelectedSourceFileType = settingDataStore.Setting.SourceSettingDataModel.SelectedFileType;
+            this.EmbededDataSetting = settingDataStore.Setting.UseEmbeddedDefaultDataSetting;
+            this.UseEncryption = settingDataStore.Setting.UseEncryption;
+            this.SelectedSourceEncrpytionType = settingDataStore.Setting.SourceSettingDataModel.SelectedEncryptionType;
+            this.SymetricKey = settingDataStore.Setting.SourceSettingDataModel.SymetricKey;
+            this.selectedTheme = settingDataStore.Setting.Theme;
+
+            this.settingDataStore.SettingModelUpdatedAction += UpdateSettingViewDueToModicationInSettingFile;
+
         }
 
         private  void UpdateSettingViewDueToModicationInSettingFile(SettingModel setting)
         {
-            this.SymetricKey = this.SettingDataStore.Setting.SourceSettingDataModel.SymetricKey;
+            this.SymetricKey = this.settingDataStore.Setting.SourceSettingDataModel.SymetricKey;
+        }
+
+        public bool CanImportCommand => !string.IsNullOrEmpty(ImportPath);
+        public bool CanExportCommand => !string.IsNullOrEmpty(ExportPath);
+
+        //Unsubsribe from the event
+        //Avoid memory lake
+        public override void Dispose()
+        {
+            this.settingDataStore.SettingModelUpdatedAction -= UpdateSettingViewDueToModicationInSettingFile;
+
+            //Just call the base in any case
+            base.Dispose();
         }
     }
 }

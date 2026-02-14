@@ -1,4 +1,7 @@
-﻿using PasswordManager.Stores;
+﻿using PasswordManager.Commands;
+using PasswordManager.Stores;
+using PasswordManager.ViewModels.Interfaces;
+using System.Windows.Input;
 
 namespace PasswordManager.ViewModels
 {
@@ -15,6 +18,21 @@ namespace PasswordManager.ViewModels
         public bool IsModalOpen => _modalNavigationStore.IsModalOpen;
         public int ActualWindowHeight => _modalNavigationStore.ActualWindowHeight;
         public int ActualWindowWidth => _modalNavigationStore.ActualWindowWidth;
+
+        public ICommand CancelCommand
+        {
+            get
+            {
+                if (IsModalOpen && CurrentChildModalViewModel is ViewModelBase modalVm)
+                    return modalVm.CancelCommand;
+
+                if (CurrentChildViewModel is ViewModelBase vm)
+                    return vm.CancelCommand;
+
+                return new RelayCommand(_ => { }, _ => false);
+            }
+        }
+
         public bool IsViewVisible
         {
             get => isViewVisible;
@@ -37,12 +55,14 @@ namespace PasswordManager.ViewModels
         private void OnCurrentViewModelChanged()
         {
             OnPropertyChanged("CurrentChildViewModel");
+            OnPropertyChanged("CancelCommand");
         }
 
         private void OnCurrentModalViewModelChanged()
         {
             OnPropertyChanged("CurrentChildModalViewModel");
             OnPropertyChanged("IsModalOpen");
+            OnPropertyChanged("CancelCommand");
         }
 
         public override void Dispose()

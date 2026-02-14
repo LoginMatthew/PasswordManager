@@ -11,5 +11,10 @@ namespace PasswordManager.Views.PasswordView.Components
         {
             InitializeComponent();
         }
+
+        private void PasswordDetailFormView_Loaded(object sender, System.Windows.RoutedEventArgs e)
+        {
+
+        }
     }
 }

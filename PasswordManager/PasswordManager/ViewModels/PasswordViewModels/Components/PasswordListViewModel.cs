@@ -1,11 +1,12 @@
-﻿using PasswordManager.Domain.Models;
-using PasswordManager.Services;
-using System.Collections.ObjectModel;
-using System.Windows.Input;
-using PasswordManager.Stores;
-using System.Collections.Specialized;
+﻿using Microsoft.Windows.Themes;
 using PasswordManager.Commands;
-using Microsoft.Windows.Themes;
+using PasswordManager.Domain.Models;
+using PasswordManager.Services;
+using PasswordManager.Stores;
+using System.Collections.ObjectModel;
+using System.Collections.Specialized;
+using System.DirectoryServices;
+using System.Windows.Input;
 
 namespace PasswordManager.ViewModels.PasswordViewModels.Components
 {
@@ -17,6 +18,9 @@ namespace PasswordManager.ViewModels.PasswordViewModels.Components
         private readonly ModalNavigationStore modalNavigationStore;
         private readonly INavigationService closeNavigationService;
         private bool isShowPassword;
+        private Dictionary<string, bool> sortDirections = new Dictionary<string, bool>();
+        public event Action PasswordListCollectionChanged;
+
         public void ChangePassword(bool isShowPassword)
         {
             this.isShowPassword = isShowPassword;
@@ -32,6 +36,8 @@ namespace PasswordManager.ViewModels.PasswordViewModels.Components
 
         public bool HasSelectedPassword => SelectedPasswordListItemViewModel != null;
         public ICommand LoadPasswordCommand { get; }
+        public ICommand SortCommand { get; }
+
 
         public PasswordListItemViewModel SelectedPasswordListItemViewModel
         {
@@ -43,15 +49,17 @@ namespace PasswordManager.ViewModels.PasswordViewModels.Components
             }
         }
 
-        public IEnumerable<PasswordListItemViewModel> PasswordListItems
+        public ObservableCollection<PasswordListItemViewModel> PasswordListItems
         {
             get => passwordListItems;
             set
             {
-                passwordListItems = (ObservableCollection<PasswordListItemViewModel>)value;
+                passwordListItems = value;
+                PasswordListCollectionChanged?.Invoke();
                 OnPropertyChanged(nameof(PasswordListItems));
             }
         }
+
 
         public PasswordListViewModel(PasswordListStore passwordListStore,
             ModalNavigationStore modalNavigationStore,
@@ -63,6 +71,8 @@ namespace PasswordManager.ViewModels.PasswordViewModels.Components
             this.passwordListItems = new ObservableCollection<PasswordListItemViewModel>();
 
             this.LoadPasswordCommand = new LoadPasswordViewModelCommand(passwordListStore, this);
+
+            SortCommand = new RelayCommand(SortList);
 
             passwordListStore.PasswordAdded += AddedItemList;
             passwordListStore.PasswordsLoaded += LoadedPasswordListItemViewModelList;
@@ -138,7 +148,63 @@ namespace PasswordManager.ViewModels.PasswordViewModels.Components
             passwordListItems.Clear();
             foreach (PasswordModel item in passwordListStore.Passwords.OrderBy(x => x.Site).ToList())
                 passwordListItems.Add(CreatePasswordListItemViewModel(item));
+            PasswordListCollectionChanged?.Invoke();
         }
+
+        private void SortList(object parameter)
+        {
+            string sortBy = parameter as string;
+            if (string.IsNullOrEmpty(sortBy))
+                return;
+
+            if (!sortDirections.ContainsKey(sortBy))
+                sortDirections[sortBy] = true;
+
+            bool ascending = sortDirections[sortBy];
+
+            IEnumerable<PasswordListItemViewModel> sorted;
+
+            switch (sortBy)
+            {
+                case "Site":
+                    sorted = ascending
+                        ? passwordListItems.OrderBy(x => x.PasswordModel.Site)
+                        : passwordListItems.OrderByDescending(x => x.PasswordModel.Site);
+                    break;
+
+                case "Email":
+                    sorted = ascending
+                        ? passwordListItems.OrderBy(x => x.PasswordModel.Email)
+                        : passwordListItems.OrderByDescending(x => x.PasswordModel.Email);
+                    break;
+
+                case "UserName":
+                    sorted = ascending
+                        ? passwordListItems.OrderBy(x => x.PasswordModel.UserName)
+                        : passwordListItems.OrderByDescending(x => x.PasswordModel.UserName);
+                    break;
+
+                case "Date":
+                    sorted = ascending
+                        ? passwordListItems.OrderBy(x => x.PasswordModel.CreationDate)
+                        : passwordListItems.OrderByDescending(x => x.PasswordModel.CreationDate);
+                    break;
+
+                default:
+                    return;
+            }
+
+            sortDirections[sortBy] = !ascending;
+
+            PasswordListItems = new ObservableCollection<PasswordListItemViewModel>(
+                sorted.Select(x =>
+                {
+                    x.IsShowPassword = isShowPassword;
+                    return x;
+                }));
+        }
+
+
 
         //Unsubsribe from the event
         //Avoid memory lake

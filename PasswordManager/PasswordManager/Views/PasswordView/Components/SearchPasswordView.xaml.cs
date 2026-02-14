@@ -11,5 +11,11 @@ namespace PasswordManager.Views.PasswordView.Components
         {
             InitializeComponent();
         }
+
+        private void UserControl_Loaded(object sender, System.Windows.RoutedEventArgs e)
+        {
+            this.SearchTXTBox.Focus();
+        }
+
     }
 }

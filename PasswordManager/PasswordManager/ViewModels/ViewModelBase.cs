@@ -1,11 +1,13 @@
 ﻿
+using PasswordManager.ViewModels.Interfaces;
 using System.ComponentModel;
+using System.Windows.Input;
 
 namespace PasswordManager.ViewModels
 {
     //It can be only used by inheritence
     //The INotifyPropertyChanged notify binding value about the property is changed and need to revalute the values
-    public abstract class ViewModelBase : INotifyPropertyChanged, IDisposable
+    public abstract class ViewModelBase : INotifyPropertyChanged, IDisposable, ICancelableViewModel
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -18,5 +20,7 @@ namespace PasswordManager.ViewModels
 
         //Need to be virtual to override in the descandents classes
         public virtual void Dispose() { }
+
+        public virtual ICommand CancelCommand => null;
     }
 }

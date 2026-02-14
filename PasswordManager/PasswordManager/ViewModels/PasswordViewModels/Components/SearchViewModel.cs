@@ -21,7 +21,7 @@ namespace PasswordManager.ViewModels.PasswordViewModels.Components
 
         public string HeaderContent => "Search";
         public ICommand SearchCommand => searchCommand;
-        public ICommand CancelCommand => cancelCommand;
+        public override ICommand CancelCommand => cancelCommand;
 
         public SearchPasswordViewModel()
         {

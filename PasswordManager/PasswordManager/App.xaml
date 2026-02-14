@@ -8,6 +8,7 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Styles/UIColors.xaml"/>
                 <ResourceDictionary Source="/Styles/ControlStyles.xaml"/>
+                <ResourceDictionary Source="/Styles/ThemeBlue.xaml"/>
                 <ResourceDictionary Source="/CustomControls/ModalControl/Themes/ModalControlGeneric.xaml"/>
                 <ResourceDictionary Source="/CustomControls/LoadingSpinnerControl/Themes/LoadingSpinnerControlGeneric.xaml"/>
                 <ResourceDictionary Source="/CustomControls/DropdownMenuControl/Themes/DropdownMenuControlGeneric.xaml"/>

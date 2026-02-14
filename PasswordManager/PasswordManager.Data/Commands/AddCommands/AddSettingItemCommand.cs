@@ -8,13 +8,19 @@ namespace PasswordManager.Data.Commands.AddCommands
     //This will be implemented by the Data layer
     public class AddSettingItemCommand : IAddItemReturnWithItCommand<SettingModel>
     {
-        FileJSONService<SettingModel> fileJSONHandler = new FileJSONService<SettingModel>();
+        private readonly IFileJSONService<SettingModel> _fileJSONHandler;
+
+        public AddSettingItemCommand(IFileJSONService<SettingModel> fileJSONHandler)
+        {
+            _fileJSONHandler = fileJSONHandler;
+        }
+
         public async Task<SettingModel> Execute(SettingModel item)
         {
             if (item.UseEmbeddedDefaultDataSetting)
                 item = EmbededSetting.GetDefaultEmbededData();
 
-            await fileJSONHandler.WriteOutADataRow("Setting", "Setting.json", item, true);
+            await _fileJSONHandler.WriteOutADataRow(  GlobalConstant.SettingFolderName, GlobalConstant.SettingFileName, item, true);
 
             return item;
         }

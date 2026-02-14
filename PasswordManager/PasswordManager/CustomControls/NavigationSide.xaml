@@ -36,7 +36,7 @@
                              Tag="{StaticResource color2}"
                              IsChecked="{Binding NavigationSide, Converter={StaticResource RadioButtonConverter}, ConverterParameter={x:Static enum:NavigationEnum.Password}}"
                              Command="{Binding NavigatePasswordCommand}">
-                    <TextBlock Margin="20,0,0,0" HorizontalAlignment="Center" Text="Password" Style="{StaticResource menuButtonText}"/>
+                    <TextBlock Margin="20,0,0,0" HorizontalAlignment="Center" Text="Passwords" Style="{StaticResource menuButtonText}"/>
                 </RadioButton>
                 <RadioButton Style="{StaticResource menuButton}"
                              ToolTip="Settings of the program and where passwords' data are stored and theirs setting"

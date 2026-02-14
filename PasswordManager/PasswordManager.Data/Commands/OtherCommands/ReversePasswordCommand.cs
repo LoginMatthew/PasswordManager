@@ -1,26 +1,42 @@
-﻿
+﻿using PasswordManager.Data.Services.Encryption;
 using PasswordManager.Domain.Commands;
 using PasswordManager.Domain.Models;
-using PasswordManager.Services.Encryption;
 
 namespace PasswordManager.Data.Commands.OtherCommands
 {
     public class ReversePasswordCommand : IReversePasswordCommand
     {
+        private readonly IAesEncryptionService _aesService;
+        private readonly IRijndaelEncryptionService _rijndaelService;
+
+        public ReversePasswordCommand(
+            IAesEncryptionService aesService,
+            IRijndaelEncryptionService rijndaelService)
+        {
+            _aesService = aesService;
+            _rijndaelService = rijndaelService;
+        }
+
         public async Task<string> Execute(string item, SettingModel setting)
         {
-            string dercyptedPassword = "";
+            if (setting?.SourceSettingDataModel == null)
+                throw new ArgumentNullException(nameof(setting), "Setting or SourceSettingDataModel is null");
 
-            if ((setting.SourceSettingDataModel.SelectedEncryptionType != null || setting.SourceSettingDataModel.SelectedEncryptionType != "") && setting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric rijndael")
-            {
-                dercyptedPassword = await EncryptionDecrytionWithRijndaelSymmetricService.DeryptDataFromByteArray<string>(item, setting.SourceSettingDataModel.SymetricKey);
-            }
-            if ((setting.SourceSettingDataModel.SelectedEncryptionType != null || setting.SourceSettingDataModel.SelectedEncryptionType != "") && setting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric aes")
-            {
-                dercyptedPassword =  await EncryptionDecrytionWithAESSymmetricService.DecryptString(item, setting.SourceSettingDataModel.SymetricKey);
-            }
+            string encryptionType = setting.SourceSettingDataModel.SelectedEncryptionType?.ToLower();
 
-            return dercyptedPassword;
+            if (string.IsNullOrWhiteSpace(encryptionType))
+                throw new InvalidOperationException("No encryption type selected");
+
+            return encryptionType switch
+            {
+                "symetric rijndael" => await _rijndaelService.DeryptDataFromByteArray<string>(
+                    item, setting.SourceSettingDataModel.SymetricKey),
+
+                "symetric aes" => await _aesService.DecryptString(
+                    item, setting.SourceSettingDataModel.SymetricKey),
+
+                _ => throw new NotSupportedException($"Unsupported encryption type: {encryptionType}")
+            };
         }
     }
 }

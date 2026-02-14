@@ -1,5 +1,7 @@
-﻿using System.Windows;
+﻿using PasswordManager.Constants;
 using PasswordManager.Stores;
+using PasswordManager.ViewModels;
+using System.Windows;
 
 namespace PasswordManager.Commands.LoadCommands
 {
@@ -17,6 +19,26 @@ namespace PasswordManager.Commands.LoadCommands
             try
             {
                 await settingDataStore.Load();
+
+                if (!string.IsNullOrEmpty(settingDataStore.Setting.Theme))
+                {
+                    if (settingDataStore.Setting.Theme.ToLower() == "orange")
+                    {
+                        AppTheme.ChangeToThemeOrange();
+                    }
+                    else if (settingDataStore.Setting.Theme.ToLower() == "blue")
+                    {
+                        AppTheme.ChangeToThemeBlue();
+                    }
+                    else if (settingDataStore.Setting.Theme.ToLower() == "purple")
+                    {
+                        AppTheme.ChangeToThemePurple();
+                    }
+                    else if (settingDataStore.Setting.Theme.ToLower() == "green")
+                    {
+                        AppTheme.ChangeToThemeGreen();
+                    }
+                }
             }
             catch (Exception e)
             {

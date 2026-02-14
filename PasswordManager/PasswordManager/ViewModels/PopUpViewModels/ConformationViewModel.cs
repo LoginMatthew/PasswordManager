@@ -14,7 +14,7 @@ namespace PasswordManager.ViewModels.PopUpViewModels
         public string HeaderContent => headerContent;
         public ICommand OKCommand => okCommand;
 
-        public ICommand CancelCommand => cancelCommand;
+        public override ICommand CancelCommand => cancelCommand;
 
         public ConformationViewModel(string headerContent, string descriptionContent)
         {

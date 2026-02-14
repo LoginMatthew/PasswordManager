@@ -1,0 +1,1458 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\views\\aboutview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:views\\aboutview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\views\\welcomeview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:views\\welcomeview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:views\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\styles\\controlstyles.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:styles\\controlstyles.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\appthemes\\apptheme.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:appthemes\\apptheme.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\commands\\loadcommands\\loadsettingcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:commands\\loadcommands\\loadsettingcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\commands\\applysettingchangeasynccommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:commands\\applysettingchangeasynccommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\commands\\relaycommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:commands\\relaycommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\commands\\importdatacommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:commands\\importdatacommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\customcontrols\\navigationside.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:customcontrols\\navigationside.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\customcontrols\\passwordheaderlistcontent.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:customcontrols\\passwordheaderlistcontent.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\enums\\navigationenum.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:enums\\navigationenum.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\images\\appicon.ico||{177559E0-D141-11D0-92DF-00A0C9138C45}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:images\\appicon.ico||{177559E0-D141-11D0-92DF-00A0C9138C45}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\stores\\modalnavigationstore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:stores\\modalnavigationstore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\stores\\settingdatastore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:stores\\settingdatastore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\styles\\themeblue.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:styles\\themeblue.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\styles\\themegreen.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:styles\\themegreen.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\styles\\themeorange.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:styles\\themeorange.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\styles\\themepurple.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:styles\\themepurple.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\styles\\uicolors.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:styles\\uicolors.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\viewmodels\\interfaces\\icancelableviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:viewmodels\\interfaces\\icancelableviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\viewmodels\\passwordviewmodels\\components\\addpasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:viewmodels\\passwordviewmodels\\components\\addpasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\viewmodels\\passwordviewmodels\\components\\editpasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:viewmodels\\passwordviewmodels\\components\\editpasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\viewmodels\\passwordviewmodels\\components\\passworddetailformviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:viewmodels\\passwordviewmodels\\components\\passworddetailformviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\viewmodels\\passwordviewmodels\\components\\passwordgeneratorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:viewmodels\\passwordviewmodels\\components\\passwordgeneratorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\viewmodels\\passwordviewmodels\\components\\passwordlistitemviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:viewmodels\\passwordviewmodels\\components\\passwordlistitemviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\viewmodels\\passwordviewmodels\\components\\passwordlistviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:viewmodels\\passwordviewmodels\\components\\passwordlistviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\viewmodels\\passwordviewmodels\\components\\searchviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:viewmodels\\passwordviewmodels\\components\\searchviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\viewmodels\\passwordviewmodels\\passwordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:viewmodels\\passwordviewmodels\\passwordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\viewmodels\\popupviewmodels\\conformationviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:viewmodels\\popupviewmodels\\conformationviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\viewmodels\\aboutviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:viewmodels\\aboutviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\viewmodels\\dashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:viewmodels\\dashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\viewmodels\\dummycontentviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:viewmodels\\dummycontentviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\viewmodels\\mainwindowviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:viewmodels\\mainwindowviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\viewmodels\\settingviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:viewmodels\\settingviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\viewmodels\\viewmodelbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:viewmodels\\viewmodelbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\viewmodels\\welcomeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:viewmodels\\welcomeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\views\\passwordview\\components\\searchpasswordview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:views\\passwordview\\components\\searchpasswordview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\views\\passwordview\\components\\searchpasswordview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:views\\passwordview\\components\\searchpasswordview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\views\\passwordview\\components\\passwordlistview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:views\\passwordview\\components\\passwordlistview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\views\\passwordview\\components\\passwordgeneratorview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:views\\passwordview\\components\\passwordgeneratorview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\views\\passwordview\\components\\passwordgeneratorview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:views\\passwordview\\components\\passwordgeneratorview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\views\\passwordview\\components\\passworddetailformview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:views\\passwordview\\components\\passworddetailformview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\views\\passwordview\\components\\passworddetailformview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:views\\passwordview\\components\\passworddetailformview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\views\\passwordview\\passwordview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:views\\passwordview\\passwordview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\views\\popupviews\\conformaitonview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:views\\popupviews\\conformaitonview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\views\\dashboardview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:views\\dashboardview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\views\\settingview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:views\\settingview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\views\\settingview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:views\\settingview.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:app.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager\\assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DFBCCA2E-6551-420B-83C9-325246FF2588}|PasswordManager.csproj|solutionrelative:assemblyinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\commands\\addcommands\\addpassworditemcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\commands\\addcommands\\addsettingitemcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\commands\\deletecommands\\deletepassworditemcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\commands\\deletecommands\\deletefilecommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\commands\\getallcommands\\getallpassworditemcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\commands\\getallcommands\\getsettingitemcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\commands\\othercommands\\exportdatacommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\commands\\othercommands\\importdatacommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\commands\\othercommands\\reversepasswordcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\commands\\updatecommands\\updatepassworditemcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\commands\\updatecommands\\updatepassworditemscommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\commands\\updatecommands\\updatesettingitemcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\constants\\embededsetting.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\constants\\globalconstant.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\services\\encryption\\aesencryptionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\services\\encryption\\iaesencryptionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\services\\encryption\\irijndaelencryptionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\services\\encryption\\rijndaelencryptionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\services\\iservices\\ifilejsonservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\services\\iservices\\ifiletxtservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\services\\iservices\\izipservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\services\\filejsonservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\services\\filetxtservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\services\\handlerfolderfile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\services\\ifilehandlerbase.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\services\\zipservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\utilities\\irandomgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29B99C3C-699B-40B0-85D6-D2DFC80EA11E}|..\\PasswordManager.Data\\PasswordManager.Data.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.data\\utilities\\randomgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F6EA9DA-0E51-4056-8487-B43AD29F680A}|..\\PasswordManager.Domain\\PasswordManager.Domain.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.domain\\commands\\iimportdatacommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F6EA9DA-0E51-4056-8487-B43AD29F680A}|..\\PasswordManager.Domain\\PasswordManager.Domain.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.domain\\commands\\igetallitemwithsettingcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F6EA9DA-0E51-4056-8487-B43AD29F680A}|..\\PasswordManager.Domain\\PasswordManager.Domain.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.domain\\commands\\iexportdatacommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F6EA9DA-0E51-4056-8487-B43AD29F680A}|..\\PasswordManager.Domain\\PasswordManager.Domain.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.domain\\models\\config\\themelist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F6EA9DA-0E51-4056-8487-B43AD29F680A}|..\\PasswordManager.Domain\\PasswordManager.Domain.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.domain\\models\\config\\filetypelist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F6EA9DA-0E51-4056-8487-B43AD29F680A}|..\\PasswordManager.Domain\\PasswordManager.Domain.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.domain\\models\\config\\encryptiontypelist .cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F6EA9DA-0E51-4056-8487-B43AD29F680A}|..\\PasswordManager.Domain\\PasswordManager.Domain.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.domain\\dataaccess\\password\\passwordbasedao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F6EA9DA-0E51-4056-8487-B43AD29F680A}|..\\PasswordManager.Domain\\PasswordManager.Domain.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.domain\\dataaccess\\password\\passworddao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F6EA9DA-0E51-4056-8487-B43AD29F680A}|..\\PasswordManager.Domain\\PasswordManager.Domain.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.domain\\dataaccess\\setting\\isettingbasedao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F6EA9DA-0E51-4056-8487-B43AD29F680A}|..\\PasswordManager.Domain\\PasswordManager.Domain.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.domain\\dataaccess\\setting\\settingbasedao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F6EA9DA-0E51-4056-8487-B43AD29F680A}|..\\PasswordManager.Domain\\PasswordManager.Domain.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.domain\\dataaccess\\setting\\settingdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F6EA9DA-0E51-4056-8487-B43AD29F680A}|..\\PasswordManager.Domain\\PasswordManager.Domain.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.domain\\models\\settingdatamodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F6EA9DA-0E51-4056-8487-B43AD29F680A}|..\\PasswordManager.Domain\\PasswordManager.Domain.csproj|c:\\users\\kuroka\\desktop\\passwordmanager modifed v43 fixed setting\\passwordmanager\\passwordmanager.domain\\models\\settingmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 12,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "RelayCommand.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Commands\\RelayCommand.cs",
+              "RelativeDocumentMoniker": "Commands\\RelayCommand.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Commands\\RelayCommand.cs",
+              "RelativeToolTip": "Commands\\RelayCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:07:55.443Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ImportDataCommand.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Commands\\ImportDataCommand.cs",
+              "RelativeDocumentMoniker": "Commands\\ImportDataCommand.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Commands\\ImportDataCommand.cs",
+              "RelativeToolTip": "Commands\\ImportDataCommand.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:07:51.819Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "NavigationSide.xaml",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\CustomControls\\NavigationSide.xaml",
+              "RelativeDocumentMoniker": "CustomControls\\NavigationSide.xaml",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\CustomControls\\NavigationSide.xaml",
+              "RelativeToolTip": "CustomControls\\NavigationSide.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-14T08:07:36.562Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "PasswordHeaderListContent.xaml",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\CustomControls\\PasswordHeaderListContent.xaml",
+              "RelativeDocumentMoniker": "CustomControls\\PasswordHeaderListContent.xaml",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\CustomControls\\PasswordHeaderListContent.xaml",
+              "RelativeToolTip": "CustomControls\\PasswordHeaderListContent.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-14T08:07:28.509Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "NavigationEnum.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Enums\\NavigationEnum.cs",
+              "RelativeDocumentMoniker": "Enums\\NavigationEnum.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Enums\\NavigationEnum.cs",
+              "RelativeToolTip": "Enums\\NavigationEnum.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:07:26.792Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "appicon.ico - Icon [32x32, 32 bit, BMP]",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Images\\appicon.ico",
+              "RelativeDocumentMoniker": "Images\\appicon.ico",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Images\\appicon.ico - Icon [32x32, 32 bit, BMP]",
+              "RelativeToolTip": "Images\\appicon.ico - Icon [32x32, 32 bit, BMP]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001525|",
+              "WhenOpened": "2026-02-14T08:07:23.451Z",
+              "EditorCaption": " - Icon [32x32, 32 bit, BMP]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "ModalNavigationStore.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Stores\\ModalNavigationStore.cs",
+              "RelativeDocumentMoniker": "Stores\\ModalNavigationStore.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Stores\\ModalNavigationStore.cs",
+              "RelativeToolTip": "Stores\\ModalNavigationStore.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:07:19.087Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ControlStyles.xaml",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Styles\\ControlStyles.xaml",
+              "RelativeDocumentMoniker": "Styles\\ControlStyles.xaml",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Styles\\ControlStyles.xaml",
+              "RelativeToolTip": "Styles\\ControlStyles.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-14T08:07:02.705Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "SettingDataStore.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Stores\\SettingDataStore.cs",
+              "RelativeDocumentMoniker": "Stores\\SettingDataStore.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Stores\\SettingDataStore.cs",
+              "RelativeToolTip": "Stores\\SettingDataStore.cs",
+              "ViewState": "AgIAAFEAAAAAAAAAAAAIwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:07:14.759Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "Views\\MainWindow.xaml",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\MainWindow.xaml",
+              "RelativeToolTip": "Views\\MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-14T08:01:14.831Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "WelcomeView.xaml",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\WelcomeView.xaml",
+              "RelativeDocumentMoniker": "Views\\WelcomeView.xaml",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\WelcomeView.xaml*",
+              "RelativeToolTip": "Views\\WelcomeView.xaml*",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-14T08:00:58.878Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AboutView.xaml",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\AboutView.xaml",
+              "RelativeDocumentMoniker": "Views\\AboutView.xaml",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\AboutView.xaml*",
+              "RelativeToolTip": "Views\\AboutView.xaml*",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-14T08:01:27.902Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ApplySettingChangeAsyncCommand.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Commands\\ApplySettingChangeAsyncCommand.cs",
+              "RelativeDocumentMoniker": "Commands\\ApplySettingChangeAsyncCommand.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Commands\\ApplySettingChangeAsyncCommand.cs",
+              "RelativeToolTip": "Commands\\ApplySettingChangeAsyncCommand.cs",
+              "ViewState": "AgIAAIMAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:07:57.718Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "LoadSettingCommand.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Commands\\LoadCommands\\LoadSettingCommand.cs",
+              "RelativeDocumentMoniker": "Commands\\LoadCommands\\LoadSettingCommand.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Commands\\LoadCommands\\LoadSettingCommand.cs",
+              "RelativeToolTip": "Commands\\LoadCommands\\LoadSettingCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:08:06.992Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AppTheme.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\AppThemes\\AppTheme.cs",
+              "RelativeDocumentMoniker": "AppThemes\\AppTheme.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\AppThemes\\AppTheme.cs",
+              "RelativeToolTip": "AppThemes\\AppTheme.cs",
+              "ViewState": "AgIAADMAAAAAAAAAAAAYwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:08:11.806Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "ThemeBlue.xaml",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Styles\\ThemeBlue.xaml",
+              "RelativeDocumentMoniker": "Styles\\ThemeBlue.xaml",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Styles\\ThemeBlue.xaml",
+              "RelativeToolTip": "Styles\\ThemeBlue.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-14T08:06:59.078Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "ThemeGreen.xaml",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Styles\\ThemeGreen.xaml",
+              "RelativeDocumentMoniker": "Styles\\ThemeGreen.xaml",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Styles\\ThemeGreen.xaml",
+              "RelativeToolTip": "Styles\\ThemeGreen.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-14T08:06:54.924Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "ThemeOrange.xaml",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Styles\\ThemeOrange.xaml",
+              "RelativeDocumentMoniker": "Styles\\ThemeOrange.xaml",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Styles\\ThemeOrange.xaml",
+              "RelativeToolTip": "Styles\\ThemeOrange.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-14T08:06:50.846Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "ThemePurple.xaml",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Styles\\ThemePurple.xaml",
+              "RelativeDocumentMoniker": "Styles\\ThemePurple.xaml",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Styles\\ThemePurple.xaml",
+              "RelativeToolTip": "Styles\\ThemePurple.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-14T08:06:42.04Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "UIColors.xaml",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Styles\\UIColors.xaml",
+              "RelativeDocumentMoniker": "Styles\\UIColors.xaml",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Styles\\UIColors.xaml",
+              "RelativeToolTip": "Styles\\UIColors.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-14T08:06:40.039Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "ICancelableViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\Interfaces\\ICancelableViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\Interfaces\\ICancelableViewModel.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\Interfaces\\ICancelableViewModel.cs",
+              "RelativeToolTip": "ViewModels\\Interfaces\\ICancelableViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:06:36.617Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "AddPasswordViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\PasswordViewModels\\Components\\AddPasswordViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\PasswordViewModels\\Components\\AddPasswordViewModel.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\PasswordViewModels\\Components\\AddPasswordViewModel.cs",
+              "RelativeToolTip": "ViewModels\\PasswordViewModels\\Components\\AddPasswordViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:06:32.876Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "EditPasswordViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\PasswordViewModels\\Components\\EditPasswordViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\PasswordViewModels\\Components\\EditPasswordViewModel.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\PasswordViewModels\\Components\\EditPasswordViewModel.cs",
+              "RelativeToolTip": "ViewModels\\PasswordViewModels\\Components\\EditPasswordViewModel.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:06:05.513Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "PasswordDetailFormViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\PasswordViewModels\\Components\\PasswordDetailFormViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\PasswordViewModels\\Components\\PasswordDetailFormViewModel.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\PasswordViewModels\\Components\\PasswordDetailFormViewModel.cs",
+              "RelativeToolTip": "ViewModels\\PasswordViewModels\\Components\\PasswordDetailFormViewModel.cs",
+              "ViewState": "AgIAAFwAAAAAAAAAAAAUwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:05:27.669Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "PasswordGeneratorViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\PasswordViewModels\\Components\\PasswordGeneratorViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\PasswordViewModels\\Components\\PasswordGeneratorViewModel.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\PasswordViewModels\\Components\\PasswordGeneratorViewModel.cs",
+              "RelativeToolTip": "ViewModels\\PasswordViewModels\\Components\\PasswordGeneratorViewModel.cs",
+              "ViewState": "AgIAADoAAAAAAAAAAAAkwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:05:24.118Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "PasswordListItemViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\PasswordViewModels\\Components\\PasswordListItemViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\PasswordViewModels\\Components\\PasswordListItemViewModel.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\PasswordViewModels\\Components\\PasswordListItemViewModel.cs",
+              "RelativeToolTip": "ViewModels\\PasswordViewModels\\Components\\PasswordListItemViewModel.cs",
+              "ViewState": "AgIAADoAAAAAAAAAAAAqwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:05:21.192Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "PasswordListViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\PasswordViewModels\\Components\\PasswordListViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\PasswordViewModels\\Components\\PasswordListViewModel.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\PasswordViewModels\\Components\\PasswordListViewModel.cs",
+              "RelativeToolTip": "ViewModels\\PasswordViewModels\\Components\\PasswordListViewModel.cs",
+              "ViewState": "AgIAALkAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:05:11.448Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "SearchViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\PasswordViewModels\\Components\\SearchViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\PasswordViewModels\\Components\\SearchViewModel.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\PasswordViewModels\\Components\\SearchViewModel.cs",
+              "RelativeToolTip": "ViewModels\\PasswordViewModels\\Components\\SearchViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:05:03.743Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "PasswordViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\PasswordViewModels\\PasswordViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\PasswordViewModels\\PasswordViewModel.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\PasswordViewModels\\PasswordViewModel.cs",
+              "RelativeToolTip": "ViewModels\\PasswordViewModels\\PasswordViewModel.cs",
+              "ViewState": "AgIAACkAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:04:56.81Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "ConformationViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\PopUpViewModels\\ConformationViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\PopUpViewModels\\ConformationViewModel.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\PopUpViewModels\\ConformationViewModel.cs",
+              "RelativeToolTip": "ViewModels\\PopUpViewModels\\ConformationViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:04:53.45Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "AboutViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\AboutViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\AboutViewModel.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\AboutViewModel.cs",
+              "RelativeToolTip": "ViewModels\\AboutViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:04:49.563Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "DashBoardViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\DashBoardViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\DashBoardViewModel.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\DashBoardViewModel.cs",
+              "RelativeToolTip": "ViewModels\\DashBoardViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:04:47.75Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "DummyContentViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\DummyContentViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\DummyContentViewModel.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\DummyContentViewModel.cs",
+              "RelativeToolTip": "ViewModels\\DummyContentViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:04:46.197Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "MainWindowViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\MainWindowViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\MainWindowViewModel.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\MainWindowViewModel.cs",
+              "RelativeToolTip": "ViewModels\\MainWindowViewModel.cs",
+              "ViewState": "AgIAAEYAAAAAAAAAAAAcwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:04:41.501Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "SettingViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\SettingViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\SettingViewModel.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\SettingViewModel.cs",
+              "RelativeToolTip": "ViewModels\\SettingViewModel.cs",
+              "ViewState": "AgIAAMgAAAAAAAAAAAAswAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:04:34.492Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "ViewModelBase.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\ViewModelBase.cs",
+              "RelativeDocumentMoniker": "ViewModels\\ViewModelBase.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\ViewModelBase.cs",
+              "RelativeToolTip": "ViewModels\\ViewModelBase.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:04:32.486Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "WelcomeViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\WelcomeViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\WelcomeViewModel.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\ViewModels\\WelcomeViewModel.cs",
+              "RelativeToolTip": "ViewModels\\WelcomeViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:04:28.333Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "SearchPasswordView.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\PasswordView\\Components\\SearchPasswordView.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\PasswordView\\Components\\SearchPasswordView.xaml.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\PasswordView\\Components\\SearchPasswordView.xaml.cs",
+              "RelativeToolTip": "Views\\PasswordView\\Components\\SearchPasswordView.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:04:25.076Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "SearchPasswordView.xaml",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\PasswordView\\Components\\SearchPasswordView.xaml",
+              "RelativeDocumentMoniker": "Views\\PasswordView\\Components\\SearchPasswordView.xaml",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\PasswordView\\Components\\SearchPasswordView.xaml",
+              "RelativeToolTip": "Views\\PasswordView\\Components\\SearchPasswordView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-14T08:04:22.361Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "PasswordListView.xaml",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\PasswordView\\Components\\PasswordListView.xaml",
+              "RelativeDocumentMoniker": "Views\\PasswordView\\Components\\PasswordListView.xaml",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\PasswordView\\Components\\PasswordListView.xaml",
+              "RelativeToolTip": "Views\\PasswordView\\Components\\PasswordListView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-14T08:03:52.469Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "PasswordGeneratorView.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\PasswordView\\Components\\PasswordGeneratorView.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\PasswordView\\Components\\PasswordGeneratorView.xaml.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\PasswordView\\Components\\PasswordGeneratorView.xaml.cs",
+              "RelativeToolTip": "Views\\PasswordView\\Components\\PasswordGeneratorView.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:03:50.379Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "PasswordGeneratorView.xaml",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\PasswordView\\Components\\PasswordGeneratorView.xaml",
+              "RelativeDocumentMoniker": "Views\\PasswordView\\Components\\PasswordGeneratorView.xaml",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\PasswordView\\Components\\PasswordGeneratorView.xaml",
+              "RelativeToolTip": "Views\\PasswordView\\Components\\PasswordGeneratorView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-14T08:03:44.69Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "PasswordDetailFormView.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\PasswordView\\Components\\PasswordDetailFormView.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\PasswordView\\Components\\PasswordDetailFormView.xaml.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\PasswordView\\Components\\PasswordDetailFormView.xaml.cs",
+              "RelativeToolTip": "Views\\PasswordView\\Components\\PasswordDetailFormView.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:03:39.194Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "PasswordDetailFormView.xaml",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\PasswordView\\Components\\PasswordDetailFormView.xaml",
+              "RelativeDocumentMoniker": "Views\\PasswordView\\Components\\PasswordDetailFormView.xaml",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\PasswordView\\Components\\PasswordDetailFormView.xaml",
+              "RelativeToolTip": "Views\\PasswordView\\Components\\PasswordDetailFormView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-14T08:03:27.154Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "PasswordView.xaml",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\PasswordView\\PasswordView.xaml",
+              "RelativeDocumentMoniker": "Views\\PasswordView\\PasswordView.xaml",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\PasswordView\\PasswordView.xaml",
+              "RelativeToolTip": "Views\\PasswordView\\PasswordView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-14T08:03:17.681Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "ConformaitonView.xaml",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\PopUpViews\\ConformaitonView.xaml",
+              "RelativeDocumentMoniker": "Views\\PopUpViews\\ConformaitonView.xaml",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\PopUpViews\\ConformaitonView.xaml",
+              "RelativeToolTip": "Views\\PopUpViews\\ConformaitonView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-14T08:03:11.444Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "DashBoardView.xaml",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\DashBoardView.xaml",
+              "RelativeDocumentMoniker": "Views\\DashBoardView.xaml",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\DashBoardView.xaml",
+              "RelativeToolTip": "Views\\DashBoardView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-14T08:01:22.633Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "SettingView.xaml",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\SettingView.xaml",
+              "RelativeDocumentMoniker": "Views\\SettingView.xaml",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\SettingView.xaml",
+              "RelativeToolTip": "Views\\SettingView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-14T08:01:09.183Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "SettingView.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\SettingView.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\SettingView.xaml.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\Views\\SettingView.xaml.cs",
+              "RelativeToolTip": "Views\\SettingView.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:01:05.68Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "App.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\App.xaml.cs",
+              "RelativeDocumentMoniker": "App.xaml.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\App.xaml.cs",
+              "RelativeToolTip": "App.xaml.cs",
+              "ViewState": "AgIAAKAAAAAAAAAAAAAkwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:00:47.623Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "App.xaml",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\App.xaml",
+              "RelativeDocumentMoniker": "App.xaml",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\App.xaml",
+              "RelativeToolTip": "App.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-02-14T08:00:41.82Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "AssemblyInfo.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\AssemblyInfo.cs",
+              "RelativeDocumentMoniker": "AssemblyInfo.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager\\AssemblyInfo.cs",
+              "RelativeToolTip": "AssemblyInfo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:00:40.119Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "AddPasswordItemCommand.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Commands\\AddCommands\\AddPasswordItemCommand.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Commands\\AddCommands\\AddPasswordItemCommand.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Commands\\AddCommands\\AddPasswordItemCommand.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Commands\\AddCommands\\AddPasswordItemCommand.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:00:35.864Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "AddSettingItemCommand.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Commands\\AddCommands\\AddSettingItemCommand.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Commands\\AddCommands\\AddSettingItemCommand.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Commands\\AddCommands\\AddSettingItemCommand.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Commands\\AddCommands\\AddSettingItemCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:00:35.009Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "DeletePasswordItemCommand.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Commands\\DeleteCommands\\DeletePasswordItemCommand.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Commands\\DeleteCommands\\DeletePasswordItemCommand.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Commands\\DeleteCommands\\DeletePasswordItemCommand.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Commands\\DeleteCommands\\DeletePasswordItemCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:00:32.106Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "DeleteFileCommand.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Commands\\DeleteCommands\\DeleteFileCommand.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Commands\\DeleteCommands\\DeleteFileCommand.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Commands\\DeleteCommands\\DeleteFileCommand.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Commands\\DeleteCommands\\DeleteFileCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:00:30.358Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": "GetAllPasswordItemCommand.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Commands\\GetAllCommands\\GetAllPasswordItemCommand.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Commands\\GetAllCommands\\GetAllPasswordItemCommand.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Commands\\GetAllCommands\\GetAllPasswordItemCommand.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Commands\\GetAllCommands\\GetAllPasswordItemCommand.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:00:26.543Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": "GetSettingItemCommand.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Commands\\GetAllCommands\\GetSettingItemCommand.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Commands\\GetAllCommands\\GetSettingItemCommand.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Commands\\GetAllCommands\\GetSettingItemCommand.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Commands\\GetAllCommands\\GetSettingItemCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:00:23.009Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 58,
+              "Title": "ExportDataCommand.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Commands\\OtherCommands\\ExportDataCommand.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Commands\\OtherCommands\\ExportDataCommand.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Commands\\OtherCommands\\ExportDataCommand.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Commands\\OtherCommands\\ExportDataCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:00:20.904Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 59,
+              "Title": "ImportDataCommand.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Commands\\OtherCommands\\ImportDataCommand.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Commands\\OtherCommands\\ImportDataCommand.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Commands\\OtherCommands\\ImportDataCommand.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Commands\\OtherCommands\\ImportDataCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:00:18.782Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 60,
+              "Title": "ReversePasswordCommand.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Commands\\OtherCommands\\ReversePasswordCommand.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Commands\\OtherCommands\\ReversePasswordCommand.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Commands\\OtherCommands\\ReversePasswordCommand.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Commands\\OtherCommands\\ReversePasswordCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:00:16.706Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 61,
+              "Title": "UpdatePasswordItemCommand.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Commands\\UpdateCommands\\UpdatePasswordItemCommand.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Commands\\UpdateCommands\\UpdatePasswordItemCommand.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Commands\\UpdateCommands\\UpdatePasswordItemCommand.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Commands\\UpdateCommands\\UpdatePasswordItemCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:00:13.359Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 62,
+              "Title": "UpdatePasswordItemsCommand.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Commands\\UpdateCommands\\UpdatePasswordItemsCommand.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Commands\\UpdateCommands\\UpdatePasswordItemsCommand.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Commands\\UpdateCommands\\UpdatePasswordItemsCommand.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Commands\\UpdateCommands\\UpdatePasswordItemsCommand.cs",
+              "ViewState": "AgIAAGsAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:00:04.456Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 63,
+              "Title": "UpdateSettingItemCommand.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Commands\\UpdateCommands\\UpdateSettingItemCommand.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Commands\\UpdateCommands\\UpdateSettingItemCommand.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Commands\\UpdateCommands\\UpdateSettingItemCommand.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Commands\\UpdateCommands\\UpdateSettingItemCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T08:00:02.249Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 65,
+              "Title": "GlobalConstant.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Constants\\GlobalConstant.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Constants\\GlobalConstant.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Constants\\GlobalConstant.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Constants\\GlobalConstant.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:59:55.637Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 64,
+              "Title": "EmbededSetting.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Constants\\EmbededSetting.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Constants\\EmbededSetting.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Constants\\EmbededSetting.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Constants\\EmbededSetting.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:59:53.379Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 66,
+              "Title": "AesEncryptionService.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Services\\Encryption\\AesEncryptionService.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Services\\Encryption\\AesEncryptionService.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Services\\Encryption\\AesEncryptionService.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Services\\Encryption\\AesEncryptionService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:59:26.907Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 67,
+              "Title": "IAesEncryptionService.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Services\\Encryption\\IAesEncryptionService.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Services\\Encryption\\IAesEncryptionService.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Services\\Encryption\\IAesEncryptionService.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Services\\Encryption\\IAesEncryptionService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:59:25.32Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 68,
+              "Title": "IRijndaelEncryptionService.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Services\\Encryption\\IRijndaelEncryptionService.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Services\\Encryption\\IRijndaelEncryptionService.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Services\\Encryption\\IRijndaelEncryptionService.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Services\\Encryption\\IRijndaelEncryptionService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:59:22.405Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 81,
+              "Title": "IGetAllItemWithSettingCommand.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\Commands\\IGetAllItemWithSettingCommand.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Domain\\Commands\\IGetAllItemWithSettingCommand.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\Commands\\IGetAllItemWithSettingCommand.cs",
+              "RelativeToolTip": "..\\PasswordManager.Domain\\Commands\\IGetAllItemWithSettingCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:57:05.907Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 80,
+              "Title": "IImportDataCommand.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\Commands\\IImportDataCommand.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Domain\\Commands\\IImportDataCommand.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\Commands\\IImportDataCommand.cs",
+              "RelativeToolTip": "..\\PasswordManager.Domain\\Commands\\IImportDataCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:57:13.265Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 79,
+              "Title": "RandomGenerator.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Utilities\\RandomGenerator.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Utilities\\RandomGenerator.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Utilities\\RandomGenerator.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Utilities\\RandomGenerator.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:57:16.314Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 78,
+              "Title": "IRandomGenerator.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Utilities\\IRandomGenerator.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Utilities\\IRandomGenerator.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Utilities\\IRandomGenerator.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Utilities\\IRandomGenerator.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:57:21.546Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 76,
+              "Title": "IFileHandlerBase.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Services\\IFileHandlerBase.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Services\\IFileHandlerBase.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Services\\IFileHandlerBase.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Services\\IFileHandlerBase.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:57:23.024Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 77,
+              "Title": "ZIPService.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Services\\ZIPService.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Services\\ZIPService.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Services\\ZIPService.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Services\\ZIPService.cs",
+              "ViewState": "AgIAAE0AAAAAAAAAAAAgwD4AAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:57:26.644Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 75,
+              "Title": "HandlerFolderFile.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Services\\HandlerFolderFile.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Services\\HandlerFolderFile.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Services\\HandlerFolderFile.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Services\\HandlerFolderFile.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC8AAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:57:52.998Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 74,
+              "Title": "FileTXTService.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Services\\FileTXTService.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Services\\FileTXTService.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Services\\FileTXTService.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Services\\FileTXTService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGkAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:57:56.399Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 73,
+              "Title": "FileJSONService.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Services\\FileJSONService.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Services\\FileJSONService.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Services\\FileJSONService.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Services\\FileJSONService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:58:03.468Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 72,
+              "Title": "IZIPService.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Services\\IServices\\IZIPService.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Services\\IServices\\IZIPService.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Services\\IServices\\IZIPService.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Services\\IServices\\IZIPService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:58:07.02Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 71,
+              "Title": "IFileTXTService.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Services\\IServices\\IFileTXTService.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Services\\IServices\\IFileTXTService.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Services\\IServices\\IFileTXTService.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Services\\IServices\\IFileTXTService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:58:07.848Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 70,
+              "Title": "IFileJSONService.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Services\\IServices\\IFileJSONService.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Services\\IServices\\IFileJSONService.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Services\\IServices\\IFileJSONService.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Services\\IServices\\IFileJSONService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:58:08.976Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 69,
+              "Title": "RijndaelEncryptionService.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Services\\Encryption\\RijndaelEncryptionService.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Data\\Services\\Encryption\\RijndaelEncryptionService.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Data\\Services\\Encryption\\RijndaelEncryptionService.cs",
+              "RelativeToolTip": "..\\PasswordManager.Data\\Services\\Encryption\\RijndaelEncryptionService.cs",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAowAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:58:11.075Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 82,
+              "Title": "IExportDataCommand.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\Commands\\IExportDataCommand.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Domain\\Commands\\IExportDataCommand.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\Commands\\IExportDataCommand.cs",
+              "RelativeToolTip": "..\\PasswordManager.Domain\\Commands\\IExportDataCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:57:07.366Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 83,
+              "Title": "ThemeList.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\Models\\Config\\ThemeList.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Domain\\Models\\Config\\ThemeList.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\Models\\Config\\ThemeList.cs",
+              "RelativeToolTip": "..\\PasswordManager.Domain\\Models\\Config\\ThemeList.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:58:25.236Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 84,
+              "Title": "FileTypeList.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\Models\\Config\\FileTypeList.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Domain\\Models\\Config\\FileTypeList.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\Models\\Config\\FileTypeList.cs",
+              "RelativeToolTip": "..\\PasswordManager.Domain\\Models\\Config\\FileTypeList.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:58:23.074Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 85,
+              "Title": "EncryptionTypeList .cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\Models\\Config\\EncryptionTypeList .cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Domain\\Models\\Config\\EncryptionTypeList .cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\Models\\Config\\EncryptionTypeList .cs",
+              "RelativeToolTip": "..\\PasswordManager.Domain\\Models\\Config\\EncryptionTypeList .cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:58:20.156Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 87,
+              "Title": "PasswordDao.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\DataAccess\\Password\\PasswordDao.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Domain\\DataAccess\\Password\\PasswordDao.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\DataAccess\\Password\\PasswordDao.cs",
+              "RelativeToolTip": "..\\PasswordManager.Domain\\DataAccess\\Password\\PasswordDao.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:58:15.211Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 86,
+              "Title": "PasswordBaseDao.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\DataAccess\\Password\\PasswordBaseDao.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Domain\\DataAccess\\Password\\PasswordBaseDao.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\DataAccess\\Password\\PasswordBaseDao.cs",
+              "RelativeToolTip": "..\\PasswordManager.Domain\\DataAccess\\Password\\PasswordBaseDao.cs",
+              "ViewState": "AgIAADEAAAAAAAAAAAAkwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:56:57.887Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 88,
+              "Title": "ISettingBaseDao.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\DataAccess\\Setting\\ISettingBaseDao.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Domain\\DataAccess\\Setting\\ISettingBaseDao.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\DataAccess\\Setting\\ISettingBaseDao.cs",
+              "RelativeToolTip": "..\\PasswordManager.Domain\\DataAccess\\Setting\\ISettingBaseDao.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:56:53.91Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 89,
+              "Title": "SettingBaseDao.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\DataAccess\\Setting\\SettingBaseDao.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Domain\\DataAccess\\Setting\\SettingBaseDao.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\DataAccess\\Setting\\SettingBaseDao.cs",
+              "RelativeToolTip": "..\\PasswordManager.Domain\\DataAccess\\Setting\\SettingBaseDao.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:56:50.601Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 90,
+              "Title": "SettingDao.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\DataAccess\\Setting\\SettingDao.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Domain\\DataAccess\\Setting\\SettingDao.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\DataAccess\\Setting\\SettingDao.cs",
+              "RelativeToolTip": "..\\PasswordManager.Domain\\DataAccess\\Setting\\SettingDao.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:56:49.076Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 91,
+              "Title": "SettingDataModel.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\Models\\SettingDataModel.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Domain\\Models\\SettingDataModel.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\Models\\SettingDataModel.cs",
+              "RelativeToolTip": "..\\PasswordManager.Domain\\Models\\SettingDataModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:56:40.061Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 92,
+              "Title": "SettingModel.cs",
+              "DocumentMoniker": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\Models\\SettingModel.cs",
+              "RelativeDocumentMoniker": "..\\PasswordManager.Domain\\Models\\SettingModel.cs",
+              "ToolTip": "C:\\Users\\Kuroka\\Desktop\\PasswordManager Modifed V43 Fixed setting\\PasswordManager\\PasswordManager.Domain\\Models\\SettingModel.cs",
+              "RelativeToolTip": "..\\PasswordManager.Domain\\Models\\SettingModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-14T07:56:33.107Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

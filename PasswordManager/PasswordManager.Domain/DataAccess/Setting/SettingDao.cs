@@ -7,7 +7,10 @@ namespace PasswordManager.Domain.DataAccess.Setting
     {
         public SettingDao(IGetItemWithSettingCommand<SettingModel> getItemCommand,
             IAddItemReturnWithItCommand<SettingModel> addItemCommand,
-            IUpdateItemReturnWithItCommand<SettingModel> updateItemCommand) : base(getItemCommand, addItemCommand, updateItemCommand)
+            IUpdateItemReturnWithItCommand<SettingModel> updateItemCommand,
+            IExportDataCommand exportDataCommand,
+            IImportDataCommand importDataCommand)
+            : base(getItemCommand, addItemCommand, updateItemCommand, exportDataCommand, importDataCommand)
         {
 
         }

@@ -9,8 +9,9 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="60"/>
-            <RowDefinition/>
-            <RowDefinition/>
+            <RowDefinition  Height="260"/>
+            <RowDefinition  Height="130"/>
+             <RowDefinition/>
         </Grid.RowDefinitions>
         <TextBlock Text="About" FontSize="35" FontWeight="Bold" VerticalAlignment="Top" HorizontalAlignment="Center" Grid.Row="0"/>
 
@@ -24,20 +25,47 @@
                 User is able to store password and username and email to a given site.
                 There is no strict verification of e-mail addresses or site or descrption other fields.
                 If the user right click to the given row's password / URL web site / email / userName field then the given text is copied to the clipboard.
+                The setting and password files can be exported and imported.
             </TextBox>
             <TextBox TextWrapping="WrapWithOverflow" Margin="0,5,0,0" TextAlignment="Justify" IsReadOnly="True" Background="Transparent" BorderThickness="0">
 		The program aims to use MVVM architecture and separetes the specific program logic parts and layers. The program has been written in such a way that it is easy to expand or replace the given element and modul unit.
                 The program uses Generic type and reflection and dependencyInjection and hosting.
             </TextBox>
             <TextBox TextWrapping="WrapWithOverflow" Margin="0,10,0,0" TextAlignment="Justify" IsReadOnly="True" Background="Transparent" BorderThickness="0">
-                Program version: V0.35
+                Program version: V0.43
             </TextBox>
             <TextBox TextWrapping="WrapWithOverflow" Margin="0,15,0,0" TextAlignment="Justify" IsReadOnly="True" Background="Transparent" BorderThickness="0">
-                The program developed by LoginMatthew © - 2024
+                The program developed by LoginMatthew © - 2024-2026
             </TextBox>
         </StackPanel>
-        <StackPanel Orientation="Vertical" Grid.Row="2"  Width="800" HorizontalAlignment="Center">
-            <TextBlock Margin="0,0,0,20" FontSize="20" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Left">
+        <StackPanel Grid.Row="2" Margin="0,0,0,10" Width="300" HorizontalAlignment="Center">
+            <TextBlock Text="Available Hotkeys" FontSize="16" FontWeight="Bold"/>
+
+            <DockPanel Margin="2">
+                <TextBlock Text="Search" FontSize="16" DockPanel.Dock="Left"/>
+                <TextBlock Text="CTRL+F" FontSize="16" HorizontalAlignment="Right"/>
+            </DockPanel>
+
+            <DockPanel Margin="2">
+                <TextBlock Text="Add New Site" FontSize="16" DockPanel.Dock="Left"/>
+                <TextBlock Text="CTRL+N" FontSize="16" HorizontalAlignment="Right"/>
+            </DockPanel>
+
+            <DockPanel Margin="2">
+                <TextBlock Text="Reload Pasword list" FontSize="16" DockPanel.Dock="Left"/>
+                <TextBlock Text="CTRL+R" FontSize="16" HorizontalAlignment="Right"/>
+            </DockPanel>
+
+            <DockPanel Margin="2">
+                <TextBlock Text="Cancel" FontSize="16" DockPanel.Dock="Left"/>
+                <TextBlock Text="ESC" FontSize="16" HorizontalAlignment="Right"/>
+            </DockPanel>
+        </StackPanel>
+
+
+
+        <StackPanel Orientation="Vertical" Grid.Row="3"  Width="800" HorizontalAlignment="Center">
+            <TextBlock Margin="0,0,0,0" FontSize="20" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Left">
                 Further development
             </TextBlock>
             <BulletDecorator>

@@ -19,6 +19,8 @@ namespace PasswordManager.Stores
             }
         }
 
+        public ViewModelBase PreviousChildView { get; set; }
+
         public bool IsModalOpen => CurrentChildView != null;
         public int ActualWindowHeight { get; set; }
         public int ActualWindowWidth { get; set; }

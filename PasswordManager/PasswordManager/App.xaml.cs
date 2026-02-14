@@ -1,23 +1,30 @@
-﻿using PasswordManager.ViewModels;
-using PasswordManager.ViewModels.PasswordViewModels;
-using PasswordManager.Stores;
-using PasswordManager.Views;
+﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using System.Windows;
-using Microsoft.Extensions.DependencyInjection;
-using PasswordManager.Services;
-using PasswordManager.ViewModels.PasswordViewModels.Components;
-using PasswordManager.Domain.Models;
-using System.Collections.ObjectModel;
-using PasswordManager.Domain.DataAccess.Password;
-using PasswordManager.Domain.DataAccess.Setting;
-using PasswordManager.Domain.Commands;
 using PasswordManager.Data.Commands.AddCommands;
 using PasswordManager.Data.Commands.DeleteCommands;
 using PasswordManager.Data.Commands.GetAllCommands;
-using PasswordManager.Data.Commands.UpdateCommands;
 using PasswordManager.Data.Commands.OtherCommands;
+using PasswordManager.Data.Commands.UpdateCommands;
+using PasswordManager.Data.Services;
+using PasswordManager.Data.Services.Encryption;
+using PasswordManager.Data.Services.IServices;
+using PasswordManager.Data.Utilities;
+using PasswordManager.Domain.Commands;
+using PasswordManager.Domain.DataAccess.Password;
+using PasswordManager.Domain.DataAccess.Setting;
+using PasswordManager.Domain.Models;
+using PasswordManager.Domain.Models.Config;
+using PasswordManager.Services;
+using PasswordManager.Services.Encryption;
+using PasswordManager.Services.Encryption.PasswordManager.Services.Encryption;
+using PasswordManager.Stores;
+using PasswordManager.ViewModels;
+using PasswordManager.ViewModels.PasswordViewModels;
+using PasswordManager.ViewModels.PasswordViewModels.Components;
 using PasswordManager.ViewModels.PopUpViewModels;
+using PasswordManager.Views;
+using System.Collections.ObjectModel;
+using System.Windows;
 
 namespace PasswordManager
 {
@@ -36,19 +43,18 @@ namespace PasswordManager
             //Register our services
             host = Host.CreateDefaultBuilder().ConfigureServices((context, service) =>
             {
-                //ObservableCollection<string> fileTypeList = new ObservableCollection<string>() { "TXT", "JSON", "XML", "MYSQL", "MSSQL", "MONGODB", "ORACLEDB" };
-                //ObservableCollection<string> encryptionTypeList = new ObservableCollection<string>() { "Hashing", "Symetric AES", "Symetric Rijndael" };
-
-                ObservableCollection<string> fileTypeList = new ObservableCollection<string>() { "TXT", "JSON" };
-                ObservableCollection<string> encryptionTypeList = new ObservableCollection<string>() { "Symetric AES", "Symetric Rijndael" };
-
                 //The followings are registers as a singeltone since they store our application state.
                 //Register our services
 
+                service.AddScoped<FileTypeList>();
+                service.AddScoped<EncryptionTypeList>();
+                service.AddScoped<EncryptionTypeList>();
+                service.AddScoped<ThemeList>();
+
                 service.AddSingleton<NavigationStore>();
                 service.AddSingleton<ModalNavigationStore>();
-                service.AddSingleton<SettingModel>((x) => new SettingModel(new SettingDataModel()));
-                service.AddSingleton<SettingDataStore>(x => new SettingDataStore(encryptionTypeList, fileTypeList, x.GetRequiredService<SettingModel>(), CreateSettingDao(x)));
+                service.AddSingleton<SettingModel>();
+                service.AddSingleton<SettingDataStore>(x => new SettingDataStore(x.GetRequiredService<EncryptionTypeList>(), x.GetRequiredService<FileTypeList>(), x.GetRequiredService<ThemeList>(), x.GetRequiredService<SettingModel>(), CreateSettingDao(x)));
                 service.AddSingleton<PasswordDao>((x) => CreatePasswordDao(x));
                 service.AddSingleton<PasswordListStore>((x) => new PasswordListStore( x.GetRequiredService<PasswordDao>(), x.GetRequiredService<SettingDataStore>()));
 
@@ -57,6 +63,8 @@ namespace PasswordManager
                 service.AddSingleton<IUpdateItemWithSettingCommand<PasswordModel>, UpdatePasswordItemCommand>();
                 service.AddSingleton<IAddItemWithSettingCommand<PasswordModel>, AddPasswordItemCommand>();
                 service.AddSingleton<IUpdateItemsWithSettingCommand<PasswordModel>, UpdatePasswordItemsCommand>();
+                service.AddSingleton<IExportDataCommand, ExportDataCommand>();
+                service.AddSingleton<IImportDataCommand, ImportDataCommand>();
 
                 service.AddSingleton<IGetItemWithSettingCommand<SettingModel>, GetSettingItemCommand >();
                 service.AddSingleton<IAddItemReturnWithItCommand<SettingModel>, AddSettingItemCommand>();
@@ -64,8 +72,28 @@ namespace PasswordManager
                 service.AddSingleton<IDeleteFileCommand, DeleteFileCommand>();
 
                 service.AddSingleton<IReversePasswordCommand, ReversePasswordCommand>();
+                service.AddSingleton<IFileJSONService<PasswordModel>, FileJSONService<PasswordModel>>();
+                service.AddSingleton<IFileTXTService, FileTXTService>();
+                service.AddSingleton<IUpdateItemReturnWithItCommand<SettingModel>, UpdateSettingItemCommand>();
+                service.AddSingleton<IDeleteItemWithSettingCommand<PasswordModel>, DeletePasswordItemCommand>();
+                service.AddSingleton<IAddItemReturnWithItCommand<SettingModel>, AddSettingItemCommand>();
+                service.AddSingleton<IFileJSONService<SettingModel>, FileJSONService<SettingModel>>();
+                service.AddSingleton<IGetAllItemWithSettingCommand<PasswordModel>, GetAllPasswordItemCommand>();
+                service.AddSingleton<IGetItemWithSettingCommand<SettingModel>, GetSettingItemCommand>();
+                service.AddSingleton<IUpdateItemsWithSettingCommand<PasswordModel>, UpdatePasswordItemsCommand>();
 
-                service.AddSingleton<SettingViewModel>(x => new SettingViewModel(x.GetRequiredService<SettingDataStore>(), x.GetRequiredService<PasswordListStore>()));
+                service.AddSingleton<IUpdateItemWithSettingCommand<PasswordModel>, UpdatePasswordItemCommand>();
+                service.AddSingleton<IReversePasswordCommand, ReversePasswordCommand>();
+
+                service.AddScoped<IRandomGenerator, RandomGenerator>();
+                service.AddSingleton<IZIPService, ZIPService>();
+                service.AddSingleton<IExportDataCommand, ExportDataCommand>();
+                service.AddSingleton<IImportDataCommand, ImportDataCommand>();
+
+                service.AddSingleton<IAesEncryptionService, AesEncryptionService>();
+                service.AddSingleton<IRijndaelEncryptionService, RijndaelEncryptionService>();
+
+                service.AddSingleton<SettingViewModel>(x => CreateSettingViewModel(x));
                
                 //Not need a factory function because all the dependencies for the service are already registered in dependency injection
                 service.AddSingleton<CloseModalNavigationService>();
@@ -84,8 +112,8 @@ namespace PasswordManager
 
                 service.AddTransient<DashBoardViewModel>(x => new DashBoardViewModel(CreateNavigationSideModel(x)));
                 service.AddTransient<PasswordListViewModel>(x => CreatePasswordListViewModelLoad(x));
-                service.AddTransient<AddPasswordViewModel>(x => new AddPasswordViewModel(CreateAddPasswordDetailFormViewModel(x), x.GetRequiredService<PasswordListStore>(), x.GetRequiredService<CloseModalNavigationService>()));
-                service.AddTransient<EditPasswordViewModel>(x => new EditPasswordViewModel(x.GetRequiredService<PasswordListStore>(), x.GetRequiredService<PasswordModel>(), x.GetRequiredService<CloseModalNavigationService>()));
+                service.AddTransient<AddPasswordViewModel>(x => new AddPasswordViewModel(CreateAddPasswordDetailFormViewModel(x), x.GetRequiredService<PasswordListStore>(), x.GetRequiredService<CloseModalNavigationService>(), CreatePasswordGeneratorNavigationService(x)));
+                service.AddTransient<EditPasswordViewModel>(x => new EditPasswordViewModel(x.GetRequiredService<PasswordListStore>(), x.GetRequiredService<PasswordModel>(), x.GetRequiredService<CloseModalNavigationService>(), CreatePasswordGeneratorNavigationService(x)));
 
                 service.AddSingleton<AboutViewModel>(x => new AboutViewModel());
                 service.AddTransient<ConformationViewModel>(x => new ConformationViewModel("Header", "Descrioption"));
@@ -117,18 +145,28 @@ namespace PasswordManager
             MainWindow.Show();
         }
 
-        private PasswordDao CreatePasswordDao(IServiceProvider serviceProvider) =>
-            new PasswordDao(serviceProvider.GetServices<IGetAllItemWithSettingCommand<PasswordModel>>().FirstOrDefault(x => x.GetType() == typeof(GetAllPasswordItemCommand)),
-                serviceProvider.GetServices<IAddItemWithSettingCommand<PasswordModel>>().FirstOrDefault(x => x.GetType() == typeof(AddPasswordItemCommand)),
-                serviceProvider.GetServices<IUpdateItemsWithSettingCommand<PasswordModel>>().FirstOrDefault(x => x.GetType() == typeof(UpdatePasswordItemsCommand)),
-                serviceProvider.GetServices<IDeleteItemWithSettingCommand<PasswordModel>>().FirstOrDefault(x => x.GetType() == typeof(DeletePasswordItemCommand)),
-                serviceProvider.GetServices<IUpdateItemWithSettingCommand<PasswordModel>>().FirstOrDefault(x => x.GetType() == typeof(UpdatePasswordItemCommand)),
-                serviceProvider.GetService<IDeleteFileCommand>(), serviceProvider.GetService<IReversePasswordCommand>());
+        private PasswordDao CreatePasswordDao(IServiceProvider serviceProvider) =>new PasswordDao(
+                                    serviceProvider.GetRequiredService<IGetAllItemWithSettingCommand<PasswordModel>>(),
+                                    serviceProvider.GetRequiredService<IAddItemWithSettingCommand<PasswordModel>>(),
+                                    serviceProvider.GetRequiredService<IUpdateItemsWithSettingCommand<PasswordModel>>(),
+                                    serviceProvider.GetRequiredService<IDeleteItemWithSettingCommand<PasswordModel>>(),
+                                    serviceProvider.GetRequiredService<IUpdateItemWithSettingCommand<PasswordModel>>(),
+                                    serviceProvider.GetRequiredService<IDeleteFileCommand>(),
+                                    serviceProvider.GetRequiredService<IReversePasswordCommand>());
 
-        private SettingDao CreateSettingDao(IServiceProvider serviceProvider) =>
-            new SettingDao(serviceProvider.GetServices<IGetItemWithSettingCommand<SettingModel>>().FirstOrDefault(x => x.GetType() == typeof(GetSettingItemCommand)),
-                serviceProvider.GetServices<IAddItemReturnWithItCommand<SettingModel>>().FirstOrDefault(x => x.GetType() == typeof(AddSettingItemCommand)),
-                serviceProvider.GetServices<IUpdateItemReturnWithItCommand<SettingModel>>().FirstOrDefault(x => x.GetType() == typeof(UpdateSettingItemCommand)));
+
+        private SettingDao CreateSettingDao(IServiceProvider serviceProvider) => new SettingDao(
+                                serviceProvider.GetRequiredService<IGetItemWithSettingCommand<SettingModel>>(),
+                                serviceProvider.GetRequiredService<IAddItemReturnWithItCommand<SettingModel>>(),
+                                serviceProvider.GetRequiredService<IUpdateItemReturnWithItCommand<SettingModel>>(),
+                                serviceProvider.GetRequiredService<IExportDataCommand>(),
+                                serviceProvider.GetRequiredService<IImportDataCommand>());
+
+        private SettingViewModel CreateSettingViewModel(IServiceProvider serviceProvider) =>
+            new SettingViewModel(serviceProvider.GetRequiredService<SettingDataStore>(),
+                serviceProvider.GetRequiredService<PasswordListStore>(),
+                serviceProvider.GetRequiredService<CloseModalNavigationService>(),
+                serviceProvider.GetRequiredService<ModalNavigationStore>());
 
         private PasswordListViewModel CreatePasswordListViewModelLoad(IServiceProvider serviceProvider) =>
             PasswordListViewModel.LoadPasswordListViewModel(serviceProvider.GetRequiredService<PasswordListStore>(),
@@ -161,19 +199,18 @@ namespace PasswordManager
         private INavigationService CreateSettingdNavigationService(IServiceProvider serviceProvider) =>
                 new NavigationLayoutService<SettingViewModel>(serviceProvider.GetRequiredService<NavigationStore>(),
                 () => serviceProvider.GetRequiredService<SettingViewModel>(),
-                () => serviceProvider.GetRequiredService<NavigationSideViewModel>(), "Setting - Content");
+                () => serviceProvider.GetRequiredService<NavigationSideViewModel>(), "Captain - Content");
 
         private INavigationService CreateAboutNavigationService(IServiceProvider serviceProvider) =>
                 new NavigationLayoutService<AboutViewModel>(serviceProvider.GetRequiredService<NavigationStore>(),
                 () => serviceProvider.GetRequiredService<AboutViewModel>(),
-                () => serviceProvider.GetRequiredService<NavigationSideViewModel>(), "Setting - Content");
+                () => serviceProvider.GetRequiredService<NavigationSideViewModel>(), "Captain - Content");
 
 
         private INavigationService CreatePasswordNavigationService(IServiceProvider serviceProvider) =>
                 new NavigationLayoutService<PasswordViewModel>(serviceProvider.GetRequiredService<NavigationStore>(),
                 () => serviceProvider.GetRequiredService<PasswordViewModel>(),
-                () => serviceProvider.GetRequiredService<NavigationSideViewModel>(), "Setting - Content");
-
+                () => serviceProvider.GetRequiredService<NavigationSideViewModel>(), "Captain - Content");
 
         private NavigationSideViewModel CreateNavigationSideModel(IServiceProvider serviceProvider)
         => new NavigationSideViewModel(
@@ -185,11 +222,23 @@ namespace PasswordManager
 
         private PasswordViewModel CreatePasswordViewModel(IServiceProvider serviceProvider)
             => new PasswordViewModel(serviceProvider.GetRequiredService<PasswordListStore>(),
-                serviceProvider.GetRequiredService<PasswordListViewModel>(),
                 CreatePasswordListViewModelLoad(serviceProvider),
                 CreateAddPasswordNavigationViewModel(serviceProvider),
                 serviceProvider.GetRequiredService<ModalNavigationStore>(),
                 serviceProvider.GetRequiredService<CloseModalNavigationService>());
+
+        private INavigationService CreatePasswordGeneratorNavigationService(IServiceProvider x)
+        {
+            var modalStore = x.GetRequiredService<ModalNavigationStore>();
+
+            return new NavigationModalService<PasswordGeneratorViewModel>(
+                modalStore,
+                () =>
+                {
+                    modalStore.PreviousChildView = modalStore.CurrentChildView;
+                    return new PasswordGeneratorViewModel(modalStore);
+                });
+        }
 
         protected void Application_Exit(object sender, ExitEventArgs e)
         {

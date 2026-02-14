@@ -37,7 +37,7 @@
             </Grid.ColumnDefinitions>
             <Button Grid.Column="0" 
                     Style="{StaticResource DashBoardButton}"
-                    Content="Password"
+                    Content="Passwords"
                     ToolTip="Passwords and theirs data"
                     Command="{Binding NavigatePasswordCommand}" 
                     DataContext="{Binding NavigationSideViewModel}" 

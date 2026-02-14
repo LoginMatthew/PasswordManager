@@ -1,7 +1,7 @@
 ﻿
-namespace PasswordManager.Stores
-{    
-    public class RandomGenerator
+namespace PasswordManager.Data.Utilities
+{
+    public class RandomGenerator : IRandomGenerator
     {
         private readonly Random random;
 
@@ -10,7 +10,7 @@ namespace PasswordManager.Stores
             random = new Random();
         }
 
-        public string GetRandomlyGeneratedStringWithOutNumber(int generatedLengthSize)
+        public string GenerateLetters(int generatedLengthSize)
         {
             int randomNumber;
             string letter = "";

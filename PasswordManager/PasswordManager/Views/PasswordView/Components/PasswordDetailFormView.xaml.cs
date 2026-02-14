@@ -1,4 +1,6 @@
-﻿using System.Windows.Controls;
+﻿using System.Security.Policy;
+using System.Windows;
+using System.Windows.Controls;
 
 namespace PasswordManager.Views.PasswordView.Components
 {
@@ -10,6 +12,10 @@ namespace PasswordManager.Views.PasswordView.Components
         public PasswordDetailFormView()
         {
             InitializeComponent();
+        }
+        private void UserControl_Loaded(object sender, RoutedEventArgs e)
+        {
+            Site.Focus();
         }
     }
 }

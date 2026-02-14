@@ -13,7 +13,7 @@ namespace PasswordManager.Data.Constants
             settingModel.SourceSettingDataModel = new SettingDataModel();
             settingModel.UseEmbeddedDefaultDataSetting = true;
             settingModel.UseEncryption = false;
-
+            settingModel.Theme = "blue";
             settingModel.SourceSettingDataModel.FolderPath = "Pwd Files";
             settingModel.SourceSettingDataModel.FileName = "plainPasswords";
             settingModel.SourceSettingDataModel.SelectedFileType = "JSON";

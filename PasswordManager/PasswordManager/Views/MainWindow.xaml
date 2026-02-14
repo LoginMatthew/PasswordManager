@@ -13,18 +13,35 @@
         xmlns:viewModelPopUp="clr-namespace:PasswordManager.ViewModels.PopUpViewModels"
         xmlns:viewPopUp="clr-namespace:PasswordManager.Views.PopUpsViews"
         mc:Ignorable="d"
-        Title="StartUp" Height="720" Width="1280"
+        Title="Password manager V0.43" Height="720" Width="1280"
         WindowStyle="None"
         ResizeMode="NoResize"
         WindowStartupLocation="CenterScreen"
         Background="Transparent"
         AllowsTransparency="True"
+        Icon="pack://application:,,,/Images/appicon.ico"
         MouseDown="Window_MouseDown">
 
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
 
     </Window.Resources>
+
+    <Window.InputBindings>
+        <!-- Ctrl+F: Search -->
+        <KeyBinding Key="F" Modifiers="Control"
+                    Command="{Binding CurrentChildViewModel.ContentViewModel.SearchCommand}" />
+        <!-- Ctrl+N: New site -->
+        <KeyBinding Key="N" Modifiers="Control"
+                    Command="{Binding CurrentChildViewModel.ContentViewModel.AddSiteCommand}" />
+        <!-- Ctrl+R: Relaod -->
+        <KeyBinding Key="R" Modifiers="Control"
+                    Command="{Binding CurrentChildViewModel.ContentViewModel.ReloadCommand}" />
+        <!-- Close modal(s) -->
+        <KeyBinding Key="Escape"
+                Command="{Binding CancelCommand}" />
+    </Window.InputBindings>
+
     <Border CornerRadius="12">
         <Border.Background>
             <!-- You can set any picture to backround (to do Copy any picture to Images folder and insert the name into the next line) and set that picture's properties 'build Action': Contnet and 'Copy to Output Directory': Copy always -->
@@ -45,8 +62,8 @@
             </Border.BorderBrush>
             <Border.Background>
                 <LinearGradientBrush StartPoint="0,1" EndPoint="1,0">
-                    <GradientStop  Color="{StaticResource primaryBackColor1}" Offset="0"/>
-                    <GradientStop Color="{StaticResource primaryBackColor2}" Offset="0.75"/>
+                    <GradientStop  Color="{DynamicResource primaryBackColor1}" Offset="0"/>
+                    <GradientStop Color="{DynamicResource primaryBackColor2}" Offset="0.75"/>
                 </LinearGradientBrush>
             </Border.Background>
 
@@ -82,6 +99,10 @@
                         <DataTemplate DataType="{x:Type viewModelPasswordComponents:SearchPasswordViewModel}">
                             <viewPasswordComponents:SearchPasswordView/>
                         </DataTemplate>
+                        <DataTemplate DataType="{x:Type viewModelPasswordComponents:PasswordGeneratorViewModel}">
+                            <viewPasswordComponents:PasswordGeneratorView/>
+                        </DataTemplate>
+
                 </Grid.Resources>
 
                 <Rectangle Panel.ZIndex="99" Fill="Gray" Opacity="0.3" RadiusX="12" RadiusY="12" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"  Visibility="{Binding IsModalOpen , Converter={StaticResource BooleanToVisibilityConverter}}"/>

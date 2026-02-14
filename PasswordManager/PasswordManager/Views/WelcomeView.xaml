@@ -42,7 +42,7 @@
                        FontWeight="Medium"
                        HorizontalAlignment="Center"
                        FontFamily="Montserrat"/>
-            <TextBlock Text="Developed by LoginMatthew! © - 2024"               
+            <TextBlock Text="Developed by LoginMatthew! © - 2024-2026"               
                        Foreground="DarkGray"
                        FontSize="18"
                        FontWeight="Medium"

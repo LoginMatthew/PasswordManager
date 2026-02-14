@@ -10,10 +10,9 @@ namespace PasswordManager.ViewModels.PasswordViewModels
     public class PasswordViewModel : ViewModelBase
     {
         //Fields
-        private readonly PasswordListStore passwordListStore;
         private ViewModelBase passwordContent;
         private bool isShowPassword;
-        public event Action ActionContentChanged;
+        private string numberOfItmes;
 
         public bool IsShowPassword
         {
@@ -27,6 +26,16 @@ namespace PasswordManager.ViewModels.PasswordViewModels
             }
         }
 
+        public string NumberOfItmes
+        {
+            get => numberOfItmes;
+            set
+            {
+                numberOfItmes = value;
+                OnPropertyChanged("NumberOfItmes");
+            }
+        }
+
         public ViewModelBase PasswordContent
         {
             get => passwordContent;
@@ -34,26 +43,39 @@ namespace PasswordManager.ViewModels.PasswordViewModels
             {
                 passwordContent = value;
                 OnPropertyChanged(nameof(PasswordContent));
-                ActionContentChanged?.Invoke();
             }
         }
 
         public ICommand AddSiteCommand { get; }
         public ICommand SearchCommand { get; }
-        public ICommand RealoadCommand { get; }
+        public ICommand ReloadCommand { get; }
 
-        public PasswordViewModel(PasswordListStore passwordListStore, PasswordListViewModel passwordListViewModel, ViewModelBase passwordContentViewModel, INavigationService addSiteViewModel, ModalNavigationStore modalNavigationStore, INavigationService closeNavigationService)
+        public PasswordViewModel(PasswordListStore passwordListStore, ViewModelBase passwordContentViewModel, INavigationService addSiteViewModel, ModalNavigationStore modalNavigationStore, INavigationService closeNavigationService)
         {
-            this.passwordListStore = passwordListStore;
             this.PasswordContent = passwordContentViewModel;
 
             var search = new SearchPasswordViewModel();
             search.SetCommands(new SearchPasswordAsyncCommand(search, passwordListStore, closeNavigationService), new NavigateCommand(closeNavigationService));
             NavigationModalService<SearchPasswordViewModel> searchNavigationService = new NavigationModalService<SearchPasswordViewModel>(modalNavigationStore, () => search);
 
-            RealoadCommand = new LoadPasswordViewModelCommand(passwordListStore, passwordListViewModel);
+            ReloadCommand = new LoadPasswordViewModelCommand(passwordListStore, (PasswordListViewModel)passwordContentViewModel);
             SearchCommand = new NavigateCommand(searchNavigationService);
-            AddSiteCommand = new NavigateCommand(addSiteViewModel);     
+            AddSiteCommand = new NavigateCommand(addSiteViewModel);
+
+            (PasswordContent as PasswordListViewModel).PasswordListCollectionChanged += ChangedPasswordListDisplayedItem;
+        }
+
+        public void ChangedPasswordListDisplayedItem()
+        {
+            NumberOfItmes = "Result: " + (PasswordContent as PasswordListViewModel).PasswordListItems.Count();
+        }
+
+        public override void Dispose()
+        {
+            (PasswordContent as PasswordListViewModel).PasswordListCollectionChanged -= ChangedPasswordListDisplayedItem;
+
+            //Just call the base in any case
+            base.Dispose();
         }
     }
 }

@@ -2,6 +2,7 @@
 using PasswordManager.Commands.AddCommands;
 using PasswordManager.Services;
 using PasswordManager.Stores;
+using System.Windows.Input;
 
 namespace PasswordManager.ViewModels.PasswordViewModels.Components
 {
@@ -9,10 +10,23 @@ namespace PasswordManager.ViewModels.PasswordViewModels.Components
     {
         public string PageHeader => "Add new Site";
         public PasswordDetailFormViewModel ContentPasswordDetailFormViewModel { get; set; }
+        public override ICommand CancelCommand { get; }
 
-        public AddPasswordViewModel(PasswordDetailFormViewModel passwordDetailFormViewModel, PasswordListStore passwordListStore, INavigationService closeNavigationService)
+        public AddPasswordViewModel(
+            PasswordDetailFormViewModel passwordDetailFormViewModel,
+            PasswordListStore passwordListStore,
+            INavigationService closeNavigationService,
+            INavigationService openPasswordGeneratorNavigation)
         {
-            passwordDetailFormViewModel.SetCommand(new AddPasswordAsyncCommand(this, passwordListStore, closeNavigationService), new NavigateCommand(closeNavigationService));
+            CancelCommand = new NavigateCommand(closeNavigationService);
+
+            passwordDetailFormViewModel.SetCommand(
+                new AddPasswordAsyncCommand(this, passwordListStore, closeNavigationService),
+                CancelCommand,
+                null,
+                new NavigateCommand(openPasswordGeneratorNavigation)
+            );
+
             ContentPasswordDetailFormViewModel = passwordDetailFormViewModel;
         }
     }

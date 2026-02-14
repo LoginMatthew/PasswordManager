@@ -45,6 +45,8 @@ namespace PasswordManager.ViewModels
         public ICommand ShowDashBoardViewCommand { get; }
 
         private ICommand StartLoadSettingCommand { get; }
+        public object ContentViewModel { get; } = new DummyContentViewModel();
+
         //Constructor
         public WelcomeViewModel(SettingDataStore settingDataStore, INavigationService navigationService, NavigationSideViewModel navigationSideViewModel)
         {
@@ -55,11 +57,8 @@ namespace PasswordManager.ViewModels
             ShowDashBoardViewCommand = new StartCommand(navigationService);
 
             StartLoadSettingCommand = new LoadSettingCommand(settingDataStore);
-
-
+            
             StartLoadSettingCommand.Execute(null);
-
-
         }
 
 

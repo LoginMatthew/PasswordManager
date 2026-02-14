@@ -8,7 +8,8 @@ namespace PasswordManager.ViewModels
     {
         //Properties
         public NavigationSideViewModel NavigationSideViewModel { get; }
-        public ICommand NavigateHomeCommand { get; }
+
+        public object ContentViewModel { get; } = new DummyContentViewModel();
 
         //Constructor
         public DashBoardViewModel(NavigationSideViewModel navigationSideViewModel)

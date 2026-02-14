@@ -4,6 +4,6 @@ namespace PasswordManager.Domain.Commands
 {
     public interface IGetAllItemWithSettingCommand<T> where T :BaseModel
     {
-        Task<IEnumerable<T>> Excute(SettingModel setting);
+        Task<IEnumerable<T>> Execute(SettingModel setting);
     }
 }

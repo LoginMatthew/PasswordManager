@@ -12,110 +12,195 @@
         <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
         <converters:IsEnabledConverter x:Key="IsEnabledConverter"/>
     </UserControl.Resources>
-    
-    <Grid Margin="10 0 0 0">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="85"/>
-            <RowDefinition/>
-            <RowDefinition Height="40"/>
-            <RowDefinition Height="30"/>
-        </Grid.RowDefinitions>
-
-        <Grid Grid.Row="0">
+    <ScrollViewer>
+        <Grid Margin="10 0 0 0">
             <Grid.RowDefinitions>
-                <RowDefinition Height="35"/>
-                <RowDefinition Height="30"/>
-                <RowDefinition Height="25"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+
             </Grid.RowDefinitions>
-            <TextBlock Grid.Row="0" Text="Settings" FontSize="25" FontWeight="Bold"/>
-            <CheckBox Grid.Row="1"
-                      Margin="0 10 0 0"
-                      ToolTip="Passwords will be stored according to the data embedded in the program!"
-                      IsChecked="{Binding EmbededDataSetting, Mode=TwoWay}" >Use embeded default Settings</CheckBox>
-            <Label Grid.Row="2">*Existing file is over written! </Label>
-        </Grid>
 
-        <Grid Grid.Row="1" Margin="0 5 0 0">
-            <Grid>
+            <Grid Grid.Row="0">
                 <Grid.RowDefinitions>
+                    <RowDefinition Height="35"/>
                     <RowDefinition Height="30"/>
-                    <RowDefinition Height="40"/>
-                    <RowDefinition Height="40"/>
-                    <RowDefinition Height="40"/>
-                    <RowDefinition Height="40"/>
-                    <RowDefinition Height="40"/>
-                    <RowDefinition Height="40"/>
-                    <RowDefinition Height="40"/>
+                    <RowDefinition Height="25"/>
                 </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Settings" FontSize="25" FontWeight="Bold"/>
+                <CheckBox Grid.Row="1"
+                          Margin="0 10 0 0"
+                          ToolTip="Passwords will be stored according to the data embedded in the program!"
+                          IsChecked="{Binding EmbededDataSetting, Mode=TwoWay}" >Use embeded default Settings</CheckBox>
+                <Label Grid.Row="2">*Existing file is over written!</Label>
+            </Grid>
 
-                <TextBlock Grid.Row="0" Text="Password Settings" FontSize="18" FontWeight="Bold"/>
-                <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="File Name (Without extension):" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="15"/>
-                    <TextBox Margin="10,0,0,0"
-                             Text="{Binding SourceFileName}"
-                             Width="600"
-                             Height="30"
-                             ToolTip="The name of the file where the passwords will be stored can be changed as desired."
-                             VerticalContentAlignment="Center"/>
-                </StackPanel>
+            <Grid Grid.Row="1" Margin="0 5 0 0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="30"/>
+                        <RowDefinition Height="40"/>
+                        <RowDefinition Height="40"/>
+                        <RowDefinition Height="120"/>
+                        <RowDefinition Height="80"/>
+                        <RowDefinition Height="70"/>
+                    </Grid.RowDefinitions>
 
-                <StackPanel Grid.Row="2" Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock TextWrapping="Wrap" Text="File Type"  FontSize="15"/>
-                    <ComboBox Margin="10,0,0,0"
-                              Width="120"
-                              FontSize="15"
-                              ToolTip="Select the file type where you want to store the passwords!"
-                              HorizontalContentAlignment="Center"
-                              IsEnabled="{Binding EmbededDataSetting, Converter={StaticResource InverseBooleanToVisibilityConverter}, Mode=OneWay}"
-                              VerticalContentAlignment="Center"
-                              SelectedItem="{Binding SelectedSourceFileType}"
-                              ItemsSource="{Binding FileTypeList}"/>
+                    <TextBlock Grid.Row="0" Text="Password Settings" FontSize="18" FontWeight="Bold"/>
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="File Name (Without extension):" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="15"/>
+                        <TextBox Margin="10,0,0,0"
+                                 Text="{Binding SourceFileName}"
+                                 Width="600"
+                                 Height="30"
+                                 ToolTip="The name of the file where the passwords will be stored can be changed as desired."
+                                 VerticalContentAlignment="Center"
+                                 IsEnabled="{Binding EmbededDataSetting, Converter={StaticResource InverseBooleanToVisibilityConverter}, Mode=OneWay}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock TextWrapping="Wrap" Text="File Type"  FontSize="15"/>
+                        <ComboBox Margin="10,0,0,0"
+                                  Width="120"
+                                  FontSize="15"
+                                  ToolTip="Select the file type where you want to store the passwords!"
+                                  HorizontalContentAlignment="Center"
+                                  IsEnabled="{Binding EmbededDataSetting, Converter={StaticResource InverseBooleanToVisibilityConverter}, Mode=OneWay}"
+                                  VerticalContentAlignment="Center"
+                                  SelectedItem="{Binding SelectedSourceFileType}"
+                                  ItemsSource="{Binding FileTypeList}"/>
+                    </StackPanel>
+                    <Grid Grid.Row="3" IsEnabled="{Binding EmbededDataSetting, Converter={StaticResource InverseBooleanToVisibilityConverter}, Mode=OneWay}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center">
+                            <CheckBox x:Name="UseEncryption" IsChecked="{Binding UseEncryption, Mode=TwoWay}">Use Encryption</CheckBox>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock TextWrapping="Wrap" Text="Encryption Type"  FontSize="15"/>
+                            <ComboBox Margin="10,0,0,0"
+                                      Width="160"
+                                      FontSize="15"
+                                      HorizontalContentAlignment="Center"
+                                      VerticalContentAlignment="Center"
+                                      SelectedItem="{Binding SelectedSourceEncrpytionType}"
+                                      ItemsSource="{Binding EncyptionDataList}"
+                                      IsEnabled="{Binding UseEncryption, Mode=OneWay}"/>
+                        </StackPanel>
+                        <CheckBox Grid.Row="2" VerticalAlignment="Center" x:Name="UseUniqueSymetricKey" IsEnabled="{Binding UseEncryption, Mode=OneWay}"  IsChecked="{Binding UseUniqueSymetricKey, Mode=TwoWay}">Use your own unique key (Character length is 16!)</CheckBox>
+                        <StackPanel Grid.Row="3" Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="Symetric Key:" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="15"/>
+                            <TextBox Margin="10 0 0 0"
+                                     Text="{Binding SymetricKey}"
+                                     Width="720"
+                                     Height="30"
+                                     ToolTip="Only Alphabet characters are accepted!"
+                                     VerticalContentAlignment="Center">
+                                <TextBox.IsEnabled>
+                                    <MultiBinding Converter="{StaticResource IsEnabledConverter}">
+                                        <Binding ElementName="UseUniqueSymetricKey" Path="IsChecked"/>
+                                        <Binding ElementName="UseEncryption" Path="IsChecked"/>
+                                    </MultiBinding>
+                                </TextBox.IsEnabled>
+                            </TextBox>
+                        </StackPanel>
+                    </Grid>
+                    <Grid Grid.Row="4" IsEnabled="{Binding EmbededDataSetting, Converter={StaticResource InverseBooleanToVisibilityConverter}, Mode=OneWay}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Change Theme"  FontSize="18" Grid.Row="0"/>
+                        <StackPanel Grid.Row="1" Orientation="Horizontal">
+                            <ComboBox  Height="30" Width="150" ItemsSource="{Binding Themes}" SelectedItem="{Binding SelectedTheme}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+                      
+                        </StackPanel>
+
+
+
+                    </Grid>
+                    <Grid Grid.Row="5" Margin="0 35 0 0">
+                        <Button Content="Apply"
+                                HorizontalAlignment="Center"
+                                Command="{Binding ApplyCommand}"
+                                ToolTip="Applying the changed setting(s)"
+                                Width="200"
+                                Height="35"        
+                                Style="{StaticResource UniversalButton}"/>
+                    </Grid>
+                </Grid>
+            </Grid>
+            <Grid Grid.Row="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="25"/>
+                    <RowDefinition Height="70"/>
+                    <RowDefinition Height="70"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Export &amp; Import files" FontSize="20" FontWeight="Bold"/>
+                <StackPanel Grid.Row="1" Orientation="Vertical">
+                    <Grid Margin="0 5 0 5">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Selected folder Path: " Grid.Column="0"  VerticalAlignment="Center" FontSize="14"/>
+                        <TextBlock  Grid.Column="1"  x:Name="SelectedExportFolderTXTBlock" Text="{Binding ExportPath, Mode=TwoWay}" VerticalAlignment="Center"/>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="browse" Click="Button_Click_ExportFolderSelect"
+                                ToolTip="Select destination folder path where the files will be compressed!"
+                                Width="150"
+                                Height="30"  
+                                FontSize="18"
+                                Style="{StaticResource UniversalButton}"/>
+                        <Button Content="Export"
+                                Command="{Binding ExportCommand}"
+                                IsEnabled="{Binding CanExportCommand}"
+                                ToolTip="Export setting and passwrod file"
+                                Width="150"
+                                Height="30"             
+                                FontSize="18"
+                                Margin="10,0,0,0"
+                                Style="{StaticResource UniversalButton}"/>
+                    </StackPanel>
                 </StackPanel>
-                <StackPanel Grid.Row="3" Orientation="Horizontal" VerticalAlignment="Center">
-                    <CheckBox x:Name="UseEncryption" IsEnabled="{Binding EmbededDataSetting, Converter={StaticResource InverseBooleanToVisibilityConverter}, Mode=OneWay}" IsChecked="{Binding UseEncryption, Mode=TwoWay}">Use Encryption</CheckBox>
+                <StackPanel Grid.Row="2" Orientation="Vertical">
+                    <Grid Margin="0 5 0 5">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="140"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Selected (Import) File Path: " Grid.Column="0" VerticalAlignment="Center" FontSize="14"/>
+                        <TextBlock x:Name="SelectedImportFileTXTBlock" Grid.Column="1" Text="{Binding ImportPath, Mode=TwoWay}" VerticalAlignment="Center"/>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="browse" Click="Button_Click_ImportFolderSelect"
+                                Width="150"
+                                Height="30"
+                                ToolTip="Select Archived zip file"
+                                FontSize="18"
+                                Style="{StaticResource UniversalButton}"/>
+                        <Button Content="Import"
+                                Command="{Binding ImportCommand}"
+                                IsEnabled="{Binding CanImportCommand}"
+                                ToolTip="Import selected data files. All password and setting will be overwritten."
+                                Width="150"
+                                Height="30"             
+                                FontSize="18"
+                                Margin="10,0,0,0"
+                                Style="{StaticResource UniversalButton}"/>
+                    </StackPanel>
                 </StackPanel>
-                <StackPanel Grid.Row="4" Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock TextWrapping="Wrap" Text="Encryption Type"  FontSize="15"/>
-                    <ComboBox Margin="10,0,0,0"
-                              Width="160"
-                              FontSize="15"
-                              HorizontalContentAlignment="Center"
-                              VerticalContentAlignment="Center"
-                              SelectedItem="{Binding SelectedSourceEncrpytionType}"
-                              ItemsSource="{Binding EncyptionDataList}"
-                              IsEnabled="{Binding UseEncryption, Mode=OneWay}"/>
-                </StackPanel>
-                <CheckBox Grid.Row="5" VerticalAlignment="Center" x:Name="UseUniqueSymetricKey" IsEnabled="{Binding UseEncryption, Mode=OneWay}"  IsChecked="{Binding UseUniqueSymetricKey, Mode=TwoWay}">Use your own unique key (Character length is 16!)</CheckBox>
-                <StackPanel Grid.Row="6" Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="Symetric Key:" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="15"/>
-                    <TextBox Margin="10 0 0 0"
-                             Text="{Binding SymetricKey}"
-                             Width="720"
-                             Height="30"
-                             ToolTip="Only Alphabet characters are accepted!"
-                             VerticalContentAlignment="Center">
-                        <TextBox.IsEnabled>
-                            <MultiBinding Converter="{StaticResource IsEnabledConverter}">
-                                <Binding ElementName="UseUniqueSymetricKey" Path="IsChecked"/>
-                                <Binding ElementName="UseEncryption" Path="IsChecked"/>
-                            </MultiBinding>
-                        </TextBox.IsEnabled>
-                    </TextBox>
-                </StackPanel>
+            </Grid>            
+            <Grid Grid.Row="4" Margin="0 0 10 0">
+                <TextBlock Text="{Binding MessageText}" VerticalAlignment="Center" HorizontalAlignment="Right" TextWrapping="Wrap" FontSize="12"/>
             </Grid>
         </Grid>
-        <Grid Grid.Row="2">
-            <Button Content="Apply"
-                    Command="{Binding ApplyCommand}"
-                    ToolTip="Applying the changed setting(s)"
-                    Width="200"
-                    Height="30"                     
-                    Margin="10,0,0,0"
-                    Style="{StaticResource UniversalButton}"/>
-        </Grid>
-        
-        <Grid Grid.Row="3" Margin="0 0 10 0">
-            <TextBlock Text="{Binding MessageText}" VerticalAlignment="Center" HorizontalAlignment="Right" TextWrapping="Wrap" FontSize="12"/>
-        </Grid>
-    </Grid>
+    </ScrollViewer>
 </UserControl>

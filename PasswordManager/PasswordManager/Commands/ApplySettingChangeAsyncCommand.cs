@@ -1,8 +1,9 @@
-﻿using PasswordManager.Domain.Models;
-using PasswordManager.ViewModels;
-using System.Windows;
+﻿using PasswordManager.Constants;
+using PasswordManager.Domain.Models;
 using PasswordManager.Stores;
+using PasswordManager.ViewModels;
 using System.Text.RegularExpressions;
+using System.Windows;
 
 namespace PasswordManager.Commands
 {
@@ -31,7 +32,7 @@ namespace PasswordManager.Commands
 
             newSettingModel.UseEmbeddedDefaultDataSetting = settingViewModel.EmbededDataSetting;
             newSettingModel.UseEncryption = settingViewModel.UseEncryption;
-            newSettingModel.SourceSettingDataModel.SymetricKey = settingViewModel.SymetricKey != null && settingViewModel.SymetricKey !="" ? settingViewModel.SymetricKey.ToUpper() : settingViewModel.SymetricKey;
+            newSettingModel.SourceSettingDataModel.SymetricKey = settingViewModel.SymetricKey != null && settingViewModel.SymetricKey != "" ? settingViewModel.SymetricKey.ToUpper() : settingViewModel.SymetricKey;
             newSettingModel.SourceSettingDataModel.FileName = settingViewModel.SourceFileName;
             newSettingModel.SourceSettingDataModel.FolderPath = settingDataStore.Setting.SourceSettingDataModel.FolderPath;
             newSettingModel.SourceSettingDataModel.SelectedFileType = settingViewModel.SelectedSourceFileType;
@@ -41,6 +42,26 @@ namespace PasswordManager.Commands
             {
                 if (!newSettingModel.UseEmbeddedDefaultDataSetting)
                 {
+                    if (!string.IsNullOrEmpty(settingViewModel.SelectedTheme))
+                    {
+                        if (settingViewModel.SelectedTheme.ToLower() == "orange")
+                        {
+                            AppTheme.ChangeToThemeOrange();
+                        }
+                        else if (settingViewModel.SelectedTheme.ToLower() == "blue")
+                        {
+                            AppTheme.ChangeToThemeBlue();
+                        }
+                        else if (settingViewModel.SelectedTheme.ToLower() == "purple")
+                        {
+                            AppTheme.ChangeToThemePurple();
+                        }
+                        else if (settingViewModel.SelectedTheme.ToLower() == "green")
+                        {
+                            AppTheme.ChangeToThemeGreen();
+                        }
+                    }
+
                     if (settingDataStore.Setting.SourceSettingDataModel.FileName != settingViewModel.SourceFileName ||
                         settingDataStore.Setting.SourceSettingDataModel.SelectedFileType != settingViewModel.SelectedSourceFileType)
                     {
@@ -62,7 +83,7 @@ namespace PasswordManager.Commands
                         {
                             settingViewModel.MessageText = "Symetric key was not modified!";
                         }
-                        else if (settingViewModel.UseUniqueSymetricKey && (settingViewModel.SymetricKey != null && settingViewModel.SymetricKey != "" && !Regex.IsMatch(settingViewModel.SymetricKey, @"^[a-zA-Z]+$")) )
+                        else if (settingViewModel.UseUniqueSymetricKey && (settingViewModel.SymetricKey != null && settingViewModel.SymetricKey != "" && !Regex.IsMatch(settingViewModel.SymetricKey, @"^[a-zA-Z]+$")))
                         {
                             settingViewModel.MessageText = "Symetric key contains invalid character(s)!";
                         }
@@ -73,6 +94,7 @@ namespace PasswordManager.Commands
                         else
                         {
                             await UpdateSetting("Update Done.");
+                            await settingDataStore.UpdateTheme(settingViewModel.SelectedTheme.ToLower());
                         }
                         if (settingViewModel.UseUniqueSymetricKey)
                             settingViewModel.UseUniqueSymetricKey = false;
@@ -82,25 +104,38 @@ namespace PasswordManager.Commands
                         settingViewModel.MessageText = "Encryption type was not selected!";
                     }
 
-                    if(!newSettingModel.UseEncryption)
+                    if (!newSettingModel.UseEncryption)
                     {
                         settingViewModel.UseUniqueSymetricKey = false;
                         newSettingModel.SourceSettingDataModel.SymetricKey = "";
                         newSettingModel.SourceSettingDataModel.SelectedEncryptionType = "";
                         settingViewModel.SelectedSourceEncrpytionType = null;
                         await UpdateSetting("Update Done.");
+                        await settingDataStore.UpdateTheme(settingViewModel.SelectedTheme.ToLower());
                     }
                 }
                 else
                 {
-                    await UpdateSetting("Embeded data setting is used!");
+                    if (newSettingModel.UseEmbeddedDefaultDataSetting != settingDataStore.Setting.UseEmbeddedDefaultDataSetting)
+                    {
+                        await UpdateSetting("Embeded data setting is used!");
 
-                    settingViewModel.UseUniqueSymetricKey = false;
-                    settingViewModel.UseEncryption = settingDataStore.Setting.UseEncryption;
-                    settingViewModel.SymetricKey = settingDataStore.Setting.SourceSettingDataModel.SymetricKey;
-                    settingViewModel.SourceFileName = settingDataStore.Setting.SourceSettingDataModel.FileName;
-                    settingViewModel.SelectedSourceFileType = settingDataStore.Setting.SourceSettingDataModel.SelectedFileType;
-                    settingViewModel.SelectedSourceEncrpytionType = null;
+                        settingViewModel.UseUniqueSymetricKey = false;
+                        settingViewModel.UseEncryption = settingDataStore.Setting.UseEncryption;
+                        settingViewModel.SymetricKey = settingDataStore.Setting.SourceSettingDataModel.SymetricKey;
+                        settingViewModel.SourceFileName = settingDataStore.Setting.SourceSettingDataModel.FileName;
+                        settingViewModel.SelectedSourceFileType = settingDataStore.Setting.SourceSettingDataModel.SelectedFileType;
+                        settingViewModel.SelectedSourceEncrpytionType = null;
+                        settingViewModel.SelectedTheme = "blue";
+
+                        AppTheme.ChangeToThemeBlue();
+
+                        await settingDataStore.UpdateTheme(settingViewModel.SelectedTheme.ToLower());
+                    }
+                    else
+                    {
+                        settingViewModel.MessageText = "Nothing changed in case of embeded setting!";
+                    }
                 }
 
             }

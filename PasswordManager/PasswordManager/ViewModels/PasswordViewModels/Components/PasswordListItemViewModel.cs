@@ -58,7 +58,17 @@ namespace PasswordManager.ViewModels.PasswordViewModels.Components
             PasswordModel = passwordModel;
             this.isShowPassword = isShowPassword;
 
-            var edit = new EditPasswordViewModel(passwordListStore, passwordModel, closeNavigationService);
+            var generatorNavigation = new NavigationModalService<PasswordGeneratorViewModel>(
+                        modalNavigationStore,
+                        () =>
+                        {
+                            modalNavigationStore.PreviousChildView = modalNavigationStore.CurrentChildView;
+                            return new PasswordGeneratorViewModel(modalNavigationStore);
+                        });
+
+
+            var edit = new EditPasswordViewModel(passwordListStore, passwordModel, closeNavigationService, generatorNavigation);
+
             NavigationModalService<EditPasswordViewModel> navigationService = new NavigationModalService<EditPasswordViewModel>(modalNavigationStore, () => edit);
             PasswordToClipoardCommand = new ReversePasswordToClipboardCommand(passwordModel.Password, passwordListStore);
             EditCommand = new NavigateCommand(navigationService);

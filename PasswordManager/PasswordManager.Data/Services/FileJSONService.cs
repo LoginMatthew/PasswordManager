@@ -1,208 +1,102 @@
-﻿
-using PasswordManager.Domain.Models;
-using System.Data;
+﻿using PasswordManager.Domain.Models;
 using System.IO;
 using System.Reflection;
 using System.Text.Json;
 
 namespace PasswordManager.Data.Services
 {
-    internal class FileJSONService<T> where T : BaseModel
+    public class FileJSONService<T> : IFileJSONService<T> where T : BaseModel
     {
-        public FileJSONService()
+        private static readonly JsonSerializerOptions DefaultOptions = new()
         {
+            WriteIndented = true,
+            DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull,
+            PropertyNameCaseInsensitive = true
+        };
 
+        private static void ArgumentCheck(string folderName, string fileNameWithExtension, object data)
+        {
+            if (string.IsNullOrWhiteSpace(folderName))
+                throw new ArgumentNullException(nameof(folderName));
+            if (string.IsNullOrWhiteSpace(fileNameWithExtension))
+                throw new ArgumentNullException(nameof(fileNameWithExtension));
+            if (data == null)
+                throw new ArgumentNullException(nameof(data));
         }
 
-        private void ArgumentCheck(string folderName, string fileNameWithExtension, T data)
-        {
-            if (folderName == null || fileNameWithExtension == null || data == null)
-            {
-                throw new ArgumentNullException();
-            }
-        }
+        private static string GetFullPath(string folderName, string fileNameWithExtension) => Path.Combine(folderName, fileNameWithExtension);
 
-        private void ArgumentCheck(string folderName, string fileNameWithExtension, List<T> data)
-        {
-            if (folderName == null || fileNameWithExtension == null || data == null)
-            {
-                throw new ArgumentNullException();
-            }
-        }
-
-        public async Task WriteOutADataRow(string folderName, string fileNameWithExtension, T data, bool cerateNewFile = false)
+        public async Task WriteOutADataRow(string folderName, string fileNameWithExtension, T data, bool createNewFile = false)
         {
             ArgumentCheck(folderName, fileNameWithExtension, data);
-
-            string fileWithFolder = folderName + "\\" + fileNameWithExtension;
-            List<T> dataList = new List<T>();
-            
-
             HandlerFolderFile.CheckFolderStructuresWithUniqueName(folderName);
 
-            FileStream fileStream;
+            string filePath = GetFullPath(folderName, fileNameWithExtension);
+            var dataList = new List<T>();
 
-            if (!File.Exists(fileWithFolder) || cerateNewFile)
+            if (File.Exists(filePath) && !createNewFile)
             {
-                fileStream = File.Create(fileWithFolder);
-            }
-            else
-            {                
-                dataList = await GetDataRows(folderName, fileNameWithExtension) as List<T>;
-                fileStream = File.OpenWrite(fileWithFolder);
+                dataList = (await GetDataRows(folderName, fileNameWithExtension)).ToList();
             }
 
             dataList.Add(data);
 
-            try
-            {
-                await JsonSerializer.SerializeAsync(fileStream, dataList, new JsonSerializerOptions()
-                {
-                    WriteIndented = true,
-                    DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
-                });
-            }
-            catch (Exception e) 
-            {
-                throw;
-            }
-            
-            fileStream.Close();
+            using var fileStream = new FileStream(filePath, FileMode.Create, FileAccess.Write);
+            await JsonSerializer.SerializeAsync(fileStream, dataList, DefaultOptions);
         }
 
         public async Task WriteOutADataListRows(string folderName, string fileNameWithExtension, List<T> dataList)
         {
             ArgumentCheck(folderName, fileNameWithExtension, dataList);
-            string fileWithFolder = folderName + "\\" + fileNameWithExtension;
             HandlerFolderFile.CheckFolderStructuresWithUniqueName(folderName);
 
-            FileStream fileStream;
-            try
-            {
-                //Delete old file
-                File.Delete(fileWithFolder);
+            string filePath = GetFullPath(folderName, fileNameWithExtension);
 
-                fileStream = new FileStream(fileWithFolder, FileMode.CreateNew, FileAccess.Write);
-
-                await JsonSerializer.SerializeAsync(fileStream, dataList, new JsonSerializerOptions()
-                {
-                    WriteIndented = true,
-                    DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
-                });
-            }
-            catch (Exception e)
-            {
-                throw;
-            }
-
-            fileStream.Close();
+            using var fileStream = new FileStream(filePath, FileMode.Create, FileAccess.Write);
+            await JsonSerializer.SerializeAsync(fileStream, dataList, DefaultOptions);
         }
 
         public async Task<IEnumerable<T>> GetDataRows(string folderName, string fileNameWithExtension)
         {
-            List<T> dataRows = new List<T>();
-
             HandlerFolderFile.CheckFolderStructuresWithUniqueName(folderName);
+            string filePath = GetFullPath(folderName, fileNameWithExtension);
 
-            string fileWithFolder = folderName + "\\" + fileNameWithExtension;
+            if (!File.Exists(filePath))
+                return new List<T>();
 
-            JsonSerializerOptions _optionReader = new JsonSerializerOptions()
-            {
-                PropertyNameCaseInsensitive = true
-            };
-            if (HandlerFolderFile.IsFileExistInGivenFolderwithFullPath(fileWithFolder))
-            {
-                try
-                {
-                    FileStream fileStream = File.OpenRead(fileWithFolder);
-                    dataRows = await JsonSerializer.DeserializeAsync<List<T>>(fileStream, _optionReader);
-                    fileStream.Close();
-                }
-                catch (Exception e)
-                {
-                    throw;
-                }                
-            }
-
-            return dataRows;
+            using var fileStream = File.OpenRead(filePath);
+            return await JsonSerializer.DeserializeAsync<List<T>>(fileStream, DefaultOptions) ?? new List<T>();
         }
 
-        public async Task<T> GetData(string folderName, string fileNameWithExtension)
+        public async Task<T?> GetData(string folderName, string fileNameWithExtension)
         {
-            T data = null;
-
-            HandlerFolderFile.CheckFolderStructuresWithUniqueName(folderName);
-            string fileWithFolder = folderName + "\\" + fileNameWithExtension;
-
-            JsonSerializerOptions _optionReader = new JsonSerializerOptions()
-            {
-                PropertyNameCaseInsensitive = true
-            };
-
-            if (HandlerFolderFile.IsFileExistInGivenFolderwithFullPath(fileWithFolder))
-            {
-                try
-                {
-                    FileStream fileStream = File.OpenRead(fileWithFolder);
-                    List<T> resultList = await JsonSerializer.DeserializeAsync<List<T>>(fileStream, _optionReader);
-                    data = resultList.FirstOrDefault();
-                    fileStream.Close();
-                }
-                catch (Exception e)
-                {
-                    throw;
-                }
-            }
-
-            return data;
+            var rows = await GetDataRows(folderName, fileNameWithExtension);
+            return rows.FirstOrDefault();
         }
 
         public async Task UpdateADataRow(string folderName, string fileNameWithExtension, T data)
         {
-            try
-            {
-                var DataType = data.GetType();
-                PropertyInfo prop = DataType?.GetProperty("Id");
-                var DataValue = prop?.GetValue(data);
+            var dataRows = (await GetDataRows(folderName, fileNameWithExtension)).ToList();
 
-                List<T> dataRows = await GetDataRows(folderName, fileNameWithExtension) as List<T>;
-                T foundItem = null;
-                foreach (var row in dataRows)
-                {
-                    if (DataValue.ToString() == row.GetType().GetProperty("Id").GetValue(row).ToString())
-                    {
-                        foundItem = row;
-                        break;
-                    }
-                }
-                
-                dataRows.Remove(foundItem);
-                dataRows.Add(data);
-                dataRows.OrderBy(x => x.GetType().GetProperty("Id"));
+            var idValue = data.GetType().GetProperty("Id")?.GetValue(data)?.ToString();
+            var existing = dataRows.FirstOrDefault(x =>
+                x.GetType().GetProperty("Id")?.GetValue(x)?.ToString() == idValue);
 
-                await WriteOutADataListRows(folderName, fileNameWithExtension, dataRows);
-            }
-            catch (Exception)
-            {
-                throw;
-            }            
+            if (existing != null)
+                dataRows.Remove(existing);
+
+            dataRows.Add(data);
+
+            await WriteOutADataListRows(folderName, fileNameWithExtension, dataRows);
         }
 
         public async Task DeleteADataRow(string folderName, string fileNameWithExtension, string id)
         {
-            try
-            {
-                List<T> dataRows = await GetDataRows(folderName, fileNameWithExtension) as List<T>;
+            var dataRows = (await GetDataRows(folderName, fileNameWithExtension))
+                .Where(x => x.GetType().GetProperty("Id")?.GetValue(x)?.ToString() != id)
+                .ToList();
 
-                dataRows?.RemoveAll(x => x.GetType().GetProperty("Id").GetValue(x).ToString() == id);
-                dataRows.OrderBy(x => x.GetType().GetProperty("Id"));
-
-                await WriteOutADataListRows(folderName, fileNameWithExtension, dataRows);
-            }
-            catch (Exception)
-            {
-                throw;
-            }            
+            await WriteOutADataListRows(folderName, fileNameWithExtension, dataRows);
         }
     }
 }

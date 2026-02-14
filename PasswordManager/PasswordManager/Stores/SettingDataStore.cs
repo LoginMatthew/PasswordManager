@@ -14,6 +14,7 @@ namespace PasswordManager.Stores
         private Lazy<Task> _initilaizeLazy;
         private ObservableCollection<string> fileTypeList;
         private ObservableCollection<string> encyptionDataList;
+        private ObservableCollection<string> themes;
         private SettingDao settingDao;
 
         public event Action SettingsLoaded;
@@ -31,19 +32,25 @@ namespace PasswordManager.Stores
             set => fileTypeList = value;
         }
 
-        
+        public ObservableCollection<string> Themes
+        {
+            get => themes;
+            set => themes = value;
+        }
+
         public ObservableCollection<string> EncyptionDataList
         {
             get => encyptionDataList;
             set => encyptionDataList = value;
         }
 
-        public SettingDataStore(ObservableCollection<string> encyptionDataList, ObservableCollection<string> fileTypeList, SettingModel setting , SettingDao settingDao)
+        public SettingDataStore(ObservableCollection<string> encyptionDataList, ObservableCollection<string> fileTypeList, ObservableCollection<string> themeList, SettingModel setting , SettingDao settingDao)
         {
             this.Setting = setting;
             this.EncyptionDataList = encyptionDataList;
             this.FileTypeList = fileTypeList;
             this.settingDao = settingDao;
+            this.themes = themeList;
 
             _initilaizeLazy = new Lazy<Task>(Initialize);
         }
@@ -66,10 +73,33 @@ namespace PasswordManager.Stores
             OnSettingUpdatedMode(item);
         }
 
+        public async Task UpdateTheme(string themeColor)
+        {
+            this.Setting.Theme = themeColor;
+            await settingDao.UpdatedSetting(this.Setting);
+            OnSettingUpdatedMode(this.Setting);
+        }
+
         public async Task UpdateSetting(SettingModel newSetting, SettingModel oldSetting)
         {
             this.Setting = await settingDao.AddSetting(newSetting);
             ChangeInSettingFile?.Invoke(oldSetting);
+        }
+
+        public async Task<bool> CompressData(string selectedFolder)
+        {
+            return await settingDao.CompressData(this.Setting, selectedFolder);
+        }
+
+        public async Task<bool> DeCompressData(string selectedFolder)
+        {
+            var resultSetting = await settingDao.DeCompressData(selectedFolder, this.Setting);
+
+            //To load Setting data instead of restart program
+            this.Setting.UseEmbeddedDefaultDataSetting = false;
+            await Initialize();
+
+            return resultSetting;
         }
 
         public async Task Load()

@@ -1,0 +1,78 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+
+    <!-- Background Colors -->
+    <Color x:Key="primaryBackColor1">#e8fced</Color>
+    <Color x:Key="primaryBackColor2">#cbf7d6</Color>
+
+    <!-- Color Palette -->
+    <SolidColorBrush x:Key="color1">#784DFD</SolidColorBrush>
+    <SolidColorBrush x:Key="color2">#bf39a0</SolidColorBrush>
+    <SolidColorBrush x:Key="color3">#c43100</SolidColorBrush>
+    <SolidColorBrush x:Key="color4">#FB539B</SolidColorBrush>
+    <SolidColorBrush x:Key="color5">#009c31</SolidColorBrush>
+    <SolidColorBrush x:Key="color6">#0887d1</SolidColorBrush>
+
+
+    <!-- Panel Colors -->
+    <SolidColorBrush x:Key="panelOverColor" Color = "#aef5c0"/>
+    <SolidColorBrush x:Key="panelActiveColor" Color = "#7ffaa0"/>
+
+    <SolidColorBrush x:Key="FromDashboardBackground" Color = "#46db6b"/>
+    <SolidColorBrush x:Key="toDashboardBackground" Color = "#2cde58"/>
+
+    <!-- DashBoardButton-->
+    <Style x:Key="DashBoardButton" TargetType="Button">
+        <Setter Property="Foreground" Value="Black"/>
+        <!-- <Setter Property="Background" Value="#f2764b"/> -->
+        <Setter Property="Background" Value="#46db6b"/>
+        <Setter Property="BorderThickness" Value="2.0"/>
+        <Setter Property="FontSize" Value="40"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Width" Value="400"/>
+        <Setter Property="Height" Value="200"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}"
+                  CornerRadius="4">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <!--Button Stye on hover (mouse over)-->
+            <Trigger Property="IsMouseOver" Value="True">
+                <Trigger.EnterActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <ColorAnimation Storyboard.TargetProperty="Background.(SolidColorBrush.Color)" To="#0ac739" Duration="0:0:0.1"/>
+                            <ColorAnimation Storyboard.TargetProperty="Foreground.(SolidColorBrush.Color)" To="Black" Duration="0:0:0.1"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <ColorAnimation Storyboard.TargetProperty="Background.(SolidColorBrush.Color)" To="#46db6b" Duration="0:0:0.1"/>
+                            <ColorAnimation Storyboard.TargetProperty="Foreground.(SolidColorBrush.Color)" To="Black" Duration="0:0:0.1"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.ExitActions>
+                <Setter Property="Button.Effect">
+                    <Setter.Value>
+                        <DropShadowEffect Color="Black" Direction="320" ShadowDepth="5" BlurRadius="5" Opacity="0.5" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Background" Value="DarkGray"/>
+                <Setter Property="Opacity" Value="0.7"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+</ResourceDictionary>

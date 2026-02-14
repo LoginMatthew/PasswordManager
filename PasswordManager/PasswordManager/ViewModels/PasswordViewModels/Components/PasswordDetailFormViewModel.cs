@@ -100,7 +100,9 @@ namespace PasswordManager.ViewModels.PasswordViewModels.Components
         public bool CanSubmitCommand => !string.IsNullOrEmpty(Site) && !string.IsNullOrEmpty(Email) && !string.IsNullOrEmpty(Password);
         
         public ICommand SubmitCommand => submitCommand;
-        public ICommand CancelCommand => cancelCommand;
+        public ICommand OpenPasswordGeneratorCommand { get; set; }
+
+        public override ICommand CancelCommand => cancelCommand;
 
         public PasswordDetailFormViewModel()
         {
@@ -115,12 +117,13 @@ namespace PasswordManager.ViewModels.PasswordViewModels.Components
         private string RemoveInvalidCharacters(string text) => text != null ? text.Trim().Replace(" ", "") : "";
         private string RemoveSelicolumns(string text) => text != null ? text.Trim().Replace(";", "") : "";
 
-        public void SetCommand(ICommand submitCommand, ICommand cancelCommand, ICommandWithReturn reversePasswordText = null)
+        public void SetCommand(ICommand submitCommand, ICommand cancelCommand, ICommandWithReturn reversePasswordText = null, ICommand openPasswordGeneratorCommand = null)
         {
             this.submitCommand = submitCommand;
             this.cancelCommand = cancelCommand;
+            this.OpenPasswordGeneratorCommand = openPasswordGeneratorCommand;
 
-            if(reversePasswordText!= null && password != null && password != "" && reversePasswordText != null)
+            if (reversePasswordText!= null && password != null && password != "" && reversePasswordText != null)
             {
                 var result = reversePasswordText.ExecuteWithReturnObject(password);
                 password = result?.GetType()?.GetProperty("Result") != null ? result?.GetType()?.GetProperty("Result")?.GetValue(result).ToString() : password;

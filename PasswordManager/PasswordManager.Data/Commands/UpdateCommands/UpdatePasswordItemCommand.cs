@@ -1,39 +1,61 @@
 ﻿using PasswordManager.Data.Services;
+using PasswordManager.Data.Services.Encryption;
+using PasswordManager.Data.Services.IServices;
 using PasswordManager.Domain.Commands;
 using PasswordManager.Domain.Models;
-using PasswordManager.Services.Encryption;
 
 namespace PasswordManager.Data.Commands.UpdateCommands
 {
     public class UpdatePasswordItemCommand : IUpdateItemWithSettingCommand<PasswordModel>
     {
+        private readonly IAesEncryptionService _aesService;
+        private readonly IRijndaelEncryptionService _rijndaelService;
+        private readonly IFileJSONService<PasswordModel> _jsonService;
+        private readonly IFileTXTService _txtService;
+
+        public UpdatePasswordItemCommand(
+            IAesEncryptionService aesService,
+            IRijndaelEncryptionService rijndaelService,
+            IFileJSONService<PasswordModel> jsonService,
+            IFileTXTService txtService)
+        {
+            _aesService = aesService;
+            _rijndaelService = rijndaelService;
+            _jsonService = jsonService;
+            _txtService = txtService;
+        }
+
         public async Task Execute(PasswordModel item, SettingModel setting)
         {
             string password = item.Password;
 
-            if(setting.UseEncryption && setting.SourceSettingDataModel.SymetricKey != null)
+            if (setting.UseEncryption && !string.IsNullOrEmpty(setting.SourceSettingDataModel.SymetricKey))
             {
-                if (setting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric rijndael")
+                string encryptionType = setting.SourceSettingDataModel.SelectedEncryptionType?.ToLower();
+
+                if (encryptionType == "symetric rijndael")
                 {
-                    password = await EncryptionDecrytionWithRijndaelSymmetricService.EncryptWithKeyToString<string>(password, setting.SourceSettingDataModel.SymetricKey);
+                    password = await _rijndaelService.EncryptWithKeyToString<string>(password, setting.SourceSettingDataModel.SymetricKey);
                 }
-                else if (setting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric aes")
+                else if (encryptionType == "symetric aes")
                 {
-                    password = await EncryptionDecrytionWithAESSymmetricService.EncryptString(password, setting.SourceSettingDataModel.SymetricKey);
+                    password = await _aesService.EncryptString(password, setting.SourceSettingDataModel.SymetricKey);
                 }
             }
 
             item.Password = password;
 
-            if (setting.SourceSettingDataModel.SelectedFileType.ToLower() == "json")
+            string fileType = setting.SourceSettingDataModel.SelectedFileType?.ToLower();
+            string folder = setting.SourceSettingDataModel.FolderPath;
+            string fileName = setting.SourceSettingDataModel.GetFileNameWithExtention();
+
+            if (fileType == "json")
             {
-                FileJSONService<PasswordModel> fileJSONHandler = new FileJSONService<PasswordModel>();
-                await fileJSONHandler.UpdateADataRow(setting.SourceSettingDataModel.FolderPath, setting.SourceSettingDataModel.GetFileNameWithExtention(), item);
+                await _jsonService.UpdateADataRow(folder, fileName, item);
             }
-            if (setting.SourceSettingDataModel.SelectedFileType.ToLower() == "txt")
+            else if (fileType == "txt")
             {
-                FileTXTService fileHandler = new FileTXTService();
-                await fileHandler.UpdateADataRow(setting.SourceSettingDataModel.FolderPath, setting.SourceSettingDataModel.GetFileNameWithExtention(), item.Id.ToString(), item.ToWriteOutData());
+                await _txtService.UpdateADataRow(folder, fileName, item.Id.ToString(), item.ToWriteOutData());
             }
         }
     }

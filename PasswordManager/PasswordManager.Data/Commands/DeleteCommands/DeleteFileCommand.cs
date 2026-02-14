@@ -5,15 +5,22 @@ namespace PasswordManager.Data.Commands.DeleteCommands
 {
     public class DeleteFileCommand : IDeleteFileCommand
     {
-        public async Task Execute(string fileNameWithExtention, string folderName)
+        public Task Execute(string fileNameWithExtension, string folderName)
         {
+            if (string.IsNullOrWhiteSpace(fileNameWithExtension))
+                throw new ArgumentNullException(nameof(fileNameWithExtension));
+
+            if (string.IsNullOrWhiteSpace(folderName))
+                throw new ArgumentNullException(nameof(folderName));
+
             try
             {
-                HandlerFolderFile.DeleteFile(fileNameWithExtention, folderName);
+                HandlerFolderFile.DeleteFile(fileNameWithExtension, folderName);
+                return Task.CompletedTask;
             }
             catch (Exception ex)
             {
-                throw;
+                throw new InvalidOperationException($"Selected item could not be deleted. Reason: {ex.Message}", ex);
             }
         }
     }

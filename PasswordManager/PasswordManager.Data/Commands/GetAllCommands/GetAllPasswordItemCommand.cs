@@ -1,4 +1,5 @@
 ﻿using PasswordManager.Data.Services;
+using PasswordManager.Data.Services.IServices;
 using PasswordManager.Domain.Commands;
 using PasswordManager.Domain.Models;
 
@@ -6,42 +7,60 @@ namespace PasswordManager.Data.Commands.GetAllCommands
 {
     public class GetAllPasswordItemCommand : IGetAllItemWithSettingCommand<PasswordModel>
     {
-        public async Task<IEnumerable<PasswordModel>> Excute(SettingModel setting)
+        private readonly IFileJSONService<PasswordModel> _jsonService;
+        private readonly IFileTXTService _txtService;
+
+        // Konstruktor injektálás (Dependency Injection)
+        // Constructor injection (Dependency Injection)
+        public GetAllPasswordItemCommand(IFileJSONService<PasswordModel> jsonService, IFileTXTService txtService)
         {
-            List<PasswordModel> passwordModels = new List<PasswordModel>();
+            _jsonService = jsonService;
+            _txtService = txtService;
+        }
 
-            try
+        public async Task<IEnumerable<PasswordModel>> Execute(SettingModel setting)
+        {
+            var passwordModels = new List<PasswordModel>();
+
+            // Check if a file type is selected
+            if (string.IsNullOrWhiteSpace(setting.SourceSettingDataModel.SelectedFileType))
+                throw new InvalidOperationException("No selected file type");
+
+            string fileType = setting.SourceSettingDataModel.SelectedFileType.ToLower();
+            string folder = setting.SourceSettingDataModel.FolderPath;
+            string fileName = setting.SourceSettingDataModel.GetFileNameWithExtention();
+
+            if (fileType == "json")
             {
-                if (setting.SourceSettingDataModel.SelectedFileType != null)
+                // For JSON files, use the JSON service
+                var rows = await _jsonService.GetDataRows(folder, fileName);
+                passwordModels = rows.ToList();
+            }
+            else if (fileType == "txt")
+            {
+                // For TXT files, use the TXT service
+                var dataRows = await _txtService.GetDataRows(folder, fileName);
+
+                foreach (var row in dataRows)
                 {
-                    if (setting.SourceSettingDataModel.SelectedFileType.ToLower() == "json")
-                    {
-                        FileJSONService<PasswordModel> fileJSONHandler = new FileJSONService<PasswordModel>();
-                        passwordModels = (await fileJSONHandler.GetDataRows(setting.SourceSettingDataModel.FolderPath, setting.SourceSettingDataModel.GetFileNameWithExtention()) as List<PasswordModel>);
-                    }
-                    else if (setting.SourceSettingDataModel.SelectedFileType.ToLower() == "txt")
-                    {
-                        FileTXTService fileHandler = new FileTXTService();
+                    string[] lineColumns = row.Split(";");
 
-                        IEnumerable<string> dataRows = new List<string>();
-
-                        dataRows = await fileHandler.GetDataRows(setting.SourceSettingDataModel.FolderPath, setting.SourceSettingDataModel.GetFileNameWithExtention());
-
-                        foreach (var row in dataRows)
-                        {
-                            string[] lineColumns = row.Split(";");
-                            passwordModels.Add(new PasswordModel(int.Parse(lineColumns[0]), lineColumns[1], lineColumns[2], DateTime.Parse(lineColumns[3]), lineColumns[4], lineColumns[5] == "null" ? null : lineColumns[5], lineColumns[6] == "null" ? null : lineColumns[6]));
-                        }
-                    }
-                }
-                else
-                {
-                    throw new Exception("No selected file type");
+                    // Process row and create PasswordModel instance
+                    passwordModels.Add(new PasswordModel(
+                        int.Parse(lineColumns[0]),
+                        lineColumns[1],
+                        lineColumns[2],
+                        DateTime.Parse(lineColumns[3]),
+                        lineColumns[4],
+                        lineColumns[5] == "null" ? null : lineColumns[5],
+                        lineColumns[6] == "null" ? null : lineColumns[6]
+                    ));
                 }
             }
-            catch (Exception e)
+            else
             {
-                throw;
+                // If file type is not supported, throw an exception
+                throw new NotSupportedException($"Unsupported file type: {fileType}");
             }
 
             return passwordModels;

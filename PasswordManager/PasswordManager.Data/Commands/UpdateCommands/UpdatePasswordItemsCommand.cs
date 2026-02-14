@@ -1,129 +1,96 @@
 ﻿using PasswordManager.Data.Services;
+using PasswordManager.Data.Services.Encryption;
+using PasswordManager.Data.Services.IServices;
+using PasswordManager.Data.Utilities;
 using PasswordManager.Domain.Commands;
 using PasswordManager.Domain.Models;
-using PasswordManager.Services.Encryption;
-using PasswordManager.Stores;
 
 namespace PasswordManager.Data.Commands.UpdateCommands
 {
     public class UpdatePasswordItemsCommand : IUpdateItemsWithSettingCommand<PasswordModel>
     {
-        private readonly RandomGenerator rg;
-        private string key;
+        private readonly IRandomGenerator _randomGenerator;
+        private readonly IAesEncryptionService _aesService;
+        private readonly IRijndaelEncryptionService _rijndaelService;
+        private readonly IFileJSONService<PasswordModel> _jsonService;
+        private readonly IFileTXTService _txtService;
 
-        public UpdatePasswordItemsCommand()
+        private string _key;
+
+        public UpdatePasswordItemsCommand(
+            IRandomGenerator randomGenerator,
+            IAesEncryptionService aesService,
+            IRijndaelEncryptionService rijndaelService,
+            IFileJSONService<PasswordModel> jsonService,
+            IFileTXTService txtService)
         {
-            rg = new RandomGenerator();
+            _randomGenerator = randomGenerator;
+            _aesService = aesService;
+            _rijndaelService = rijndaelService;
+            _jsonService = jsonService;
+            _txtService = txtService;
         }
 
         private async Task<string> PasswordEncryption(string item, SettingModel newSetting, SettingModel oldSetting)
         {
             string hashedPassword = "";
 
-            //Previously NO was set.
+            // Previously NO encryption
             if (!oldSetting.UseEncryption)
             {
-                //No salt key is set
-                if (newSetting.SourceSettingDataModel.SymetricKey == "" || newSetting.SourceSettingDataModel.SymetricKey == null)
+                if (string.IsNullOrEmpty(newSetting.SourceSettingDataModel.SymetricKey))
                 {
                     if (newSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric aes")
                     {
-                        key = rg.GetRandomlyGeneratedStringWithOutNumber(16);
-                        hashedPassword = await EncryptionDecrytionWithAESSymmetricService.EncryptString(item, key);
+                        _key = _randomGenerator.GenerateLetters(16);
+                        hashedPassword = await _aesService.EncryptString(item, _key);
                     }
                     else if (newSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric rijndael")
                     {
-                        key = rg.GetRandomlyGeneratedStringWithOutNumber(16);
-                        hashedPassword = await EncryptionDecrytionWithRijndaelSymmetricService.EncryptWithKeyToString<string>(item, key);
+                        _key = _randomGenerator.GenerateLetters(16);
+                        hashedPassword = await _rijndaelService.EncryptWithKeyToString<string>(item, _key);
                     }
                 }
-                //A valid key is set by user
-                else if ((newSetting.SourceSettingDataModel.SymetricKey != "" || newSetting.SourceSettingDataModel.SymetricKey != null) && newSetting.SourceSettingDataModel.SymetricKey.Length == 16)
+                else if (newSetting.SourceSettingDataModel.SymetricKey.Length == 16)
                 {
+                    _key = newSetting.SourceSettingDataModel.SymetricKey;
+
                     if (newSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric aes")
-                    {
-                        key = newSetting.SourceSettingDataModel.SymetricKey;
-                        hashedPassword = await EncryptionDecrytionWithAESSymmetricService.EncryptString(item, key);
-                    }
-                    else if(newSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric rijndael")
-                    {
-                        key = newSetting.SourceSettingDataModel.SymetricKey;
-                        hashedPassword = await EncryptionDecrytionWithRijndaelSymmetricService.EncryptWithKeyToString<string>(item, key);
-                    }
+                        hashedPassword = await _aesService.EncryptString(item, _key);
+                    else if (newSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric rijndael")
+                        hashedPassword = await _rijndaelService.EncryptWithKeyToString<string>(item, _key);
                 }
             }
-            //Previously WAS set.
+            // Previously WAS encryption
             else if (oldSetting.UseEncryption)
             {
-                //Previously no Key was set and selection is ok and no new key is set
-                if ((oldSetting.SourceSettingDataModel.SymetricKey == "" || oldSetting.SourceSettingDataModel.SymetricKey == null) && (newSetting.SourceSettingDataModel.SymetricKey == "" || newSetting.SourceSettingDataModel.SymetricKey == null))
-                {
-                    if (oldSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric aes" && newSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == oldSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower())
-                    {
-                        key = rg.GetRandomlyGeneratedStringWithOutNumber(16);
-                        hashedPassword = await EncryptionDecrytionWithAESSymmetricService.EncryptString(item, key);
-                    }
-                    if (oldSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric rijndael" && newSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == oldSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower())
-                    {
-                        key = rg.GetRandomlyGeneratedStringWithOutNumber(16);
-                        hashedPassword = await EncryptionDecrytionWithRijndaelSymmetricService.EncryptWithKeyToString<string>(item, key);
-                    }
-                }
+                string decryptedPassword = "";
 
-                //Previously Key was set and selection is ok and no new key is set
-                else if ((oldSetting.SourceSettingDataModel.SymetricKey != "" || oldSetting.SourceSettingDataModel.SymetricKey != null) && (newSetting.SourceSettingDataModel.SymetricKey == "" || newSetting.SourceSettingDataModel.SymetricKey == null))
+                if (oldSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric aes" &&  newSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric rijndael")
                 {
-                    string deryptedPassword = "";
-                    if (oldSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric aes" && newSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == oldSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower())
-                    {
-                        key = oldSetting.SourceSettingDataModel.SymetricKey;
-                        hashedPassword = await EncryptionDecrytionWithAESSymmetricService.EncryptString(item, key);
-                    }
-                    else if(oldSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric rijndael" && newSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == oldSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower())
-                    {
-                        key = oldSetting.SourceSettingDataModel.SymetricKey;
-                        hashedPassword = await EncryptionDecrytionWithRijndaelSymmetricService.EncryptWithKeyToString<string>(item, key);
-                    }
-                    else if(oldSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric aes" && newSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric rijndael")
-                    {
-                        deryptedPassword = await EncryptionDecrytionWithAESSymmetricService.DecryptString(item, oldSetting.SourceSettingDataModel.SymetricKey);
-                        key = oldSetting.SourceSettingDataModel.SymetricKey;
-                        hashedPassword = await EncryptionDecrytionWithRijndaelSymmetricService.EncryptWithKeyToString<string>(deryptedPassword, key);
-                    }
-                    else if (oldSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric rijndael" && newSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric aes")
-                    {
-                        deryptedPassword = await EncryptionDecrytionWithRijndaelSymmetricService.DeryptDataFromByteArray<string>(item, oldSetting.SourceSettingDataModel.SymetricKey);
-                        key = oldSetting.SourceSettingDataModel.SymetricKey;
-                        hashedPassword = await EncryptionDecrytionWithAESSymmetricService.EncryptString(deryptedPassword, key);
-                    }
+                    decryptedPassword = await _aesService.DecryptString(item, oldSetting.SourceSettingDataModel.SymetricKey);
+                    _key = newSetting.SourceSettingDataModel.SymetricKey ?? oldSetting.SourceSettingDataModel.SymetricKey;
+                    hashedPassword = await _rijndaelService.EncryptWithKeyToString<string>(decryptedPassword, _key);
                 }
-                //Previously Key was set and selection and (new key is set or same key)
-                else if ((oldSetting.SourceSettingDataModel.SymetricKey != "" || oldSetting.SourceSettingDataModel.SymetricKey != null) && (newSetting.SourceSettingDataModel.SymetricKey != "" || newSetting.SourceSettingDataModel.SymetricKey == null) && newSetting.SourceSettingDataModel.SymetricKey.Length == 16)
+                else if (oldSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric rijndael" && newSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric aes")
                 {
-                    string deryptedPassword = "";
-                    if (oldSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric aes" && newSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == oldSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower())
+                    decryptedPassword = await _rijndaelService.DeryptDataFromByteArray<string>(item, oldSetting.SourceSettingDataModel.SymetricKey);
+                    _key = newSetting.SourceSettingDataModel.SymetricKey ?? oldSetting.SourceSettingDataModel.SymetricKey;
+                    hashedPassword = await _aesService.EncryptString(decryptedPassword, _key);
+                }
+                else
+                {
+                    if (oldSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric aes")
                     {
-                        deryptedPassword = await EncryptionDecrytionWithAESSymmetricService.DecryptString(item, oldSetting.SourceSettingDataModel.SymetricKey);
-                        key = newSetting.SourceSettingDataModel.SymetricKey;
-                        hashedPassword = await EncryptionDecrytionWithAESSymmetricService.EncryptString(deryptedPassword, key);
+                        decryptedPassword = await _aesService.DecryptString(item, oldSetting.SourceSettingDataModel.SymetricKey);
+                        _key = newSetting.SourceSettingDataModel.SymetricKey ?? oldSetting.SourceSettingDataModel.SymetricKey;
+                        hashedPassword = await _aesService.EncryptString(decryptedPassword, _key);
                     }
-                    else if(oldSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric rijndael" && newSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == oldSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower())
+                    else if (oldSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric rijndael")
                     {
-                        deryptedPassword = await EncryptionDecrytionWithRijndaelSymmetricService.DeryptDataFromByteArray<string>(item, oldSetting.SourceSettingDataModel.SymetricKey);
-                        key = newSetting.SourceSettingDataModel.SymetricKey;
-                        hashedPassword = await EncryptionDecrytionWithRijndaelSymmetricService.EncryptWithKeyToString<string>(deryptedPassword, key);
-                    }
-                    else if (oldSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric rijndael" && newSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric aes")
-                    {
-                        deryptedPassword = await EncryptionDecrytionWithRijndaelSymmetricService.DeryptDataFromByteArray<string>(item, oldSetting.SourceSettingDataModel.SymetricKey);
-                        key = newSetting.SourceSettingDataModel.SymetricKey;
-                        hashedPassword = await EncryptionDecrytionWithAESSymmetricService.EncryptString(deryptedPassword, key);
-                    }
-                    else if (oldSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric aes" && newSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric rijndael")
-                    {
-                        deryptedPassword = await EncryptionDecrytionWithAESSymmetricService.DecryptString(item, oldSetting.SourceSettingDataModel.SymetricKey);
-                        key = newSetting.SourceSettingDataModel.SymetricKey;
-                        hashedPassword = await EncryptionDecrytionWithRijndaelSymmetricService.EncryptWithKeyToString<string>(deryptedPassword, key);
+                        decryptedPassword = await _rijndaelService.DeryptDataFromByteArray<string>(item, oldSetting.SourceSettingDataModel.SymetricKey);
+                        _key = newSetting.SourceSettingDataModel.SymetricKey ?? oldSetting.SourceSettingDataModel.SymetricKey;
+                        hashedPassword = await _rijndaelService.EncryptWithKeyToString<string>(decryptedPassword, _key);
                     }
                 }
             }
@@ -133,41 +100,26 @@ namespace PasswordManager.Data.Commands.UpdateCommands
 
         private async Task<string> RijndaelDecryptPassword(string item, SettingModel newSetting, SettingModel oldSetting)
         {
-            string hashedPassword = "";
-
-            //Previously key WAS set.
-            if (oldSetting.UseEncryption)
+            if (oldSetting.UseEncryption && !string.IsNullOrEmpty(oldSetting.SourceSettingDataModel.SymetricKey))
             {
-                //Use old key and No new key
-                if (oldSetting.SourceSettingDataModel.SymetricKey != "" || oldSetting.SourceSettingDataModel.SymetricKey != null)
-                {
-                    hashedPassword = await EncryptionDecrytionWithRijndaelSymmetricService.DeryptDataFromByteArray<string>(item, oldSetting.SourceSettingDataModel.SymetricKey);
-                }
+                return await _rijndaelService.DeryptDataFromByteArray<string>(item, oldSetting.SourceSettingDataModel.SymetricKey);
             }
 
-            return hashedPassword;
+            return "";
         }
 
         private async Task<string> AESDecryptPassword(string item, SettingModel newSetting, SettingModel oldSetting)
         {
-            string hashedPassword = "";
-
-            //Previously key WAS set.
-            if (oldSetting.UseEncryption)
+            if (oldSetting.UseEncryption && !string.IsNullOrEmpty(oldSetting.SourceSettingDataModel.SymetricKey))
             {
-                //Use old key and No new key
-                if (oldSetting.SourceSettingDataModel.SymetricKey != "" || oldSetting.SourceSettingDataModel.SymetricKey != null)
-                {
-                    hashedPassword = await EncryptionDecrytionWithAESSymmetricService.DecryptString(item, oldSetting.SourceSettingDataModel.SymetricKey);
-                }
+                return await _aesService.DecryptString(item, oldSetting.SourceSettingDataModel.SymetricKey);
             }
 
-            return hashedPassword;
+            return "";
         }
 
         public async Task<SettingModel> Execute(List<PasswordModel> items, SettingModel newSetting, SettingModel oldSetting)
         {
-
             if ((newSetting.SourceSettingDataModel.SelectedFileType != null && newSetting.SourceSettingDataModel.SelectedEncryptionType != null) || newSetting.UseEmbeddedDefaultDataSetting)
             {
                 foreach (var item in items)
@@ -175,9 +127,8 @@ namespace PasswordManager.Data.Commands.UpdateCommands
                     if (newSetting.UseEncryption)
                     {
                         item.Password = await PasswordEncryption(item.Password, newSetting, oldSetting);
-                        newSetting.SourceSettingDataModel.SymetricKey = key;
+                        newSetting.SourceSettingDataModel.SymetricKey = _key;
                     }
-                    //Remove Encryption
                     else if (oldSetting.UseEncryption || newSetting.UseEmbeddedDefaultDataSetting)
                     {
                         if (oldSetting.SourceSettingDataModel.SelectedEncryptionType.ToLower() == "symetric rijndael")
@@ -195,19 +146,12 @@ namespace PasswordManager.Data.Commands.UpdateCommands
 
                 if (newSetting.SourceSettingDataModel.SelectedFileType.ToLower() == "json")
                 {
-                    FileJSONService<PasswordModel> fileJSONHandler = new FileJSONService<PasswordModel>();
-                    await fileJSONHandler.WriteOutADataListRows(newSetting.SourceSettingDataModel.FolderPath, newSetting.SourceSettingDataModel.GetFileNameWithExtention(), items);
+                    await _jsonService.WriteOutADataListRows(newSetting.SourceSettingDataModel.FolderPath, newSetting.SourceSettingDataModel.GetFileNameWithExtention(), items);
                 }
-
                 else if (newSetting.SourceSettingDataModel.SelectedFileType.ToLower() == "txt")
                 {
-                    FileTXTService fileHandler = new FileTXTService();
-                    List<string> dataRows = new List<string>();
-
-                    foreach (var item in items)
-                        dataRows.Add(item.ToWriteOutData());
-
-                    await fileHandler.WriteOutADataRows(newSetting.SourceSettingDataModel.FolderPath, newSetting.SourceSettingDataModel.GetFileNameWithExtention(), dataRows);
+                    var dataRows = items.Select(i => i.ToWriteOutData()).ToList();
+                    await _txtService.WriteOutADataRows(newSetting.SourceSettingDataModel.FolderPath, newSetting.SourceSettingDataModel.GetFileNameWithExtention(), dataRows);
                 }
             }
 

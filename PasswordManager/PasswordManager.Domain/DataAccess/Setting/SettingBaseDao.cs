@@ -8,14 +8,20 @@ namespace PasswordManager.Domain.DataAccess.Setting
         protected readonly IGetItemWithSettingCommand<T> getItemCommand;
         protected readonly IAddItemReturnWithItCommand<T> addItemCommand;
         protected readonly IUpdateItemReturnWithItCommand<T> updateItemCommand;
+        protected readonly IExportDataCommand exportDataCommand;
+        protected readonly IImportDataCommand importDataCommand;
 
         public SettingBaseDao(IGetItemWithSettingCommand<T> getItemCommand,
             IAddItemReturnWithItCommand<T> addItemCommand,
-            IUpdateItemReturnWithItCommand<T> updateItemCommand)
+            IUpdateItemReturnWithItCommand<T> updateItemCommand,
+            IExportDataCommand exportDataCommand,
+            IImportDataCommand importDataCommand)
         {
             this.getItemCommand = getItemCommand;
             this.addItemCommand = addItemCommand;
             this.updateItemCommand = updateItemCommand;
+            this.exportDataCommand = exportDataCommand;
+            this.importDataCommand = importDataCommand;
         }
 
         public virtual async Task<T> GetSetting(SettingModel setting)
@@ -31,6 +37,16 @@ namespace PasswordManager.Domain.DataAccess.Setting
         public virtual async Task<T> UpdatedSetting(T item)
         {
             return await updateItemCommand.Execute(item);
+        }
+
+        public virtual async Task<bool> CompressData(SettingModel setting, string selectedFolder)
+        {
+            return await exportDataCommand.Execute(setting, selectedFolder);
+        }
+
+        public virtual async Task<bool> DeCompressData(string selectedFilePath, SettingModel settingModel)
+        {
+            return await importDataCommand.Execute(selectedFilePath, settingModel);
         }
 
         public virtual async Task<IEnumerable<T>> GetAllSettings()
