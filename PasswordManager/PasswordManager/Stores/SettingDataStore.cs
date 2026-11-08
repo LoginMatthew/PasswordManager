@@ -23,7 +23,7 @@ namespace PasswordManager.Stores
         /// <summary>
         /// If the data file is changed then save the data into the new file
         /// </summary>
-        public event Func<SettingModel, object> ChangeInSettingFile;
+        public event Func<SettingModel, Task> ChangeInSettingFile;
         public SettingModel Setting { get; set; }
 
         public ObservableCollection<string> FileTypeList
@@ -83,7 +83,8 @@ namespace PasswordManager.Stores
         public async Task UpdateSetting(SettingModel newSetting, SettingModel oldSetting)
         {
             this.Setting = await settingDao.AddSetting(newSetting);
-            ChangeInSettingFile?.Invoke(oldSetting);
+            if (ChangeInSettingFile != null)
+                await ChangeInSettingFile.Invoke(oldSetting);
         }
 
         public async Task<bool> CompressData(string selectedFolder)

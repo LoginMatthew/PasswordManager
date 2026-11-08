@@ -1,0 +1,7 @@
+# .NET build and Visual Studio debug output
+**/[Bb]in/
+**/[Oo]bj/
+**/.vs/
+**/TestResults/
+*.user
+*.suo

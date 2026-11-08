@@ -13,7 +13,7 @@
         xmlns:viewModelPopUp="clr-namespace:PasswordManager.ViewModels.PopUpViewModels"
         xmlns:viewPopUp="clr-namespace:PasswordManager.Views.PopUpsViews"
         mc:Ignorable="d"
-        Title="Password manager V0.43" Height="720" Width="1280"
+        Title="Password manager V0.44" Height="720" Width="1280"
         WindowStyle="None"
         ResizeMode="NoResize"
         WindowStartupLocation="CenterScreen"

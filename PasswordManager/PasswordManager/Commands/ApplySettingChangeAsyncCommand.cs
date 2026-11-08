@@ -38,25 +38,32 @@ namespace PasswordManager.Commands
             newSettingModel.SourceSettingDataModel.SelectedFileType = settingViewModel.SelectedSourceFileType;
             newSettingModel.SourceSettingDataModel.SelectedEncryptionType = settingViewModel.SelectedSourceEncrpytionType;
 
+            var selectedTheme = settingViewModel.SelectedTheme;
+            if (string.IsNullOrWhiteSpace(selectedTheme))
+                selectedTheme = settingDataStore.Setting.Theme;
+            if (string.IsNullOrWhiteSpace(selectedTheme))
+                selectedTheme = "blue";
+            settingViewModel.SelectedTheme = selectedTheme;
+
             try
             {
                 if (!newSettingModel.UseEmbeddedDefaultDataSetting)
                 {
                     if (!string.IsNullOrEmpty(settingViewModel.SelectedTheme))
                     {
-                        if (settingViewModel.SelectedTheme.ToLower() == "orange")
+                        if (selectedTheme.ToLowerInvariant() == "orange")
                         {
                             AppTheme.ChangeToThemeOrange();
                         }
-                        else if (settingViewModel.SelectedTheme.ToLower() == "blue")
+                        else if (selectedTheme.ToLowerInvariant() == "blue")
                         {
                             AppTheme.ChangeToThemeBlue();
                         }
-                        else if (settingViewModel.SelectedTheme.ToLower() == "purple")
+                        else if (selectedTheme.ToLowerInvariant() == "purple")
                         {
                             AppTheme.ChangeToThemePurple();
                         }
-                        else if (settingViewModel.SelectedTheme.ToLower() == "green")
+                        else if (selectedTheme.ToLowerInvariant() == "green")
                         {
                             AppTheme.ChangeToThemeGreen();
                         }
@@ -68,8 +75,7 @@ namespace PasswordManager.Commands
                         await PaswordLoad();
                     }
 
-                    if (newSettingModel.UseEncryption && (newSettingModel.SourceSettingDataModel.SelectedEncryptionType != "" || newSettingModel.SourceSettingDataModel.SelectedEncryptionType != null ||
-                        settingDataStore.Setting.SourceSettingDataModel.SelectedEncryptionType != null || settingDataStore.Setting.SourceSettingDataModel.SelectedEncryptionType != ""))
+                    if (newSettingModel.UseEncryption)
                     {
                         if (settingViewModel.SelectedSourceEncrpytionType == null)
                         {
@@ -94,7 +100,7 @@ namespace PasswordManager.Commands
                         else
                         {
                             await UpdateSetting("Update Done.");
-                            await settingDataStore.UpdateTheme(settingViewModel.SelectedTheme.ToLower());
+                            await settingDataStore.UpdateTheme(selectedTheme.ToLowerInvariant());
                         }
                         if (settingViewModel.UseUniqueSymetricKey)
                             settingViewModel.UseUniqueSymetricKey = false;
@@ -111,7 +117,7 @@ namespace PasswordManager.Commands
                         newSettingModel.SourceSettingDataModel.SelectedEncryptionType = "";
                         settingViewModel.SelectedSourceEncrpytionType = null;
                         await UpdateSetting("Update Done.");
-                        await settingDataStore.UpdateTheme(settingViewModel.SelectedTheme.ToLower());
+                        await settingDataStore.UpdateTheme(selectedTheme.ToLowerInvariant());
                     }
                 }
                 else
@@ -130,7 +136,7 @@ namespace PasswordManager.Commands
 
                         AppTheme.ChangeToThemeBlue();
 
-                        await settingDataStore.UpdateTheme(settingViewModel.SelectedTheme.ToLower());
+                        await settingDataStore.UpdateTheme(selectedTheme.ToLowerInvariant());
                     }
                     else
                     {
@@ -143,10 +149,6 @@ namespace PasswordManager.Commands
             {
                 MessageBox.Show("Failled to added" + e, "Error");
                 settingViewModel.MessageText = "Failed to upadte item.";
-            }
-            finally
-            {
-                settingDataStore.Setting = settingDataStore.Setting;
             }
         }
 

@@ -1,32 +1,61 @@
 # Password Manager
 
-## Overview
+A single-user password manager for Windows, built with WPF and .NET 8.
 
-The password manager program for storing passwords with encryption on windows.
+## Why I built it
 
-The program aims to use MVVM architecture and separates the specific program logic parts and layers and WPF solution project. The program has been written in such a way that it is easy to expand or replace the given element and modul unit. The program uses Generic type and reflection and dependencyInjection and hosting.
+I wanted a simple password manager for my own use, with control over where my data is stored and whether it is encrypted. I also built it as a way to learn and practise C#, WPF, and the MVVM pattern.
 
-The program requires .NET 8.
+This project started in 2024, before I used AI tools for development. I returned to it in 2026 to fix issues, improve the settings save and update flow, and continue developing it. The current application version is **V0.44**.
 
 ## Features
 
-* Store passwords with encryption (by Symmetric AES and Symmetric Rijndael) that can be changed
-* Stored data (password and site and username and email) can be copied to clipboard
-* Random enryption key can be generated
-* Unique encryption key can be used
-* The password file's name and type where data is stored can be changed
-* Search by site
-* Passwords can be stored in plain text too
-* The background can be changed
+- Store a site's name or URL, username, email address, description, and password.
+- Save password records locally as JSON or text files.
+- Choose whether to encrypt the password data. The application offers symmetric AES and symmetric Rijndael options, or plain-text storage.
+- Use a generated encryption key or provide a custom 16-letter key.
+- Search saved entries by site.
+- Generate passwords and copy saved fields to the clipboard.
+- Change the application theme.
+- Export and import the settings and password data as an archive.
+- Use keyboard shortcuts: `Ctrl+F` to search, `Ctrl+N` to add a site, `Ctrl+R` to reload the password list, and `Esc` to cancel.
+
+## Data and current limitations
+
+The application is designed for one user's data and does not currently include login or registration. Password data is stored in local files. Encryption is optional, so records may also be stored as plain text.
+
+Importing an archive replaces the current password data and settings. Keep a separate backup before importing. Input validation is basic; the add and edit forms do not accept spaces or semicolons in password fields.
+
+## Requirements
+
+- Windows
+- .NET 8 SDK
+- Visual Studio 2022 with WPF/.NET desktop development support (if building in Visual Studio)
 
 ## Build
 
-- Build with Visual Studio 2022
+From the repository root, build the solution with:
 
-## Future developement plans
+```powershell
+dotnet build .\PasswordManager\PasswordManager\PasswordManager.sln
+```
 
-* Add Login and Registration logic and layer
-* Add another storage place(s) e.g.: MSSQL, MYSQL, XML etc
-* Add Backup your files to a specific location. Save the files at the set time.
-* Modify the program to connect to a server and store data there!
-* Create test case(s)
+Alternatively, open `PasswordManager\PasswordManager\PasswordManager.sln` in Visual Studio 2022 and build the solution.
+
+## Planned features
+
+These are ideas for future development and are not available in the current version:
+
+- Add login and registration.
+- Support additional storage options, such as MSSQL, MySQL, or XML.
+- Add backups to a user-selected location, with an option to schedule them.
+- Explore storing data on a server.
+- Add automated tests.
+
+## Architecture
+
+The application is organized around the MVVM pattern, with separate presentation, domain, and data projects. It also uses dependency injection, hosting, generics, and reflection to keep parts of the application replaceable and easier to extend.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
