@@ -56,6 +56,8 @@ These are ideas for future development and are not available in the current vers
 
 The application is organized around the MVVM pattern, with separate presentation, domain, and data projects. It also uses dependency injection, hosting, generics, and reflection to keep parts of the application replaceable and easier to extend.
 
-## License
+## Copyright and usage
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+Copyright (c) 2024 LoginMatthew. All rights reserved.
+
+This repository is published for portfolio and viewing purposes. No license is granted to copy, modify, distribute, or otherwise reuse the project. Public GitHub repositories may still be viewed and forked through GitHub as allowed by GitHub's Terms of Service. Third-party components remain subject to their respective licenses.
