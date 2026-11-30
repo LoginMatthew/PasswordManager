@@ -1,54 +1,61 @@
-﻿using Microsoft.Win32;
+using Microsoft.Win32;
+using PasswordManager.Commands;
+using PasswordManager.Services;
+using PasswordManager.ViewModels;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace PasswordManager.Views
 {
-    /// <summary>
-    /// Interaction logic for Settings.xaml
-    /// </summary>
     public partial class SettingView : UserControl
     {
         public SettingView()
         {
             InitializeComponent();
+
+            NewPassword.PasswordChanged += MasterPasswordChanged;
+            ConfirmPassword.PasswordChanged += MasterPasswordChanged;
+            DataContextChanged += (_, _) => UpdateMasterPasswordMismatch();
         }
 
-        private void Button_Click_ExportFolderSelect(object sender, System.Windows.RoutedEventArgs e)
+        private void MasterPasswordChanged(object sender, RoutedEventArgs e) => UpdateMasterPasswordMismatch();
+
+        private void UpdateMasterPasswordMismatch()
         {
-            var dialog = new OpenFolderDialog()
-            {
-                Title = "Select Export Folder",
-                InitialDirectory = "C:",
-                Multiselect = false
-            };
-
-            string folderName = "";
-            if (dialog.ShowDialog() == true)
-            {
-                folderName = dialog.FolderName;
-            }
-
-            this.SelectedExportFolderTXTBlock.Text = folderName;
+            if (DataContext is SettingViewModel viewModel)
+                viewModel.HasMasterPasswordMismatch = NewPassword.Password != ConfirmPassword.Password;
         }
 
-        private void Button_Click_ImportFolderSelect(object sender, System.Windows.RoutedEventArgs e)
+        private void ApplySettings(object sender, RoutedEventArgs e)
         {
-            var dialog = new OpenFileDialog()
-            {
-                Title = "Select Import File",
-                InitialDirectory = "C:",
-                Multiselect = false,
-            };
+            if (DataContext is not SettingViewModel viewModel || viewModel.IsBusy || !viewModel.CanApplySettings)
+                return;
 
-            dialog.Filter = "Zip (.zip)|*.zip";
+            var change = new MasterPasswordChange(CurrentPassword.Password, NewPassword.Password, ConfirmPassword.Password);
 
-            string filePath = "";
-            if (dialog.ShowDialog() == true)
-            {
-                filePath = dialog.FileName;
-            }
+            if (!viewModel.ApplyCommand.CanExecute(change))
+                return;
 
-            this.SelectedImportFileTXTBlock.Text = filePath;
+            CurrentPassword.Clear();
+            NewPassword.Clear();
+            ConfirmPassword.Clear();
+            viewModel.ApplyCommand.Execute(change);
+        }
+
+        private void Button_Click_ExportFolderSelect(object sender, RoutedEventArgs e)
+        {
+            var dialog = new OpenFolderDialog { Title = UiLanguage.Text("SelectExportFolder") };
+
+            if (dialog.ShowDialog() == true && DataContext is SettingViewModel viewModel)
+                viewModel.ExportPath = dialog.FolderName;
+        }
+
+        private void Button_Click_ImportFolderSelect(object sender, RoutedEventArgs e)
+        {
+            var dialog = new OpenFileDialog { Title = UiLanguage.Text("SelectImportFile"), Filter = "ZIP (*.zip)|*.zip" };
+
+            if (dialog.ShowDialog() == true && DataContext is SettingViewModel viewModel)
+                viewModel.ImportPath = dialog.FileName;
         }
     }
 }

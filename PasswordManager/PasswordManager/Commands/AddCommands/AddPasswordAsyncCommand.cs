@@ -1,62 +1,49 @@
-﻿using PasswordManager.Domain.Models;
+using PasswordManager.Domain.Models;
 using PasswordManager.Services;
-using System.Windows;
 using PasswordManager.Stores;
 using PasswordManager.ViewModels.PasswordViewModels.Components;
 
 namespace PasswordManager.Commands.AddCommands
 {
-    public class AddPasswordAsyncCommand : AsyncCommandBase
+    public sealed class AddPasswordAsyncCommand : AsyncCommandBase
     {
-        private readonly AddPasswordViewModel addPasswordViewModel;
-        private readonly INavigationService _navigationService;
-        private readonly PasswordListStore passwordListStore;
+        private readonly AddPasswordViewModel _viewModel;
+        private readonly PasswordListStore _store;
+        private readonly INavigationService _close;
 
-        public AddPasswordAsyncCommand(AddPasswordViewModel addPasswordViewModel, PasswordListStore passwordListStore, INavigationService navigationService)
+        public AddPasswordAsyncCommand(
+            AddPasswordViewModel viewModel,
+            PasswordListStore store,
+            INavigationService close)
         {
-            _navigationService = navigationService;
-            this.passwordListStore = passwordListStore;
-            this.addPasswordViewModel = addPasswordViewModel;
-        }
-
-        public override bool CanExecute(object paramter)
-        {
-            return base.CanExecute(paramter);
-
+            this._viewModel = viewModel;
+            this._store = store;
+            this._close = close;
         }
 
         public override async Task ExecuteAsync(object parameter)
         {
-            addPasswordViewModel.ContentPasswordDetailFormViewModel.IsSubmitting = true;
-            addPasswordViewModel.ContentPasswordDetailFormViewModel.ErrorMessage = string.Empty;
-            var detailForm = addPasswordViewModel.ContentPasswordDetailFormViewModel;
+            var form = _viewModel.ContentPasswordDetailFormViewModel;
+            form.IsSubmitting = true;
+            form.ErrorMessage = "";
 
             try
             {
-                var foundPassword = passwordListStore.Passwords.FirstOrDefault(x => x.Site == detailForm.Site && x.Email == detailForm.Email);
+                var entry = new PasswordModel(form.Site, form.Password, DateTime.Now, form.Email, form.UserName, form.Description);
 
-                if (foundPassword == null)
-                {
-                    PasswordModel newSite = new PasswordModel(passwordListStore.Passwords.Count() > 0 ? passwordListStore.Passwords.OrderBy(x => x.Id).LastOrDefault().Id + 1 : 1, detailForm.Site, detailForm.Password, DateTime.Now, detailForm.Email, detailForm.UserName == null ? "" : detailForm.UserName, detailForm.Description == null ? "" : detailForm.Description);
-
-                    await passwordListStore?.AddedPassword(newSite);
-                    _navigationService.Navigate();
-                }
+                if (await _store.AddedPassword(entry))
+                    _close.Navigate();
                 else
-                {
-                    addPasswordViewModel.ContentPasswordDetailFormViewModel.ErrorMessage = "This email address is already assigned to this site!";
-                }
+                    form.ErrorMessage = UiLanguage.Text("DuplicateEntry");
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                MessageBox.Show("Failled to added" + e, "Error");
-                addPasswordViewModel.ContentPasswordDetailFormViewModel.ErrorMessage = "Failed to add item. Please try again later.";
+                form.ErrorMessage = UiLanguage.Text("AddFailed");
             }
             finally
             {
-                addPasswordViewModel.ContentPasswordDetailFormViewModel.IsSubmitting = false;
+                form.IsSubmitting = false;
             }
         }
     }
 }
-

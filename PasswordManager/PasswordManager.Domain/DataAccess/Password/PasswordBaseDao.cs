@@ -1,4 +1,4 @@
-﻿using PasswordManager.Domain.Commands;
+using PasswordManager.Domain.Commands;
 using PasswordManager.Domain.Models;
 
 namespace PasswordManager.Domain.DataAccess.Password
@@ -41,13 +41,7 @@ namespace PasswordManager.Domain.DataAccess.Password
 
         public virtual async Task<SettingModel> ChangeDataDueToChangedOfSetting(List<T> items, SettingModel newSettingModel, SettingModel oldSettingModel)
         {
-            SettingModel updatedSetting =  await updateItemsCommand.Execute(items, newSettingModel, oldSettingModel);
-
-            if (oldSettingModel.SourceSettingDataModel.FileName != "" && newSettingModel.SourceSettingDataModel.FileName != "" &&
-                oldSettingModel.SourceSettingDataModel.GetFileNameWithExtention() != newSettingModel.SourceSettingDataModel.GetFileNameWithExtention())
-                await deleteFileCommand.Execute(oldSettingModel.SourceSettingDataModel.GetFileNameWithExtention(), newSettingModel.SourceSettingDataModel.FolderPath);
-            
-            return updatedSetting;
+            return await updateItemsCommand.Execute(items, newSettingModel, oldSettingModel);
         }
 
         public virtual async Task UpdatedItem(T item, SettingModel setting)

@@ -1,9 +1,9 @@
-﻿using PasswordManager.Domain.Models;
+using PasswordManager.Domain.Models;
 
 namespace PasswordManager.Domain.Commands
 {
     public interface IImportDataCommand
     {
-        Task<bool> Execute(string selectedFolderPath, SettingModel settingModel);
+        Task<ArchiveImportResult> Execute(string selectedFolderPath, SettingModel settingModel, string? password = null);
     }
 }

@@ -1,0 +1,23 @@
+<UserControl x:Class="PasswordManager.Views.PopUpsViews.PageHelpView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Foreground="{DynamicResource textBrush}">
+    <StackPanel Width="440" Margin="24">
+        <TextBlock Text="{Binding Title}" FontSize="24" FontWeight="SemiBold" TextWrapping="Wrap"/>
+
+        <ItemsControl ItemsSource="{Binding Instructions}" Margin="0,10,0,0">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <DockPanel Margin="0,0,0,8">
+                        <TextBlock DockPanel.Dock="Left" Text="•" Margin="0,0,8,0"/>
+                        <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                    </DockPanel>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Button Content="{DynamicResource L.CloseHelp}" Command="{Binding CancelCommand}"
+                Style="{StaticResource UniversalButton}" HorizontalAlignment="Right" IsDefault="True"
+                MinWidth="110" MinHeight="34" FontSize="15" Margin="0,6,0,0"/>
+    </StackPanel>
+</UserControl>

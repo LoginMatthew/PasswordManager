@@ -1,171 +1,75 @@
-﻿using PasswordManager.Constants;
-using PasswordManager.Domain.Models;
-using PasswordManager.Stores;
+using PasswordManager.Constants;
+using PasswordManager.Localization;
+using PasswordManager.Services;
 using PasswordManager.ViewModels;
-using System.Text.RegularExpressions;
-using System.Windows;
+using System.Diagnostics;
 
 namespace PasswordManager.Commands
 {
-    public class ApplySettingChangeAsyncCommand : AsyncCommandBase
+    public sealed class MasterPasswordChange
     {
-        private readonly SettingViewModel settingViewModel;
-        private readonly SettingDataStore settingDataStore;
-        private readonly PasswordListStore passwordListStore;
-        private SettingModel newSettingModel;
+        public string Current { get; }
+        public string NewPassword { get; }
+        public string Confirmation { get; }
 
-        public ApplySettingChangeAsyncCommand(SettingViewModel settingViewModel, SettingDataStore settingDataStore, PasswordListStore passwordListStore)
+        public MasterPasswordChange(string current, string newPassword, string confirmation)
         {
-            this.settingDataStore = settingDataStore;
-            this.settingViewModel = settingViewModel;
-            this.passwordListStore = passwordListStore;
+            Current = current;
+            NewPassword = newPassword;
+            Confirmation = confirmation;
         }
+    }
 
-        public override bool CanExecute(object parameter)
+    internal sealed class ApplySettingChangeAsyncCommand : AsyncCommandBase
+    {
+        private readonly SettingViewModel _viewModel;
+        private readonly VaultSettings _settings;
+        private readonly Language _words;
+
+        public ApplySettingChangeAsyncCommand(SettingViewModel viewModel, VaultSettings settings, Language words)
         {
-            return base.CanExecute(parameter);
+            this._viewModel = viewModel;
+            this._settings = settings;
+            this._words = words;
         }
 
         public override async Task ExecuteAsync(object parameter)
         {
-            newSettingModel = new SettingModel();
+            if (parameter is not MasterPasswordChange password)
+            {
+                return;
+            }
 
-            newSettingModel.UseEmbeddedDefaultDataSetting = settingViewModel.EmbededDataSetting;
-            newSettingModel.UseEncryption = settingViewModel.UseEncryption;
-            newSettingModel.SourceSettingDataModel.SymetricKey = settingViewModel.SymetricKey != null && settingViewModel.SymetricKey != "" ? settingViewModel.SymetricKey.ToUpper() : settingViewModel.SymetricKey;
-            newSettingModel.SourceSettingDataModel.FileName = settingViewModel.SourceFileName;
-            newSettingModel.SourceSettingDataModel.FolderPath = settingDataStore.Setting.SourceSettingDataModel.FolderPath;
-            newSettingModel.SourceSettingDataModel.SelectedFileType = settingViewModel.SelectedSourceFileType;
-            newSettingModel.SourceSettingDataModel.SelectedEncryptionType = settingViewModel.SelectedSourceEncrpytionType;
-
-            var selectedTheme = settingViewModel.SelectedTheme;
-            if (string.IsNullOrWhiteSpace(selectedTheme))
-                selectedTheme = settingDataStore.Setting.Theme;
-            if (string.IsNullOrWhiteSpace(selectedTheme))
-                selectedTheme = "blue";
-            settingViewModel.SelectedTheme = selectedTheme;
+            _viewModel.IsBusy = true;
+            _viewModel.MessageKey = null;
 
             try
             {
-                if (!newSettingModel.UseEmbeddedDefaultDataSetting)
+                var change = new VaultSettingsChange(
+                    _viewModel.SourceFileName, _viewModel.SelectedSourceFileType, _viewModel.EmbededDataSetting,
+                    _viewModel.UseEncryption, _viewModel.SelectedSourceEncrpytionType, _viewModel.UseUniqueSymetricKey,
+                    _viewModel.SymetricKey, _viewModel.UseMasterPassword, _viewModel.SelectedTheme, _viewModel.SelectedLanguage,
+                    password.Current, password.NewPassword, password.Confirmation);
+                var result = await _settings.Apply(change);
+
+                if (result.Saved is { } saved)
                 {
-                    if (!string.IsNullOrEmpty(settingViewModel.SelectedTheme))
-                    {
-                        if (selectedTheme.ToLowerInvariant() == "orange")
-                        {
-                            AppTheme.ChangeToThemeOrange();
-                        }
-                        else if (selectedTheme.ToLowerInvariant() == "blue")
-                        {
-                            AppTheme.ChangeToThemeBlue();
-                        }
-                        else if (selectedTheme.ToLowerInvariant() == "purple")
-                        {
-                            AppTheme.ChangeToThemePurple();
-                        }
-                        else if (selectedTheme.ToLowerInvariant() == "green")
-                        {
-                            AppTheme.ChangeToThemeGreen();
-                        }
-                    }
-
-                    if (settingDataStore.Setting.SourceSettingDataModel.FileName != settingViewModel.SourceFileName ||
-                        settingDataStore.Setting.SourceSettingDataModel.SelectedFileType != settingViewModel.SelectedSourceFileType)
-                    {
-                        await PaswordLoad();
-                    }
-
-                    if (newSettingModel.UseEncryption)
-                    {
-                        if (settingViewModel.SelectedSourceEncrpytionType == null)
-                        {
-                            settingViewModel.MessageText = "No Encryption type was selected!";
-                        }
-                        else if (settingViewModel.UseUniqueSymetricKey && (settingViewModel.SymetricKey == null || settingViewModel.SymetricKey == ""))
-                        {
-                            settingViewModel.MessageText = "Symetric key was not set!";
-                        }
-                        else if (settingViewModel.UseUniqueSymetricKey && (settingViewModel.SymetricKey != null || settingViewModel.SymetricKey != "") && settingDataStore.Setting.SourceSettingDataModel.SymetricKey == settingViewModel.SymetricKey)
-                        {
-                            settingViewModel.MessageText = "Symetric key was not modified!";
-                        }
-                        else if (settingViewModel.UseUniqueSymetricKey && (settingViewModel.SymetricKey != null && settingViewModel.SymetricKey != "" && !Regex.IsMatch(settingViewModel.SymetricKey, @"^[a-zA-Z]+$")))
-                        {
-                            settingViewModel.MessageText = "Symetric key contains invalid character(s)!";
-                        }
-                        else if (settingViewModel.UseUniqueSymetricKey && (settingViewModel.SymetricKey != null && settingViewModel.SymetricKey != "" && Regex.IsMatch(settingViewModel.SymetricKey, @"^[a-zA-Z]+$") && settingViewModel.SymetricKey.Length != 16))
-                        {
-                            settingViewModel.MessageText = "Symetric key length is invalid!";
-                        }
-                        else
-                        {
-                            await UpdateSetting("Update Done.");
-                            await settingDataStore.UpdateTheme(selectedTheme.ToLowerInvariant());
-                        }
-                        if (settingViewModel.UseUniqueSymetricKey)
-                            settingViewModel.UseUniqueSymetricKey = false;
-                    }
-                    else
-                    {
-                        settingViewModel.MessageText = "Encryption type was not selected!";
-                    }
-
-                    if (!newSettingModel.UseEncryption)
-                    {
-                        settingViewModel.UseUniqueSymetricKey = false;
-                        newSettingModel.SourceSettingDataModel.SymetricKey = "";
-                        newSettingModel.SourceSettingDataModel.SelectedEncryptionType = "";
-                        settingViewModel.SelectedSourceEncrpytionType = null;
-                        await UpdateSetting("Update Done.");
-                        await settingDataStore.UpdateTheme(selectedTheme.ToLowerInvariant());
-                    }
-                }
-                else
-                {
-                    if (newSettingModel.UseEmbeddedDefaultDataSetting != settingDataStore.Setting.UseEmbeddedDefaultDataSetting)
-                    {
-                        await UpdateSetting("Embeded data setting is used!");
-
-                        settingViewModel.UseUniqueSymetricKey = false;
-                        settingViewModel.UseEncryption = settingDataStore.Setting.UseEncryption;
-                        settingViewModel.SymetricKey = settingDataStore.Setting.SourceSettingDataModel.SymetricKey;
-                        settingViewModel.SourceFileName = settingDataStore.Setting.SourceSettingDataModel.FileName;
-                        settingViewModel.SelectedSourceFileType = settingDataStore.Setting.SourceSettingDataModel.SelectedFileType;
-                        settingViewModel.SelectedSourceEncrpytionType = null;
-                        settingViewModel.SelectedTheme = "blue";
-
-                        AppTheme.ChangeToThemeBlue();
-
-                        await settingDataStore.UpdateTheme(selectedTheme.ToLowerInvariant());
-                    }
-                    else
-                    {
-                        settingViewModel.MessageText = "Nothing changed in case of embeded setting!";
-                    }
+                    AppTheme.Apply(saved.Theme);
+                    _words.Select(saved.Language);
+                    _viewModel.ReadSettings(saved);
                 }
 
+                _viewModel.MessageKey = result.MessageKey;
             }
-            catch (Exception e)
+            catch (Exception error)
             {
-                MessageBox.Show("Failled to added" + e, "Error");
-                settingViewModel.MessageText = "Failed to upadte item.";
+                Trace.TraceWarning("Vault settings could not be saved ({0}).", error.GetType().Name);
+                _viewModel.MessageKey = "SettingsSaveFailed";
             }
-        }
-
-        /// <summary>
-        /// When PasswordModelView has never been opened before
-        /// </summary>
-        private async Task PaswordLoad()
-        {
-            await passwordListStore.Load();
-        }
-
-        private async Task UpdateSetting(string text)
-        {
-            await PaswordLoad();
-            await settingDataStore.UpdateSetting(newSettingModel, settingDataStore.Setting);
-            settingViewModel.MessageText = text;
+            finally
+            {
+                _viewModel.IsBusy = false;
+            }
         }
     }
 }
-

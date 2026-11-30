@@ -1,147 +1,166 @@
-﻿using PasswordManager.ViewModels;
-using PasswordManager.Domain.Models;
-using System.Collections.ObjectModel;
+using PasswordManager.Data.Utilities;
 using PasswordManager.Domain.DataAccess.Password;
+using PasswordManager.Domain.Models;
+using PasswordManager.ViewModels;
 
 namespace PasswordManager.Stores
 {
-    //Stores is power full not only for lazy inititalization but aslo for reactivity and keeping UI for updated
-    //managing applciaiton data in a centrelazied location and support reactivity to avoid still data on the UI
-    public class PasswordListStore : ViewModelBase
+    public sealed class PasswordListStore : ViewModelBase
     {
-        //Use lazy not to trigger always data if it is not needed.
-        //Lazy does that the initliazion happens only once.
-        private Lazy<Task> _initilaizeLazy;
-        private IEnumerable<PasswordModel> passwords;
-        private PasswordDao passwordDao;
-        private SettingDataStore settingDataStore;
+        private readonly PasswordDao passwordDao;
+        private readonly SettingDataStore _settings;
+        private readonly IRandomGenerator _random;
 
-        public event Action<PasswordModel> PasswordAdded;
-        public event Action<PasswordModel, bool> PasswordUpdatedAction;
-        public event Action<int> PasswordDeletedAction;
-        public event Action<List<PasswordModel>> PasswordSearch;
-        public event Action PasswordsLoaded;
-        public event Func<string, object> ChangeEncryptionEvent;
+        public PasswordListStore(PasswordDao passwordDao, SettingDataStore settings, IRandomGenerator random)
+        {
+            this.passwordDao = passwordDao;
+            this._settings = settings;
+            this._random = random;
+        }
 
-        public SettingDataStore SettingDataStore => settingDataStore;
+        private IEnumerable<PasswordModel> passwords = [];
+        public event Action<PasswordModel>? PasswordAdded;
+        public event Action<PasswordModel>? PasswordUpdatedAction;
+        public event Action<int>? PasswordDeletedAction;
+        public event Action<List<PasswordModel>>? PasswordSearch;
+        public event Action? PasswordsLoaded;
+
+        public SettingDataStore SettingDataStore => _settings;
 
         public IEnumerable<PasswordModel> Passwords
         {
             get => passwords;
-            set
+            private set
             {
                 passwords = value;
                 OnPropertyChanged(nameof(Passwords));
             }
         }
 
-        public PasswordListStore(PasswordDao passwordDao, SettingDataStore settingDataStore)
-        {
-            this.passwordDao = passwordDao;
-            Passwords = new ObservableCollection<PasswordModel>();
-            this.settingDataStore = settingDataStore;
-
-            this.settingDataStore.ChangeInSettingFile += ModifyDataComponent;
-            InitLazy();
-        }
-
-        public async Task Initialize()
-        {
-            Passwords = await passwordDao.GetAllItem(this.settingDataStore.Setting);
-            PasswordsLoaded?.Invoke();
-        }
-
-        private void InitLazy() => _initilaizeLazy = new Lazy<Task>(Initialize);
-        private void OnPasswordAddedMode(PasswordModel item) => PasswordAdded?.Invoke(item);
-        private void OnSearchMode(List<PasswordModel> searchItems) => PasswordSearch?.Invoke(searchItems);
-        private void OnPasswordUpdatedMode(PasswordModel item, bool isEncryption) => PasswordUpdatedAction?.Invoke(item, isEncryption);
-        
-        private async Task ModifyDataComponent(SettingModel oldSetting)
-        {
-            List<PasswordModel> passwordList = new List<PasswordModel>();
-
-            foreach (var item in Passwords)
-                passwordList.Add(item);
-
-            settingDataStore.UpdateSetting(await passwordDao.ChangeDataDueToChangedOfSetting(passwordList, settingDataStore.Setting, oldSetting));
-
-            InitLazy();
-        }
-
-        public async Task<string> GetReversePassword(string password) => await passwordDao.GetReversePassword(password, this.settingDataStore.Setting);
 
 
         public async Task Load()
         {
-            //In case of reload the page
-            InitLazy();
+            await GetAllItem();
+            PasswordsLoaded?.Invoke();
+        }
 
-            //The value is tha task what is the Initialize method
+        public async Task<bool> AddedPassword(PasswordModel item)
+        {
+            await _settings.Operations.WaitAsync();
+
             try
             {
-                await _initilaizeLazy.Value;
+                var entries = await passwordDao.GetAllItem(_settings.Setting);
+
+                if (HasDuplicate(entries, item))
+                    return false;
+
+                var setting = _settings.Setting;
+
+                if (setting.UsesLegacyEncryption && string.IsNullOrEmpty(setting.SourceSettingDataModel.SymetricKey))
+                {
+                    string? key = setting.SourceSettingDataModel.SymetricKey;
+                    setting.SourceSettingDataModel.SymetricKey = _random.GenerateLetters(16);
+
+                    try
+                    {
+                        await _settings.UpdateSetting(setting);
+                    }
+                    catch
+                    {
+                        setting.SourceSettingDataModel.SymetricKey = key;
+                        throw;
+                    }
+                }
+                await passwordDao.AddItem(item, setting);
+                await Reload();
+                PasswordAdded?.Invoke(item);
+
+                return true;
             }
-            catch (Exception e)
+            finally
             {
-                throw;
+                _settings.Operations.Release();
             }
         }
 
-        public async Task AddedPassword(PasswordModel item)
+        public Task SearchPassword(List<PasswordModel> searchItems)
         {
-            await settingDataStore.UpdateSetting(await passwordDao.AddItem(item, settingDataStore.Setting));
-            await GetAllItem();
-            OnPasswordAddedMode(item);
-        }
+            Passwords = searchItems.OrderBy(entry => entry.Id).ToList();
+            PasswordSearch?.Invoke(searchItems);
 
-        public async Task SearchPassword(List<PasswordModel> searchItems)
-        {
-            Passwords = new ObservableCollection<PasswordModel>();
-            Passwords = searchItems.OrderBy(x => x.Id);
-            OnSearchMode(searchItems);
+            return Task.CompletedTask;
         }
 
         public async Task GetAllItem()
         {
-            Passwords = new ObservableCollection<PasswordModel>();
-            IEnumerable<PasswordModel> passwordList = await passwordDao.GetAllItem(settingDataStore.Setting);
-            Passwords = passwordList.OrderBy(x => x.Id);
+            await _settings.Operations.WaitAsync();
+
+            try
+            {
+                await Reload();
+            }
+            finally
+            {
+                _settings.Operations.Release();
+            }
         }
 
-        public async Task UpdatePassword(PasswordModel item)
+        public async Task<bool> UpdatePassword(PasswordModel item)
         {
-                await passwordDao.UpdatedItem(item, settingDataStore.Setting);
-                PasswordModel removeItem = (Passwords as List<PasswordModel>)?.SingleOrDefault(x => x.Id == item.Id);
-                (Passwords as ObservableCollection<PasswordModel>)?.Remove(removeItem);
-                (Passwords as ObservableCollection<PasswordModel>)?.Add(item);
+            await _settings.Operations.WaitAsync();
 
-                OnPasswordUpdatedMode(item, settingDataStore.Setting.UseEncryption);            
+            try
+            {
+                var entries = (await passwordDao.GetAllItem(_settings.Setting)).ToList();
+
+                if (HasDuplicate(entries, item))
+                    return false;
+
+                item.CreationDate = entries.Single(entry => entry.Id == item.Id).CreationDate;
+                await passwordDao.UpdatedItem(item, _settings.Setting);
+                Passwords = Passwords.Select(entry => entry.Id == item.Id ? item : entry).ToList();
+                PasswordUpdatedAction?.Invoke(item);
+
+                return true;
+            }
+            finally
+            {
+                _settings.Operations.Release();
+            }
         }
 
         public async Task DeletePassword(int id)
         {
-            await passwordDao.DeletedItem(id, settingDataStore.Setting);
+            await _settings.Operations.WaitAsync();
 
-            var newList = Passwords.Where(x => x.Id != id).ToList();
-            Passwords = new ObservableCollection<PasswordModel>();
-
-            foreach (var item in newList)
+            try
             {
-                (Passwords as ObservableCollection<PasswordModel>)?.Add(item);
+                await passwordDao.DeletedItem(id, _settings.Setting);
+                Passwords = Passwords.Where(entry => entry.Id != id).ToList();
+                PasswordDeletedAction?.Invoke(id);
             }
-
-            PasswordDeletedAction?.Invoke(id);
+            finally
+            {
+                _settings.Operations.Release();
+            }
         }
 
-        //Unsubsribe from the event
-        //Avoid memory lake
-        public override void Dispose()
+        private async Task Reload()
         {
-            this.settingDataStore.ChangeInSettingFile -= ModifyDataComponent;
+            var setting = _settings.Setting;
+            var entries = (await passwordDao.GetAllItem(setting)).OrderBy(entry => entry.Id).ToList();
 
-            //Just call the base in any case
-            base.Dispose();
-
+            if (setting.UsesLegacyEncryption)
+            {
+                foreach (var entry in entries)
+                    entry.Password = await passwordDao.GetReversePassword(entry.Password, setting);
+            }
+            Passwords = entries;
         }
+
+        private static bool HasDuplicate(IEnumerable<PasswordModel> entries, PasswordModel candidate)
+            => entries.Any(entry => entry.Id != candidate.Id && entry.Site == candidate.Site && entry.Email == candidate.Email);
     }
 }

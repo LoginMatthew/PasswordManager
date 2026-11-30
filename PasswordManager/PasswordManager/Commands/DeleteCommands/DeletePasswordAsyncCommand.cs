@@ -1,4 +1,4 @@
-﻿using PasswordManager.Stores;
+using PasswordManager.Stores;
 using System.Windows;
 using PasswordManager.ViewModels.PasswordViewModels.Components;
 using PasswordManager.Services;
@@ -22,16 +22,17 @@ namespace PasswordManager.Commands.DeleteCommands
         {
             passwordListItemViewModel.IsDeleting = true;
             passwordListItemViewModel.ErrorMessage = string.Empty;
+
             try
             {
                 var passwordItem = passwordListStore.Passwords.Where(x => x.Id == passwordListItemViewModel.PasswordModel.Id).FirstOrDefault();                
                 await passwordListStore.DeletePassword(passwordItem.Id);
                 _navigationService.Navigate();
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                MessageBox.Show("Error in deletion:\n " + e, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                passwordListItemViewModel.ErrorMessage = "Failed to delete item. Please try again later.";
+
+                passwordListItemViewModel.ErrorMessage = UiLanguage.Text("DeleteFailed");
             }
             finally
             {

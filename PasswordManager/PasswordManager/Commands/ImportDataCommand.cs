@@ -1,87 +1,61 @@
-﻿using PasswordManager.Constants;
 using PasswordManager.Domain.Models;
 using PasswordManager.Services;
 using PasswordManager.Stores;
-using PasswordManager.ViewModels;
-using System.Text.RegularExpressions;
+using PasswordManager.ViewModels.PopUpViewModels;
 using System.Windows;
 
 namespace PasswordManager.Commands
 {
-    public class ImportDataCommand : AsyncCommandBase
+    public sealed class ImportDataCommand : AsyncCommandBase
     {
-        private readonly SettingViewModel settingViewModel;
-        private readonly SettingDataStore settingDataStore;
-        private readonly PasswordListStore passwordListStore;
-        private readonly INavigationService _navigationService;
+        private readonly string _archivePath;
+        private readonly SettingDataStore _settings;
+        private readonly ImportConfirmationViewModel _viewModel;
+        private readonly INavigationService _closeModal;
 
-        public ImportDataCommand(SettingViewModel settingViewModel, SettingDataStore settingDataStore, PasswordListStore passwordListStore, INavigationService navigationService)
+        public ImportDataCommand(
+            string archivePath, SettingDataStore settings, ImportConfirmationViewModel viewModel, INavigationService closeModal)
         {
-            this.settingDataStore = settingDataStore;
-            this.settingViewModel = settingViewModel;
-            this.passwordListStore = passwordListStore;
-            this._navigationService = navigationService;
+            this._archivePath = archivePath;
+            this._settings = settings;
+            this._viewModel = viewModel;
+            this._closeModal = closeModal;
         }
 
-        public override bool CanExecute(object parameter)
+        public override async Task ExecuteAsync(object? parameter)
         {
-            return base.CanExecute(parameter);
-        }
+            if (_viewModel.IsBusy)
+                return;
 
-        public override async Task ExecuteAsync(object parameter)
-        {
+            _viewModel.IsBusy = true;
+            _viewModel.MessageKey = null;
+
             try
             {
-                if (settingViewModel.ImportPath != null && settingViewModel.ImportPath != string.Empty)
+                var result = await _settings.DeCompressData(_archivePath, parameter as string);
+
+                if (result == ArchiveImportResult.Restored)
                 {
-                    var isDone = await settingDataStore.DeCompressData(settingViewModel.ImportPath);
-                    if(isDone)
-                    {
-                        settingViewModel.ImportPath = "";
-                        settingViewModel.MessageText = "Import is done!";
+                    MessageBox.Show(UiLanguage.Text("ArchiveImported"), UiLanguage.Text("Import"));
+                    _closeModal.Navigate();
+                    Application.Current.Shutdown();
 
-                        settingViewModel.EmbededDataSetting = settingDataStore.Setting.UseEmbeddedDefaultDataSetting;
-                        settingViewModel.SourceFileName = settingDataStore.Setting.SourceSettingDataModel.FileName;
-                        settingViewModel.SelectedSourceFileType = settingDataStore.Setting.SourceSettingDataModel.SelectedFileType;
-                        settingViewModel.SelectedSourceEncrpytionType = settingDataStore.Setting.SourceSettingDataModel.SelectedEncryptionType;
-                        settingViewModel.UseEncryption = settingDataStore.Setting.UseEncryption;
-                        settingViewModel.SymetricKey = settingDataStore.Setting.SourceSettingDataModel.SymetricKey;
-                        settingViewModel.SelectedTheme = settingDataStore.Setting.Theme;
-
-                        if (!string.IsNullOrEmpty(settingViewModel.SelectedTheme))
-                        {
-                            if (settingViewModel.SelectedTheme.ToLower() == "orange")
-                            {
-                                AppTheme.ChangeToThemeOrange();
-                            }
-                            else if (settingViewModel.SelectedTheme.ToLower() == "blue")
-                            {
-                                AppTheme.ChangeToThemeBlue();
-                            }
-                            else if (settingViewModel.SelectedTheme.ToLower() == "purple")
-                            {
-                                AppTheme.ChangeToThemePurple();
-                            }
-                            else if (settingViewModel.SelectedTheme.ToLower() == "green")
-                            {
-                                AppTheme.ChangeToThemeGreen();
-                            }
-                        }
-
-                    }
-                    else
-                    {
-                        settingViewModel.MessageText = "Import NOT done!";
-                    }
-                    _navigationService.Navigate();
+                    return;
                 }
+
+                _viewModel.RequiresPassword = true;
+                _viewModel.MessageKey = result == ArchiveImportResult.PasswordRequired
+                    ? "ArchiveEnterPassword"
+                    : "ArchiveWrongPassword";
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                MessageBox.Show("Failled to Export" + e, "Error");
-                settingViewModel.MessageText = "Failed to Export settings.";
+                _viewModel.MessageKey = "ArchiveImportFailed";
+            }
+            finally
+            {
+                _viewModel.IsBusy = false;
             }
         }
     }
 }
-

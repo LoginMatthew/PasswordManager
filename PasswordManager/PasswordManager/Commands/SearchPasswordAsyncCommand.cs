@@ -1,51 +1,41 @@
-﻿using PasswordManager.Domain.Models;
 using PasswordManager.Services;
-using System.Windows;
 using PasswordManager.Stores;
 using PasswordManager.ViewModels.PasswordViewModels.Components;
+using System.Windows;
 
 namespace PasswordManager.Commands.AddCommands
 {
-    public class SearchPasswordAsyncCommand : AsyncCommandBase
+    public sealed class SearchPasswordAsyncCommand : AsyncCommandBase
     {
-        private readonly SearchPasswordViewModel searchPasswordViewModel;
-        private readonly INavigationService _navigationService;
-        private readonly PasswordListStore passwordListStore;
+        private readonly SearchPasswordViewModel _viewModel;
+        private readonly PasswordListStore _store;
+        private readonly INavigationService _close;
 
-        public SearchPasswordAsyncCommand(SearchPasswordViewModel searchPasswordViewModel, PasswordListStore passwordListStore, INavigationService navigationService)
+        public SearchPasswordAsyncCommand(
+            SearchPasswordViewModel viewModel,
+            PasswordListStore store,
+            INavigationService close)
         {
-            _navigationService = navigationService;
-            this.passwordListStore = passwordListStore;
-            this.searchPasswordViewModel = searchPasswordViewModel;
-        }
-
-        public override bool CanExecute(object paramter)
-        {
-            return base.CanExecute(paramter);
-
+            this._viewModel = viewModel;
+            this._store = store;
+            this._close = close;
         }
 
         public override async Task ExecuteAsync(object parameter)
         {
-            string searchText = searchPasswordViewModel.SearchText;
-
             try
             {
-                await passwordListStore.GetAllItem();
-                List<PasswordModel> foundPasswords = passwordListStore.Passwords.Where(x => x.Site.ToUpper().Contains(searchText.ToUpper())).ToList();
-
-                if (foundPasswords != null)
-                {
-                    await passwordListStore?.SearchPassword(foundPasswords as List<PasswordModel>);
-                    searchPasswordViewModel.SearchText = "";
-                    _navigationService.Navigate();
-                }
+                await _store.GetAllItem();
+                string query = _viewModel.SearchText ?? "";
+                var matches = _store.Passwords.Where(entry => entry.Site.Contains(query, StringComparison.OrdinalIgnoreCase)).ToList();
+                await _store.SearchPassword(matches);
+                _viewModel.SearchText = "";
+                _close.Navigate();
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                MessageBox.Show("Failled in searching" + e, "Error");
+                MessageBox.Show(UiLanguage.Text("SearchFailed"), UiLanguage.Text("Error"));
             }
         }
     }
 }
-

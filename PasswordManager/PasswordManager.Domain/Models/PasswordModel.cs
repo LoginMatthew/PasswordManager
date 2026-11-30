@@ -1,4 +1,4 @@
-﻿
+
 using System.Text.Json.Serialization;
 
 namespace PasswordManager.Domain.Models
@@ -22,7 +22,7 @@ namespace PasswordManager.Domain.Models
 
         }
 
-        public PasswordModel(int id, string site, string password, DateTime creationDate, string email, string userName = null, string description = null)
+        public PasswordModel(int id, string site, string password, DateTime creationDate, string email, string? userName = null, string? description = null)
         {
             this.Id = id;
             this.Site = site;
@@ -33,7 +33,7 @@ namespace PasswordManager.Domain.Models
             this.Description = description;
         }
 
-        public PasswordModel(string site, string password, DateTime creationDate, string email, string userName = null, string description = null)
+        public PasswordModel(string site, string password, DateTime creationDate, string email, string? userName = null, string? description = null)
         {
             this.Site = site;
             this.Password = password;

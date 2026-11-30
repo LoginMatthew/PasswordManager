@@ -1,42 +1,19 @@
-﻿using PasswordManager.Data.Services.Encryption;
+using PasswordManager.Data.Services;
 using PasswordManager.Domain.Commands;
 using PasswordManager.Domain.Models;
 
 namespace PasswordManager.Data.Commands.OtherCommands
 {
-    public class ReversePasswordCommand : IReversePasswordCommand
+    public sealed class ReversePasswordCommand : IReversePasswordCommand
     {
-        private readonly IAesEncryptionService _aesService;
-        private readonly IRijndaelEncryptionService _rijndaelService;
+        private readonly PasswordStorage _storage;
 
-        public ReversePasswordCommand(
-            IAesEncryptionService aesService,
-            IRijndaelEncryptionService rijndaelService)
+        public ReversePasswordCommand(PasswordStorage storage)
         {
-            _aesService = aesService;
-            _rijndaelService = rijndaelService;
+            this._storage = storage;
         }
 
-        public async Task<string> Execute(string item, SettingModel setting)
-        {
-            if (setting?.SourceSettingDataModel == null)
-                throw new ArgumentNullException(nameof(setting), "Setting or SourceSettingDataModel is null");
-
-            string encryptionType = setting.SourceSettingDataModel.SelectedEncryptionType?.ToLower();
-
-            if (string.IsNullOrWhiteSpace(encryptionType))
-                throw new InvalidOperationException("No encryption type selected");
-
-            return encryptionType switch
-            {
-                "symetric rijndael" => await _rijndaelService.DeryptDataFromByteArray<string>(
-                    item, setting.SourceSettingDataModel.SymetricKey),
-
-                "symetric aes" => await _aesService.DecryptString(
-                    item, setting.SourceSettingDataModel.SymetricKey),
-
-                _ => throw new NotSupportedException($"Unsupported encryption type: {encryptionType}")
-            };
-        }
+        public Task<string> Execute(string item, SettingModel setting)
+            => _storage.DecryptLegacy(item, setting);
     }
 }

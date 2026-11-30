@@ -1,27 +1,13 @@
-﻿
+using System.Security.Cryptography;
+
 namespace PasswordManager.Data.Utilities
 {
-    public class RandomGenerator : IRandomGenerator
+    public sealed class RandomGenerator : IRandomGenerator
     {
-        private readonly Random random;
-
-        public RandomGenerator()
+        public string GenerateLetters(int length) => string.Create(length, 0, (characters, _) =>
         {
-            random = new Random();
-        }
-
-        public string GenerateLetters(int generatedLengthSize)
-        {
-            int randomNumber;
-            string letter = "";
-            for (int i = 0; i < generatedLengthSize; i++)
-            {
-                //Generating random number and converting into character
-                randomNumber = random.Next(0, 26);
-                letter += Convert.ToChar(randomNumber + 65);
-            }
-
-            return letter;
-        }
+            foreach (ref char character in characters)
+                character = (char)('A' + RandomNumberGenerator.GetInt32(26));
+        });
     }
 }

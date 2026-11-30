@@ -1,4 +1,4 @@
-﻿using PasswordManager.Domain.Commands;
+using PasswordManager.Domain.Commands;
 using PasswordManager.Domain.Models;
 
 namespace PasswordManager.Domain.DataAccess.Setting
@@ -44,9 +44,9 @@ namespace PasswordManager.Domain.DataAccess.Setting
             return await exportDataCommand.Execute(setting, selectedFolder);
         }
 
-        public virtual async Task<bool> DeCompressData(string selectedFilePath, SettingModel settingModel)
+        public virtual async Task<ArchiveImportResult> DeCompressData(string selectedFilePath, SettingModel settingModel, string? password = null)
         {
-            return await importDataCommand.Execute(selectedFilePath, settingModel);
+            return await importDataCommand.Execute(selectedFilePath, settingModel, password);
         }
 
         public virtual async Task<IEnumerable<T>> GetAllSettings()

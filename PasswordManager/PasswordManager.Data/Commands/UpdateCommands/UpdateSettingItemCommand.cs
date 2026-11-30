@@ -1,35 +1,17 @@
-﻿using PasswordManager.Data.Constants;
-using PasswordManager.Data.Services;
-using PasswordManager.Data.Services.IServices;
 using PasswordManager.Domain.Commands;
 using PasswordManager.Domain.Models;
 
 namespace PasswordManager.Data.Commands.UpdateCommands
 {
-    /// <summary>
-    /// Return with default data
-    /// </summary>
-    public class UpdateSettingItemCommand : IUpdateItemReturnWithItCommand<SettingModel>
+    public sealed class UpdateSettingItemCommand : IUpdateItemReturnWithItCommand<SettingModel>
     {
-        private readonly IFileJSONService<SettingModel> _jsonService;
+        private readonly IAddItemReturnWithItCommand<SettingModel> _save;
 
-        public UpdateSettingItemCommand(IFileJSONService<SettingModel> jsonService)
+        public UpdateSettingItemCommand(IAddItemReturnWithItCommand<SettingModel> save)
         {
-            _jsonService = jsonService;
+            this._save = save;
         }
 
-        public async Task<SettingModel> Execute(SettingModel item)
-        {
-            if (item.UseEmbeddedDefaultDataSetting)
-                item = EmbededSetting.GetDefaultEmbededData();
-
-            await _jsonService.WriteOutADataRow(
-                GlobalConstant.SettingFolderName,
-                GlobalConstant.SettingFileName,
-                item,
-                true);
-
-            return item;
-        }
+        public Task<SettingModel> Execute(SettingModel item) => _save.Execute(item);
     }
 }

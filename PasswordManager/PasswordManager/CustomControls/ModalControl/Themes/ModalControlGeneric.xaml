@@ -22,9 +22,9 @@
                                 </Grid.OpacityMask>
                                 <Border
                                     x:Name="border"
-                                    Background="White"
+                                    Background="{DynamicResource surfaceBrush}"
                                     CornerRadius="5" />
-                                <ContentControl Content="{TemplateBinding Content}" />
+                                <ContentControl Content="{TemplateBinding Content}" Foreground="{DynamicResource textBrush}" />
                             </Grid>
                             <Border.Effect>
                                 <DropShadowEffect

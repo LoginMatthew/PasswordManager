@@ -1,8 +1,9 @@
-﻿using PasswordManager.Commands;
+using PasswordManager.Commands;
 using PasswordManager.Commands.AddCommands;
 using PasswordManager.Services;
 using PasswordManager.Stores;
 using PasswordManager.ViewModels.PasswordViewModels.Components;
+using PasswordManager.ViewModels.PopUpViewModels;
 using System.Windows.Input;
 
 namespace PasswordManager.ViewModels.PasswordViewModels
@@ -49,6 +50,7 @@ namespace PasswordManager.ViewModels.PasswordViewModels
         public ICommand AddSiteCommand { get; }
         public ICommand SearchCommand { get; }
         public ICommand ReloadCommand { get; }
+        public ICommand ShowHelpCommand { get; }
 
         public PasswordViewModel(PasswordListStore passwordListStore, ViewModelBase passwordContentViewModel, INavigationService addSiteViewModel, ModalNavigationStore modalNavigationStore, INavigationService closeNavigationService)
         {
@@ -61,13 +63,15 @@ namespace PasswordManager.ViewModels.PasswordViewModels
             ReloadCommand = new LoadPasswordViewModelCommand(passwordListStore, (PasswordListViewModel)passwordContentViewModel);
             SearchCommand = new NavigateCommand(searchNavigationService);
             AddSiteCommand = new NavigateCommand(addSiteViewModel);
+            ShowHelpCommand = new NavigateCommand(new NavigationModalService<PageHelpViewModel>(modalNavigationStore,
+                () => new PageHelpViewModel("Passwords", ["PasswordsHelpEntries", "PasswordsHelpSearch", "PasswordsHelpCopy"], closeNavigationService)));
 
             (PasswordContent as PasswordListViewModel).PasswordListCollectionChanged += ChangedPasswordListDisplayedItem;
         }
 
         public void ChangedPasswordListDisplayedItem()
         {
-            NumberOfItmes = "Result: " + (PasswordContent as PasswordListViewModel).PasswordListItems.Count();
+            NumberOfItmes = string.Format(UiLanguage.Text("EntryCount"), (PasswordContent as PasswordListViewModel).PasswordListItems.Count);
         }
 
         public override void Dispose()

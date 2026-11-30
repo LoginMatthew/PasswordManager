@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -9,6 +9,6 @@ namespace PasswordManager.Domain.Models.Config
 {
     public class ThemeList : ObservableCollection<string>
     {
-        public ThemeList() : base(new[] { "ornage", "blue", "purple", "green" }) { }
+        public ThemeList() : base(new[] { "orange", "blue", "purple", "green", "dark" }) { }
     }
 }

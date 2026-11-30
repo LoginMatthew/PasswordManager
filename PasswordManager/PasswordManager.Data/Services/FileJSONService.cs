@@ -1,4 +1,4 @@
-﻿using PasswordManager.Domain.Models;
+using PasswordManager.Domain.Models;
 using System.IO;
 using System.Reflection;
 using System.Text.Json;
@@ -41,8 +41,7 @@ namespace PasswordManager.Data.Services
 
             dataList.Add(data);
 
-            using var fileStream = new FileStream(filePath, FileMode.Create, FileAccess.Write);
-            await JsonSerializer.SerializeAsync(fileStream, dataList, DefaultOptions);
+            await AtomicFile.Write(filePath, stream => JsonSerializer.SerializeAsync(stream, dataList, DefaultOptions));
         }
 
         public async Task WriteOutADataListRows(string folderName, string fileNameWithExtension, List<T> dataList)
@@ -52,8 +51,7 @@ namespace PasswordManager.Data.Services
 
             string filePath = GetFullPath(folderName, fileNameWithExtension);
 
-            using var fileStream = new FileStream(filePath, FileMode.Create, FileAccess.Write);
-            await JsonSerializer.SerializeAsync(fileStream, dataList, DefaultOptions);
+            await AtomicFile.Write(filePath, stream => JsonSerializer.SerializeAsync(stream, dataList, DefaultOptions));
         }
 
         public async Task<IEnumerable<T>> GetDataRows(string folderName, string fileNameWithExtension)

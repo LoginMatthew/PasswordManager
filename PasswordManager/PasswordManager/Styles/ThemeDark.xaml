@@ -1,0 +1,32 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Color x:Key="primaryBackColor1">#101826</Color>
+    <Color x:Key="primaryBackColor2">#1D2C43</Color>
+    <Color x:Key="winBorderColor1">#3E5973</Color>
+    <Color x:Key="winBorderColor2">#374A65</Color>
+    <Color x:Key="winBorderColor3">#486D80</Color>
+
+    <SolidColorBrush x:Key="textBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="mutedBrush" Color="#B2C1D3"/>
+    <SolidColorBrush x:Key="surfaceBrush" Color="#182637"/>
+    <SolidColorBrush x:Key="fieldBrush" Color="#111C2C"/>
+    <SolidColorBrush x:Key="borderBrush" Color="#61758D"/>
+    <SolidColorBrush x:Key="accentBrush" Color="#86DFD0"/>
+    <SolidColorBrush x:Key="accentHoverBrush" Color="#A5EBDF"/>
+    <SolidColorBrush x:Key="accentPressedBrush" Color="#64BFB0"/>
+    <SolidColorBrush x:Key="accentTextBrush" Color="#102532"/>
+    <SolidColorBrush x:Key="focusBrush" Color="#8DE7DA"/>
+    <SolidColorBrush x:Key="errorBrush" Color="#FFBCC7"/>
+    <SolidColorBrush x:Key="errorSurfaceBrush" Color="#462635"/>
+    <SolidColorBrush x:Key="successBrush" Color="#A2E8C4"/>
+    <SolidColorBrush x:Key="scrollTrackBrush" Color="#25374C"/>
+    <SolidColorBrush x:Key="scrollThumbBrush" Color="#748BA2"/>
+    <SolidColorBrush x:Key="titleColor" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="plainTextColor3" Color="#B2C1D3"/>
+    <SolidColorBrush x:Key="panelOverColor" Color="#253B51"/>
+    <SolidColorBrush x:Key="panelActiveColor" Color="#2D435D"/>
+    <SolidColorBrush x:Key="color1" Color="#B8A5FF"/>
+    <SolidColorBrush x:Key="color2" Color="#F0A4C9"/>
+    <SolidColorBrush x:Key="color3" Color="#F1C78C"/>
+    <SolidColorBrush x:Key="color4" Color="#9BD9EF"/>
+</ResourceDictionary>

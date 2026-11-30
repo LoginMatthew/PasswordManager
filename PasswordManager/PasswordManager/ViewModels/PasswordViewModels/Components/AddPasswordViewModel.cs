@@ -1,4 +1,4 @@
-﻿using PasswordManager.Commands;
+using PasswordManager.Commands;
 using PasswordManager.Commands.AddCommands;
 using PasswordManager.Services;
 using PasswordManager.Stores;
@@ -8,7 +8,7 @@ namespace PasswordManager.ViewModels.PasswordViewModels.Components
 {
     public class AddPasswordViewModel : ViewModelBase
     {
-        public string PageHeader => "Add new Site";
+        public string PageHeader => UiLanguage.Text("AddSite");
         public PasswordDetailFormViewModel ContentPasswordDetailFormViewModel { get; set; }
         public override ICommand CancelCommand { get; }
 
@@ -23,7 +23,7 @@ namespace PasswordManager.ViewModels.PasswordViewModels.Components
             passwordDetailFormViewModel.SetCommand(
                 new AddPasswordAsyncCommand(this, passwordListStore, closeNavigationService),
                 CancelCommand,
-                null,
+
                 new NavigateCommand(openPasswordGeneratorNavigation)
             );
 

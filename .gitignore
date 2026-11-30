@@ -5,3 +5,10 @@
 **/TestResults/
 *.user
 *.suo
+
+# Local data, settings and backups
+**/Setting/Setting.json
+**/Setting/.session.lock
+**/Setting/Setting.json.*.tmp
+**/Pwd Files/
+PasswordManagerArchive-*.zip

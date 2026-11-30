@@ -1,40 +1,38 @@
-﻿using PasswordManager.Data.Constants;
+using PasswordManager.Data.Constants;
 using PasswordManager.Data.Services;
 using PasswordManager.Domain.Commands;
 using PasswordManager.Domain.Models;
+using System.IO;
 
 namespace PasswordManager.Data.Commands.GetAllCommands
 {
-    //This will be implemented by the Data layer
-    public class GetSettingItemCommand : IGetItemWithSettingCommand<SettingModel>
+    public sealed class GetSettingItemCommand : IGetItemWithSettingCommand<SettingModel>
     {
-        private readonly IFileJSONService<SettingModel> _jsonService;
+        private readonly IFileJSONService<SettingModel> _json;
 
-        public GetSettingItemCommand(IFileJSONService<SettingModel> jsonService)
+        public GetSettingItemCommand(IFileJSONService<SettingModel> json)
         {
-            _jsonService = jsonService ?? throw new ArgumentNullException(nameof(jsonService));
+            this._json = json;
         }
 
-        public async Task<SettingModel> Execute(SettingModel settingModel = null)
+        public async Task<SettingModel> Execute(SettingModel? settingModel = null)
         {
-            string folderName = GlobalConstant.SettingFolderName;
-            string fileName = GlobalConstant.SettingFileName;
+            string path = Path.Combine(GlobalConstant.SettingFolderName, GlobalConstant.SettingFileName);
 
-            // Check if the required folder structure exists
-             HandlerFolderFile.CheckFolderStructuresWithUniqueName(folderName);
-
-            // If there is no settings file, or the default embedded setting should be used
-            if (!HandlerFolderFile.IsFileExistInGivenFolder(fileName, folderName) || (settingModel != null && settingModel.UseEmbeddedDefaultDataSetting))
+            try
             {
-                settingModel = EmbededSetting.GetDefaultEmbededData();
+                _ = File.GetAttributes(path);
             }
-            else
+            catch (Exception error) when (error is FileNotFoundException or DirectoryNotFoundException)
             {
-                // Load settings from JSON file
-                settingModel = await _jsonService.GetData(folderName, fileName);
+                return EmbededSetting.GetDefaultEmbededData();
             }
 
-            return settingModel;
+            var saved = await _json.GetData(GlobalConstant.SettingFolderName, GlobalConstant.SettingFileName)
+                ?? throw new InvalidDataException("The settings file is empty.");
+            PasswordStorage.ValidateSettings(saved);
+
+            return saved;
         }
     }
 }

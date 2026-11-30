@@ -1,59 +1,83 @@
-﻿<UserControl x:Class="PasswordManager.CustomControls.NavigationSide"
+<UserControl x:Class="PasswordManager.CustomControls.NavigationSide"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:converters="clr-namespace:PasswordManager.Converters"
              xmlns:enum="clr-namespace:PasswordManager.Enums"
-             mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="160">
+
     <UserControl.Resources>
-        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
-        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter2"/>
         <converters:RadioButtonConverter x:Key="RadioButtonConverter"/>
+
+        <Style x:Key="NavigationIcon" TargetType="Path" BasedOn="{StaticResource LineIcon}">
+            <Setter Property="Stroke" Value="{DynamicResource titleColor}"/>
+            <Setter Property="Margin" Value="13,0,9,0"/>
+        </Style>
+
+        <Style x:Key="NavigationLabel" TargetType="TextBlock" BasedOn="{StaticResource menuButtonText}">
+            <Setter Property="Foreground" Value="{DynamicResource titleColor}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Width" Value="99"/>
+        </Style>
     </UserControl.Resources>
-    
-    <Grid>
-        <StackPanel Orientation="Horizontal">
-            <StackPanel Orientation="Vertical" Width="160">
-                <TextBlock Text="Manager"
-                   Foreground="{StaticResource titleColor}"
+
+    <StackPanel Width="160">
+        <TextBlock Text="{DynamicResource L.Manager}"
+                   Foreground="{DynamicResource titleColor}"
                    FontSize="20"
                    FontFamily="Montserrat"
                    FontWeight="Bold"
-                   VerticalAlignment="Center"
+                   TextWrapping="Wrap"
                    Margin="20,20,10,20"/>
 
-                <RadioButton Style="{StaticResource menuButton}"
-                             ToolTip="Dashboard"
-                             Tag="{StaticResource color1}"
-                             IsChecked="{Binding NavigationSide, Converter={StaticResource RadioButtonConverter}, ConverterParameter={x:Static enum:NavigationEnum.Dashboard}, Mode=OneTime}"
-                             Command="{Binding NavigateToDashoardCommand}">
-                    <TextBlock Margin="20,0,0,0" HorizontalAlignment="Center" Text="Dashboard" Style="{StaticResource menuButtonText}"/>
-                </RadioButton>
-                <RadioButton Style="{StaticResource menuButton}"
-                             ToolTip="Passwords and theirs data"
-                             Tag="{StaticResource color2}"
-                             IsChecked="{Binding NavigationSide, Converter={StaticResource RadioButtonConverter}, ConverterParameter={x:Static enum:NavigationEnum.Password}}"
-                             Command="{Binding NavigatePasswordCommand}">
-                    <TextBlock Margin="20,0,0,0" HorizontalAlignment="Center" Text="Passwords" Style="{StaticResource menuButtonText}"/>
-                </RadioButton>
-                <RadioButton Style="{StaticResource menuButton}"
-                             ToolTip="Settings of the program and where passwords' data are stored and theirs setting"
-                             Tag="{StaticResource color3}"
-                             Command="{Binding NavigateSettingCommand}"
-                             IsChecked="{Binding NavigationSide, Converter={StaticResource RadioButtonConverter}, ConverterParameter={x:Static enum:NavigationEnum.Setting}}">
-                    <TextBlock Margin="20,0,0,0" HorizontalAlignment="Center" Text="Settings" Style="{StaticResource menuButtonText}"/>
-                </RadioButton>
-                <RadioButton Style="{StaticResource menuButton}"
-                             ToolTip="Information about the program"
-                             Tag="{StaticResource color4}"
-                             Command="{Binding NavigateAboutCommand}"
-                             IsChecked="{Binding NavigationSide, Converter={StaticResource RadioButtonConverter}, ConverterParameter={x:Static enum:NavigationEnum.About}}">
-                    <TextBlock Margin="20,0,0,0" HorizontalAlignment="Center" Text="About" Style="{StaticResource menuButtonText}"/>
-                </RadioButton>
+        <RadioButton Style="{StaticResource menuButton}"
+                     ToolTip="{DynamicResource L.Dashboard}"
+                     AutomationProperties.Name="{DynamicResource L.Dashboard}"
+                     Tag="{DynamicResource color1}"
+                     IsChecked="{Binding NavigationSide, Converter={StaticResource RadioButtonConverter}, ConverterParameter={x:Static enum:NavigationEnum.Dashboard}, Mode=OneTime}"
+                     Command="{Binding NavigateToDashoardCommand}">
+            <StackPanel Orientation="Horizontal">
+                <Path Data="{StaticResource DashboardIcon}" Style="{StaticResource NavigationIcon}"/>
+                <TextBlock Text="{DynamicResource L.Dashboard}" Style="{StaticResource NavigationLabel}"/>
             </StackPanel>
-        </StackPanel>
-    </Grid>
+        </RadioButton>
 
+        <RadioButton Style="{StaticResource menuButton}"
+                     ToolTip="{DynamicResource L.PasswordsTip}"
+                     AutomationProperties.Name="{DynamicResource L.Passwords}"
+                     Tag="{DynamicResource color2}"
+                     IsChecked="{Binding NavigationSide, Converter={StaticResource RadioButtonConverter}, ConverterParameter={x:Static enum:NavigationEnum.Password}}"
+                     Command="{Binding NavigatePasswordCommand}">
+            <StackPanel Orientation="Horizontal">
+                <Path Data="{StaticResource PasswordsIcon}" Style="{StaticResource NavigationIcon}"/>
+                <TextBlock Text="{DynamicResource L.Passwords}" Style="{StaticResource NavigationLabel}"/>
+            </StackPanel>
+        </RadioButton>
+
+        <RadioButton Style="{StaticResource menuButton}"
+                     ToolTip="{DynamicResource L.SettingsTip}"
+                     AutomationProperties.Name="{DynamicResource L.Settings}"
+                     Tag="{DynamicResource color3}"
+                     IsChecked="{Binding NavigationSide, Converter={StaticResource RadioButtonConverter}, ConverterParameter={x:Static enum:NavigationEnum.Setting}}"
+                     Command="{Binding NavigateSettingCommand}">
+            <StackPanel Orientation="Horizontal">
+                <Path Data="{StaticResource SettingsIcon}" Style="{StaticResource NavigationIcon}"/>
+                <TextBlock Text="{DynamicResource L.Settings}" Style="{StaticResource NavigationLabel}"/>
+            </StackPanel>
+        </RadioButton>
+
+        <RadioButton Style="{StaticResource menuButton}"
+                     ToolTip="{DynamicResource L.AboutTip}"
+                     AutomationProperties.Name="{DynamicResource L.About}"
+                     Tag="{DynamicResource color4}"
+                     IsChecked="{Binding NavigationSide, Converter={StaticResource RadioButtonConverter}, ConverterParameter={x:Static enum:NavigationEnum.About}}"
+                     Command="{Binding NavigateAboutCommand}">
+            <StackPanel Orientation="Horizontal">
+                <Path Data="{StaticResource AboutIcon}" Style="{StaticResource NavigationIcon}"/>
+                <TextBlock Text="{DynamicResource L.About}" Style="{StaticResource NavigationLabel}"/>
+            </StackPanel>
+        </RadioButton>
+    </StackPanel>
 </UserControl>

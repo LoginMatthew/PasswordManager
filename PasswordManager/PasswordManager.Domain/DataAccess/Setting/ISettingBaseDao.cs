@@ -1,4 +1,4 @@
-﻿using PasswordManager.Domain.Models;
+using PasswordManager.Domain.Models;
 
 namespace PasswordManager.Domain.DataAccess.Setting
 {
@@ -13,6 +13,6 @@ namespace PasswordManager.Domain.DataAccess.Setting
         Task<T> AddSetting(T item);
         Task<T> UpdatedSetting(T item);
         Task<bool> CompressData(SettingModel setting, string selectedFolder);
-        Task<bool> DeCompressData(string selectedFilePath, SettingModel settingModel);
+        Task<ArchiveImportResult> DeCompressData(string selectedFilePath, SettingModel settingModel, string? password = null);
     }
 }

@@ -1,88 +1,24 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 
 namespace PasswordManager.Constants
 {
-    class AppTheme
+    internal static class AppTheme
     {
-        /*
-
-         <ResourceDictionary Source = "/Styles/UIColors.xaml" />
-                < ResourceDictionary Source="/Styles/ControlStyles.xaml"/>
-                <ResourceDictionary Source = "/CustomControls/ModalControl/Themes/ModalControlGeneric.xaml" />
-                < ResourceDictionary Source="/CustomControls/LoadingSpinnerControl/Themes/LoadingSpinnerControlGeneric.xaml"/>
-                <ResourceDictionary Source = "/CustomControls/DropdownMenuControl/Themes/DropdownMenuControlGeneric.xaml" />*/
-        public static void ChangeToThemeBlue()
+        public static void Apply(string? theme)
         {
-            List<ResourceDictionary> themes = new List<ResourceDictionary>();
-            themes.Add(new ResourceDictionary() { Source = new Uri("Styles/UIColors.xaml", UriKind.Relative) });
-            themes.Add(new ResourceDictionary() { Source = new Uri("Styles/ThemeBlue.xaml", UriKind.Relative) });
-            themes.Add(new ResourceDictionary() { Source = new Uri("Styles/ControlStyles.xaml", UriKind.Relative) });
-            themes.Add(new ResourceDictionary() { Source = new Uri("CustomControls/ModalControl/Themes/ModalControlGeneric.xaml", UriKind.Relative) });
-            themes.Add(new ResourceDictionary() { Source = new Uri("CustomControls/LoadingSpinnerControl/Themes/LoadingSpinnerControlGeneric.xaml", UriKind.Relative) });
-            themes.Add(new ResourceDictionary() { Source = new Uri("CustomControls/DropdownMenuControl/Themes/DropdownMenuControlGeneric.xaml", UriKind.Relative) });
-
-            App.Current.Resources.Clear();
-            foreach (var theme in themes)
+            string name = theme?.ToLowerInvariant() switch
             {
-                App.Current.Resources.MergedDictionaries.Add(theme);
-            }
-        }
+                "orange" => "Orange",
+                "purple" => "Purple",
+                "green" => "Green",
+                "dark" => "Dark",
+                _ => "Blue"
+            };
 
-        public static void ChangeToThemeOrange()
-        {
-            List<ResourceDictionary> themes = new List<ResourceDictionary>();
-            themes.Add(new ResourceDictionary() { Source = new Uri("Styles/UIColors.xaml", UriKind.Relative) });
-            themes.Add(new ResourceDictionary() { Source = new Uri("Styles/ThemeOrange.xaml", UriKind.Relative) });
-            themes.Add(new ResourceDictionary() { Source = new Uri("Styles/ControlStyles.xaml", UriKind.Relative) });
-            themes.Add(new ResourceDictionary() { Source = new Uri("CustomControls/ModalControl/Themes/ModalControlGeneric.xaml", UriKind.Relative) });
-            themes.Add(new ResourceDictionary() { Source = new Uri("CustomControls/LoadingSpinnerControl/Themes/LoadingSpinnerControlGeneric.xaml", UriKind.Relative) });
-            themes.Add(new ResourceDictionary() { Source = new Uri("CustomControls/DropdownMenuControl/Themes/DropdownMenuControlGeneric.xaml", UriKind.Relative) });
-
-            App.Current.Resources.Clear();
-            foreach (var theme in themes)
-            {
-                App.Current.Resources.MergedDictionaries.Add(theme);
-            }
+            var dictionaries = Application.Current.Resources.MergedDictionaries;
+            dictionaries[1] = new ResourceDictionary { Source = new Uri($"/Styles/Theme{name}.xaml", UriKind.Relative) };
         }
 
 
-        public static void ChangeToThemePurple()
-        {
-            List<ResourceDictionary> themes = new List<ResourceDictionary>();
-            themes.Add(new ResourceDictionary() { Source = new Uri("Styles/UIColors.xaml", UriKind.Relative) });
-            themes.Add(new ResourceDictionary() { Source = new Uri("Styles/ThemePurple.xaml", UriKind.Relative) });
-            themes.Add(new ResourceDictionary() { Source = new Uri("Styles/ControlStyles.xaml", UriKind.Relative) });
-            themes.Add(new ResourceDictionary() { Source = new Uri("CustomControls/ModalControl/Themes/ModalControlGeneric.xaml", UriKind.Relative) });
-            themes.Add(new ResourceDictionary() { Source = new Uri("CustomControls/LoadingSpinnerControl/Themes/LoadingSpinnerControlGeneric.xaml", UriKind.Relative) });
-            themes.Add(new ResourceDictionary() { Source = new Uri("CustomControls/DropdownMenuControl/Themes/DropdownMenuControlGeneric.xaml", UriKind.Relative) });
-
-            App.Current.Resources.Clear();
-            foreach (var theme in themes)
-            {
-                App.Current.Resources.MergedDictionaries.Add(theme);
-            }
-        }
-
-        public static void ChangeToThemeGreen()
-        {
-            List<ResourceDictionary> themes = new List<ResourceDictionary>();
-            themes.Add(new ResourceDictionary() { Source = new Uri("Styles/UIColors.xaml", UriKind.Relative) });
-            themes.Add(new ResourceDictionary() { Source = new Uri("Styles/ThemeGreen.xaml", UriKind.Relative) });
-            themes.Add(new ResourceDictionary() { Source = new Uri("Styles/ControlStyles.xaml", UriKind.Relative) });
-            themes.Add(new ResourceDictionary() { Source = new Uri("CustomControls/ModalControl/Themes/ModalControlGeneric.xaml", UriKind.Relative) });
-            themes.Add(new ResourceDictionary() { Source = new Uri("CustomControls/LoadingSpinnerControl/Themes/LoadingSpinnerControlGeneric.xaml", UriKind.Relative) });
-            themes.Add(new ResourceDictionary() { Source = new Uri("CustomControls/DropdownMenuControl/Themes/DropdownMenuControlGeneric.xaml", UriKind.Relative) });
-
-            App.Current.Resources.Clear();
-            foreach (var theme in themes)
-            {
-                App.Current.Resources.MergedDictionaries.Add(theme);
-            }
-        }
     }
 }

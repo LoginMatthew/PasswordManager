@@ -1,8 +1,8 @@
-﻿using PasswordManager.Commands;
+using PasswordManager.Commands;
 using PasswordManager.Services;
 using PasswordManager.Stores;
 using System;
-using System.Linq;
+using System.Security.Cryptography;
 using System.Windows;
 using System.Windows.Input;
 
@@ -81,13 +81,14 @@ namespace PasswordManager.ViewModels.PasswordViewModels.Components
             const string special = "!@#$%&-_=+?";
 
             string baseChars = lower + upper + digits;
+
             if (IncludeSpecial)
                 baseChars += special;
 
-            var rnd = new Random();
+
             GeneratedPassword = new string(
                 Enumerable.Range(0, Length)
-                          .Select(_ => baseChars[rnd.Next(baseChars.Length)])
+                          .Select(_ => baseChars[RandomNumberGenerator.GetInt32(baseChars.Length)])
                           .ToArray());
 
             CopyStatus = "";
@@ -99,7 +100,7 @@ namespace PasswordManager.ViewModels.PasswordViewModels.Components
                 return;
 
             Clipboard.SetText(GeneratedPassword);
-            CopyStatus = "Copied!";
+            CopyStatus = UiLanguage.Text("Copied");
         }
 
     }

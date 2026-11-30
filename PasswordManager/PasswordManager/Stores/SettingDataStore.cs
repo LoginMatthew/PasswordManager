@@ -1,121 +1,76 @@
-﻿using PasswordManager.ViewModels;
+using PasswordManager.Data.Services;
+using PasswordManager.Domain.DataAccess.Setting;
 using PasswordManager.Domain.Models;
 using System.Collections.ObjectModel;
-using PasswordManager.Domain.DataAccess.Setting;
 
 namespace PasswordManager.Stores
 {
-    //Stores is power full not only for lazy inititalization but aslo for reactivity and keeping UI for updated
-    //managing applciaiton data in a centrelazied location and support reactivity to avoid still data on the UI
-    public class SettingDataStore : ViewModelBase
+    public sealed class SettingDataStore
     {
-        //Use lazy not to trigger always data if it is not needed.
-        //Lazy does that the initliazion happens only once.
-        private Lazy<Task> _initilaizeLazy;
-        private ObservableCollection<string> fileTypeList;
-        private ObservableCollection<string> encyptionDataList;
-        private ObservableCollection<string> themes;
-        private SettingDao settingDao;
+        private readonly SettingDao _settings;
+        private readonly VaultMigration _migration;
 
-        public event Action SettingsLoaded;
-        public event Action<SettingModel> SettingModelUpdatedAction;
-
-        /// <summary>
-        /// If the data file is changed then save the data into the new file
-        /// </summary>
-        public event Func<SettingModel, Task> ChangeInSettingFile;
-        public SettingModel Setting { get; set; }
-
-        public ObservableCollection<string> FileTypeList
+        public SettingDataStore(
+            ObservableCollection<string> encryptionTypes,
+            ObservableCollection<string> fileTypes,
+            ObservableCollection<string> themes,
+            SettingModel initialSetting,
+            SettingDao settings,
+            VaultMigration migration)
         {
-            get => fileTypeList;
-            set => fileTypeList = value;
+            EncyptionDataList = encryptionTypes;
+            FileTypeList = fileTypes;
+            Themes = themes;
+            Setting = initialSetting;
+            this._settings = settings;
+            this._migration = migration;
         }
+        public SettingModel Setting { get; private set; }
+        public ObservableCollection<string> FileTypeList { get; }
+        public ObservableCollection<string> Themes { get; }
+        public ObservableCollection<string> EncyptionDataList { get; }
+        internal SemaphoreSlim Operations { get; } = new(1, 1);
 
-        public ObservableCollection<string> Themes
+        public async Task Load() => Setting = await _settings.GetSetting(Setting);
+
+        public async Task UpdateSetting(SettingModel item) => Setting = await _settings.AddSetting(item);
+
+        public async Task<bool> CompressData(string folder)
         {
-            get => themes;
-            set => themes = value;
-        }
+            await Operations.WaitAsync();
 
-        public ObservableCollection<string> EncyptionDataList
-        {
-            get => encyptionDataList;
-            set => encyptionDataList = value;
-        }
-
-        public SettingDataStore(ObservableCollection<string> encyptionDataList, ObservableCollection<string> fileTypeList, ObservableCollection<string> themeList, SettingModel setting , SettingDao settingDao)
-        {
-            this.Setting = setting;
-            this.EncyptionDataList = encyptionDataList;
-            this.FileTypeList = fileTypeList;
-            this.settingDao = settingDao;
-            this.themes = themeList;
-
-            _initilaizeLazy = new Lazy<Task>(Initialize);
-        }
-
-        private void OnSettingUpdatedMode(SettingModel item) => SettingModelUpdatedAction?.Invoke(item);
-
-        public async Task Initialize()
-        {
-            this.Setting = await settingDao.GetSetting(this.Setting);
-
-            if (this.Setting.UseEmbeddedDefaultDataSetting)
-                this.Setting = await settingDao.AddSetting(this.Setting);                
-            
-            SettingsLoaded?.Invoke();
-        }
-
-        public async Task UpdateSetting(SettingModel item)
-        {
-            this.Setting = await settingDao.AddSetting(item);
-            OnSettingUpdatedMode(item);
-        }
-
-        public async Task UpdateTheme(string themeColor)
-        {
-            this.Setting.Theme = themeColor;
-            await settingDao.UpdatedSetting(this.Setting);
-            OnSettingUpdatedMode(this.Setting);
-        }
-
-        public async Task UpdateSetting(SettingModel newSetting, SettingModel oldSetting)
-        {
-            this.Setting = await settingDao.AddSetting(newSetting);
-            if (ChangeInSettingFile != null)
-                await ChangeInSettingFile.Invoke(oldSetting);
-        }
-
-        public async Task<bool> CompressData(string selectedFolder)
-        {
-            return await settingDao.CompressData(this.Setting, selectedFolder);
-        }
-
-        public async Task<bool> DeCompressData(string selectedFolder)
-        {
-            var resultSetting = await settingDao.DeCompressData(selectedFolder, this.Setting);
-
-            //To load Setting data instead of restart program
-            this.Setting.UseEmbeddedDefaultDataSetting = false;
-            await Initialize();
-
-            return resultSetting;
-        }
-
-        public async Task Load()
-        {
-            //The value is tha task what is the Initialize method
             try
             {
-                await _initilaizeLazy.Value;
+                await UpdateSetting(Setting);
+
+                return await _settings.CompressData(Setting, folder);
             }
-            catch (Exception)
+            finally
             {
-                //need it to reload the data page again
-                _initilaizeLazy = new Lazy<Task>(Initialize);
-                throw;
+                Operations.Release();
             }
+        }
+
+        public async Task<ArchiveImportResult> DeCompressData(string archive, string? password = null)
+        {
+            await Operations.WaitAsync();
+
+            try
+            {
+                return await _settings.DeCompressData(archive, Setting, password);
+            }
+            finally
+            {
+                Operations.Release();
+            }
+        }
+
+        internal async Task<bool> Apply(SettingModel next, byte[]? nextKey)
+        {
+            bool removedPreviousFile = await _migration.Save(Setting, next, nextKey);
+            Setting = next;
+
+            return removedPreviousFile;
         }
     }
 }

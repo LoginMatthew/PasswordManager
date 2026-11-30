@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using PasswordManager.Stores;
 using PasswordManager.ViewModels.PasswordViewModels.Components;
 using PasswordManager.Services;
@@ -25,9 +25,9 @@ namespace PasswordManager.Commands
             {
                 await passwordListStore.Load();
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                MessageBox.Show("Error in failed in loading\n" + e.ToString(), "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                viewModel.ErrorMessage = UiLanguage.Text("LoadEntriesFailed");
             }
 
             //"finally" part can be skipped

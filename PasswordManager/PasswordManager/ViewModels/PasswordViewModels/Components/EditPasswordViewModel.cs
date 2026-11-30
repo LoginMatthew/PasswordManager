@@ -1,4 +1,4 @@
-﻿
+
 using PasswordManager.Commands;
 using PasswordManager.Commands.UpdateCommands;
 using PasswordManager.Domain.Models;
@@ -10,7 +10,7 @@ namespace PasswordManager.ViewModels.PasswordViewModels.Components
 {
     public class EditPasswordViewModel : ViewModelBase
     {
-        public string PageHeader => "Edit Data";
+        public string PageHeader => UiLanguage.Text("EditData");
         public PasswordDetailFormViewModel ContentPasswordDetailFormViewModel { get; set; }
         public override ICommand CancelCommand { get; }
 
@@ -22,7 +22,7 @@ namespace PasswordManager.ViewModels.PasswordViewModels.Components
         {
             CancelCommand = new NavigateCommand(closeNavigationService);
 
-            var form = new PasswordDetailFormViewModel("Modify");
+            var form = new PasswordDetailFormViewModel("Save");
             form.Id = passwordModel.Id;
             form.Site = passwordModel.Site;
             form.Email = passwordModel.Email;
@@ -33,7 +33,7 @@ namespace PasswordManager.ViewModels.PasswordViewModels.Components
             form.SetCommand(
                 new UpdatePasswordAsyncCommand(this, closeNavigationService, passwordListStore),
                 CancelCommand,
-                new ReversePasswordCommand(passwordModel.Password, passwordListStore),
+
                 new NavigateCommand(openPasswordGeneratorNavigation)
             );
 

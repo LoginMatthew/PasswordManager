@@ -1,4 +1,5 @@
-﻿
+using PasswordManager.Services;
+
 using System.Windows.Input;
 
 namespace PasswordManager.ViewModels.PasswordViewModels.Components
@@ -19,7 +20,7 @@ namespace PasswordManager.ViewModels.PasswordViewModels.Components
             }
         }
 
-        public string HeaderContent => "Search";
+        public string HeaderContent => UiLanguage.Text("SearchSite");
         public ICommand SearchCommand => searchCommand;
         public override ICommand CancelCommand => cancelCommand;
 

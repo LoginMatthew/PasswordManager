@@ -1,4 +1,4 @@
-﻿using Microsoft.Windows.Themes;
+using Microsoft.Windows.Themes;
 using PasswordManager.Commands;
 using PasswordManager.Domain.Models;
 using PasswordManager.Services;
@@ -109,7 +109,7 @@ namespace PasswordManager.ViewModels.PasswordViewModels.Components
         private PasswordListItemViewModel CreatePasswordListItemViewModel(PasswordModel passwordModel) =>
          new PasswordListItemViewModel(passwordModel, closeNavigationService, modalNavigationStore, passwordListStore, isShowPassword);
 
-        private void UpdatedItemList(PasswordModel item, bool isEncryption)
+        private void UpdatedItemList(PasswordModel item)
         {
             PasswordListItemViewModel passwordListItemViewModel = passwordListItems.FirstOrDefault(x => x.PasswordModel.Id == item.Id);
 
@@ -117,8 +117,6 @@ namespace PasswordManager.ViewModels.PasswordViewModels.Components
             {
                 passwordListItems.Remove(passwordListItemViewModel);
 
-                if (isEncryption)
-                    passwordListItemViewModel.PasswordModel.Password = passwordListStore.Passwords.FirstOrDefault(x => x.Id == passwordListItemViewModel.PasswordModel.Id).Password;
 
                 passwordListItemViewModel.Update(item);
                 passwordListItemViewModel.IsShowPassword = isShowPassword;

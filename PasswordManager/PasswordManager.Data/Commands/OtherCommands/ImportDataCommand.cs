@@ -1,4 +1,4 @@
-﻿
+
 using PasswordManager.Data.Constants;
 using PasswordManager.Data.Services;
 using PasswordManager.Domain.Commands;
@@ -16,10 +16,10 @@ namespace PasswordManager.Data.Commands.OtherCommands
             _zipService = zipService ?? throw new ArgumentNullException(nameof(zipService));
         }
 
-        public async Task<bool> Execute(string selectedFolder, SettingModel settingModel)
+        public async Task<ArchiveImportResult> Execute(string selectedFolder, SettingModel settingModel, string? password = null)
         {
             // Decompress data from the selected folder
-            return await _zipService.DeCompressData(selectedFolder, settingModel);
+            return await _zipService.DeCompressData(selectedFolder, settingModel, password);
         }
     }
 }

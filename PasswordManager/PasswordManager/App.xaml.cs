@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using PasswordManager.Data.Commands.AddCommands;
 using PasswordManager.Data.Commands.DeleteCommands;
@@ -14,6 +14,7 @@ using PasswordManager.Domain.DataAccess.Password;
 using PasswordManager.Domain.DataAccess.Setting;
 using PasswordManager.Domain.Models;
 using PasswordManager.Domain.Models.Config;
+using PasswordManager.Localization;
 using PasswordManager.Services;
 using PasswordManager.Services.Encryption;
 using PasswordManager.Services.Encryption.PasswordManager.Services.Encryption;
@@ -25,6 +26,7 @@ using PasswordManager.ViewModels.PopUpViewModels;
 using PasswordManager.Views;
 using System.Collections.ObjectModel;
 using System.Windows;
+using System.IO;
 
 namespace PasswordManager
 {
@@ -35,7 +37,8 @@ namespace PasswordManager
     {
         //.net genereic host is doing more than dependency injection
         //It also handles app configuration with app settings like Json and other infrastructures like login, But This program is Handle own setting parts
-        private IHost host;
+        private readonly IHost host;
+        private FileStream? _sessionLock;
 
         public App()
         {
@@ -46,17 +49,20 @@ namespace PasswordManager
                 //The followings are registers as a singeltone since they store our application state.
                 //Register our services
 
-                service.AddScoped<FileTypeList>();
-                service.AddScoped<EncryptionTypeList>();
-                service.AddScoped<EncryptionTypeList>();
-                service.AddScoped<ThemeList>();
+                service.AddSingleton<FileTypeList>();
+                service.AddSingleton<EncryptionTypeList>();
+                service.AddSingleton<ThemeList>();
+                service.AddSingleton<Language>();
+                service.AddSingleton<VaultSettings>();
+                service.AddSingleton<VaultMigration>();
+                service.AddSingleton<SettingDao>(CreateSettingDao);
 
                 service.AddSingleton<NavigationStore>();
                 service.AddSingleton<ModalNavigationStore>();
                 service.AddSingleton<SettingModel>();
-                service.AddSingleton<SettingDataStore>(x => new SettingDataStore(x.GetRequiredService<EncryptionTypeList>(), x.GetRequiredService<FileTypeList>(), x.GetRequiredService<ThemeList>(), x.GetRequiredService<SettingModel>(), CreateSettingDao(x)));
+                service.AddSingleton<SettingDataStore>(x => new SettingDataStore(x.GetRequiredService<EncryptionTypeList>(), x.GetRequiredService<FileTypeList>(), x.GetRequiredService<ThemeList>(), x.GetRequiredService<SettingModel>(), x.GetRequiredService<SettingDao>(), x.GetRequiredService<VaultMigration>()));
                 service.AddSingleton<PasswordDao>((x) => CreatePasswordDao(x));
-                service.AddSingleton<PasswordListStore>((x) => new PasswordListStore( x.GetRequiredService<PasswordDao>(), x.GetRequiredService<SettingDataStore>()));
+                service.AddSingleton<PasswordListStore>((x) => new PasswordListStore( x.GetRequiredService<PasswordDao>(), x.GetRequiredService<SettingDataStore>(), x.GetRequiredService<IRandomGenerator>()));
 
                 service.AddSingleton<IGetAllItemWithSettingCommand<PasswordModel>, GetAllPasswordItemCommand>();
                 service.AddSingleton<IDeleteItemWithSettingCommand<PasswordModel>, DeletePasswordItemCommand>();
@@ -85,15 +91,17 @@ namespace PasswordManager
                 service.AddSingleton<IUpdateItemWithSettingCommand<PasswordModel>, UpdatePasswordItemCommand>();
                 service.AddSingleton<IReversePasswordCommand, ReversePasswordCommand>();
 
-                service.AddScoped<IRandomGenerator, RandomGenerator>();
+                service.AddSingleton<IRandomGenerator, RandomGenerator>();
                 service.AddSingleton<IZIPService, ZIPService>();
                 service.AddSingleton<IExportDataCommand, ExportDataCommand>();
                 service.AddSingleton<IImportDataCommand, ImportDataCommand>();
 
+                service.AddSingleton<VaultSession>();
+                service.AddSingleton<PasswordStorage>();
                 service.AddSingleton<IAesEncryptionService, AesEncryptionService>();
                 service.AddSingleton<IRijndaelEncryptionService, RijndaelEncryptionService>();
 
-                service.AddSingleton<SettingViewModel>(x => CreateSettingViewModel(x));
+                service.AddTransient<SettingViewModel>(x => CreateSettingViewModel(x));
                
                 //Not need a factory function because all the dependencies for the service are already registered in dependency injection
                 service.AddSingleton<CloseModalNavigationService>();
@@ -135,6 +143,20 @@ namespace PasswordManager
 
         protected void ApplicationStart(object sender, StartupEventArgs e)
         {
+            try
+            {
+                Directory.CreateDirectory("Setting");
+                _sessionLock = new FileStream(Path.Combine("Setting", ".session.lock"),
+                    FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+            }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+            {
+                MessageBox.Show(UiLanguage.Text("ProfileUnavailable"));
+                Shutdown();
+
+                return;
+            }
+
             host.Start();
             //One Solution --> register all navigation service into the provider to one by one
             //make sence to register multiple INavigationServices
@@ -164,9 +186,9 @@ namespace PasswordManager
 
         private SettingViewModel CreateSettingViewModel(IServiceProvider serviceProvider) =>
             new SettingViewModel(serviceProvider.GetRequiredService<SettingDataStore>(),
-                serviceProvider.GetRequiredService<PasswordListStore>(),
                 serviceProvider.GetRequiredService<CloseModalNavigationService>(),
-                serviceProvider.GetRequiredService<ModalNavigationStore>());
+                serviceProvider.GetRequiredService<ModalNavigationStore>(), serviceProvider.GetRequiredService<VaultSettings>(),
+                serviceProvider.GetRequiredService<Language>());
 
         private PasswordListViewModel CreatePasswordListViewModelLoad(IServiceProvider serviceProvider) =>
             PasswordListViewModel.LoadPasswordListViewModel(serviceProvider.GetRequiredService<PasswordListStore>(),
@@ -179,7 +201,8 @@ namespace PasswordManager
                 new CompositeNavigationService(serviceProvider.GetRequiredService<CloseModalNavigationService>(),
                 CreateDashBoardNavigationService(serviceProvider));
 
-            return new WelcomeViewModel(serviceProvider.GetRequiredService<SettingDataStore>(), navigationService, CreateNavigationSideModel(serviceProvider));
+            return new WelcomeViewModel(serviceProvider.GetRequiredService<SettingDataStore>(),
+                serviceProvider.GetRequiredService<VaultSession>(), serviceProvider.GetRequiredService<PasswordStorage>(), navigationService, serviceProvider.GetRequiredService<Language>());
         }
 
         private PasswordDetailFormViewModel CreateAddPasswordDetailFormViewModel(IServiceProvider serviceProvider) =>
@@ -244,6 +267,7 @@ namespace PasswordManager
         {
             host.StopAsync();
             host.Dispose();
+            _sessionLock?.Dispose();
         }
     }
 }

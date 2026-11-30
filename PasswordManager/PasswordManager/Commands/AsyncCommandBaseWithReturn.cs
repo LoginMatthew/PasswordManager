@@ -1,4 +1,4 @@
-﻿
+
 namespace PasswordManager.Commands
 {
     //Any class which extends this class should implements his own error handling
@@ -19,6 +19,7 @@ namespace PasswordManager.Commands
         public override async void Execute(object parameter)
         {
             IsExecuting = true;
+
             try
             {
                 await ExecuteAsync(parameter);
@@ -38,6 +39,7 @@ namespace PasswordManager.Commands
         {
             IsExecuting = true;
             object result = null;
+
             try
             {
                 result = await ExecuteWithReturnObjectAsync(parameter);

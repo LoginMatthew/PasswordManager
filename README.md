@@ -1,63 +1,98 @@
 # Password Manager
 
-A single-user password manager for Windows, built with WPF and .NET 8.
+A single-user password manager for Windows, built with WPF and .NET 8. I started the project in 2024 to practise C#, WPF and MVVM. **V0.45** adds SQLite, optional startup protection and support for six interface languages.
 
-## Why I built it
+## Download
 
-I wanted a simple password manager for my own use, with control over where my data is stored and whether it is encrypted. I also built it as a way to learn and practise C#, WPF, and the MVVM pattern.
-
-This project started in 2024, before I used AI tools for development. I returned to it in 2026 to fix issues, improve the settings save and update flow, and continue developing it. The current application version is **V0.44**.
+Published Windows x64 builds are listed under **Assets** on the [GitHub Releases page](https://github.com/LoginMatthew/PasswordManager/releases). Download the ZIP, extract it to a writable folder and run `PasswordManager.exe` from that folder. The release includes the .NET 8 Desktop Runtime.
 
 ## Features
 
-- Store a site's name or URL, username, email address, description, and password.
-- Save password records locally as JSON or text files.
-- Choose whether to encrypt the password data. The application offers symmetric AES and symmetric Rijndael options, or plain-text storage.
-- Use a generated encryption key or provide a custom 16-letter key.
-- Search saved entries by site.
-- Generate passwords and copy saved fields to the clipboard.
-- Change the application theme.
-- Export and import the settings and password data as an archive.
-- Use keyboard shortcuts: `Ctrl+F` to search, `Ctrl+N` to add a site, `Ctrl+R` to reload the password list, and `Esc` to cancel.
+- Store, search, edit and delete entries with a site, email, username, password and description.
+- Choose **JSON**, **TXT** or **SQLite** in Settings. Applying a format change migrates the active records and preserves their identifiers and creation dates.
+- Enable a **master password** in Settings. On the next launch, the password is required to unlock the application. With no master password configured, click **Start**.
+- Choose **English**, **Magyar**, **Deutsch**, **日本語**, **Español** or **Français** in Settings and click **Apply**. The application switches language immediately and remembers the selection.
+- Generate passwords, copy saved fields, change the theme and export or restore ZIP backups.
+- The home screen tiles resize with the window. The home screen and navigation menu share outline icons, and the Passwords toolbar uses matching icons for **New entry**, **Find entries** and **Reload**.
+- The redesigned startup screen shows the password field only when the vault is protected.
+- Choose **Dark** under **Settings → Theme** and apply it. The selected theme also applies to the startup screen after reopening.
+- Open **Help** on the Passwords or Settings page for a short guide. Settings highlights a mismatch as you enter or confirm a new master password.
+- Open **Project on GitHub** on the About page to find the source code, issues and releases.
+- Use **Ctrl+F** to search, **Ctrl+N** to add an entry, **Ctrl+R** to reload and **Esc** to cancel.
 
-## Data and current limitations
+## Screenshots
 
-The application is designed for one user's data and does not currently include login or registration. Password data is stored in local files. Encryption is optional, so records may also be stored as plain text.
+### Vault unlock
 
-Importing an archive replaces the current password data and settings. Keep a separate backup before importing. Input validation is basic; the add and edit forms do not accept spaces or semicolons in password fields.
+![Master password unlock screen showing an incorrect-password message](docs/screenshots/vault-unlock.png)
 
-## Requirements
+### Passwords
 
-- Windows
-- .NET 8 SDK
-- Visual Studio 2022 with WPF/.NET desktop development support (if building in Visual Studio)
+![Password list with masked passwords and the New entry dialog](docs/screenshots/passwords.png)
+
+### Settings
+
+![Settings for storage format, theme, language and master password protection](docs/screenshots/settings.png)
+
+## Using V0.45 with an existing profile
+
+1. Keep a backup of your V0.44 profile and extract V0.45 into a writable directory.
+2. To transfer the profile manually, copy the old `Setting` and `Pwd Files` folders into the extracted folder before launching. If the old profile uses a custom data path, update that path in the copied settings first. To restore from a V0.44 ZIP instead, launch the app and open **Settings → Backup and restore**.
+3. To migrate, select the new storage format and click **Apply**. To enable protection, tick **Require a master password at startup** and enter and confirm a password of at least 8 characters. Enter the same password in both fields.
+4. For a protected ZIP, enter the master password that was in effect when it was exported. The app checks the backup before activating it. A protected profile accepts only protected backups. Reopen the application after a successful restore.
+
+## Architecture
+
+| Project | Responsibility |
+| --- | --- |
+| `PasswordManager` | WPF views, view models, navigation, commands and localization |
+| `PasswordManager.Domain` | Models and data-access contracts |
+| `PasswordManager.Data` | Legacy JSON/TXT compatibility, SQLite CRUD and transactions, vault migration, encryption, and ZIP processing |
+| `PasswordManager.Tests` | xUnit tests for vault authentication, storage and ZIP restores |
+
+The startup screen loads the settings before enabling the Start or Unlock action. The data layer requires an unlocked session for protected storage. It uses PBKDF2-HMAC-SHA256 with a per-profile random salt to derive an AES-256-GCM key. The SQLite adapter stores each encrypted record as a BLOB, with its ID outside the ciphertext. Protected JSON and TXT store an encrypted document. Settings store the salt, iteration count and an authenticated verification value. The key stays in memory during the session and the master password cannot be recovered from the app.
+
+A migration writes the new vault before updating the active configuration, then removes the previous active file. When moving from SQLite to JSON or TXT, it clears the old database after the new configuration is saved and then removes the empty file when possible. Existing backup archives and files outside the migration are unaffected. ZIP restore keeps the previous data file for recovery. The legacy encryption options retain compatibility with V0.44 and store their separate encryption key with the profile. Use the master password for cryptographic protection at rest.
 
 ## Build
 
-From the repository root, build the solution with:
+Build the solution on Windows with the .NET 8 SDK.
 
 ```powershell
 dotnet build .\PasswordManager\PasswordManager\PasswordManager.sln
 ```
 
-Alternatively, open `PasswordManager\PasswordManager\PasswordManager.sln` in Visual Studio 2022 and build the solution.
+Publish a self-contained Windows x64 build with the following command.
 
-## Planned features
+```powershell
+dotnet publish .\PasswordManager\PasswordManager\PasswordManager.csproj -c Release -r win-x64 --self-contained true
+```
 
-These are ideas for future development and are not available in the current version:
+To distribute the build, upload the ZIP as a GitHub release asset. Release assets are stored separately from the repository's Git history. Framework-dependent builds require the **.NET 8 Desktop Runtime for Windows (x64)**.
 
-- Add login and registration.
-- Support additional storage options, such as MSSQL, MySQL, or XML.
-- Add backups to a user-selected location, with an option to schedule them.
-- Explore storing data on a server.
-- Add automated tests.
+## Tests
 
-## Architecture
+Run the tests from the repository root.
 
-The application is organized around the MVVM pattern, with separate presentation, domain, and data projects. It also uses dependency injection, hosting, generics, and reflection to keep parts of the application replaceable and easier to extend.
+```powershell
+dotnet test .\PasswordManager\PasswordManager\PasswordManager.sln
+```
+
+The xUnit tests use isolated data and exercise vault authentication, storage operations and plain and protected ZIP restores for JSON, TXT and SQLite.
+
+## Possible next improvements
+
+
+- Lock an open vault after inactivity and clear copied passwords from the clipboard after a short delay.
+- Add integration tests for storage migrations and interrupted saves.
+- Add a recovery screen for missing or damaged data files and a preview of archive metadata before import.
 
 ## Copyright and usage
 
-Copyright (c) 2024 LoginMatthew. All rights reserved.
+Copyright (c) 2024-2026 LoginMatthew. All rights reserved.
+
+The application icon was generated with AI.
+
+The interface translations were prepared with the help of an external translation tool.
 
 This repository is published for portfolio and viewing purposes. No license is granted to copy, modify, distribute, or otherwise reuse the project. Public GitHub repositories may still be viewed and forked through GitHub as allowed by GitHub's Terms of Service. Third-party components remain subject to their respective licenses.
