@@ -61,6 +61,8 @@ A migration writes the new vault before updating the active configuration, then 
 
 ## Build
 
+This project targets .NET 8 for local development on Windows. [Microsoft support for .NET 8](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core) ended on November 10, 2026. Upgrade to a supported .NET version before using the application in production.
+
 Build the solution on Windows with the .NET 8 SDK.
 
 ```powershell
