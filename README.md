@@ -2,9 +2,14 @@
 
 A single-user password manager for Windows, built with WPF and .NET 8. I started the project in 2024 to practise C#, WPF and MVVM. **V0.45** adds SQLite, optional startup protection and support for six interface languages.
 
-## Download
+## Important / Fontos / Wichtig / 重要 / Importante / Important
 
-Published Windows x64 builds are listed under **Assets** on the [GitHub Releases page](https://github.com/LoginMatthew/PasswordManager/releases). Download the ZIP, extract it to a writable folder and run `PasswordManager.exe` from that folder. The release includes the .NET 8 Desktop Runtime.
+- **English** — Use this portfolio project at your own risk. Test it with dummy data. Do not store real passwords. The interface was translated into several languages with the help of an external translation tool. Translations may contain errors.
+- **Magyar** — A portfólióprojektet csak saját felelősségedre használd. Próbáld ki tesztadatokkal, és ne tárolj benne valódi jelszavakat. A kezelőfelület több nyelvi változata külső fordítóprogram segítségével készült. A fordítások hibákat tartalmazhatnak.
+- **Deutsch** — Die Nutzung dieses Portfolioprojekts erfolgt auf eigene Gefahr. Verwende zum Testen nur Beispieldaten. Speichere keine echten Passwörter. Die Benutzeroberfläche wurde mithilfe eines externen Übersetzungsprogramms in mehrere Sprachen übersetzt. Die Übersetzungen können Fehler enthalten.
+- **日本語** — このポートフォリオ用のアプリは、自己責任でご利用ください。テストにはダミーデータを使用し、実際のパスワードは保存しないでください。画面の表示文言は外部の翻訳ツールを使って複数の言語に翻訳したため、誤訳が含まれる場合があります。
+- **Español** — Usa este proyecto de portafolio bajo tu propia responsabilidad. Utiliza datos ficticios para las pruebas y no guardes contraseñas reales. La interfaz se tradujo a varios idiomas con ayuda de una herramienta de traducción externa. Las traducciones pueden contener errores.
+- **Français** — Vous utilisez ce projet de portfolio à vos risques et périls. Faites vos essais avec des données fictives et ne stockez aucun mot de passe réel. L’interface a été traduite en plusieurs langues à l’aide d’un outil de traduction externe. Les traductions peuvent contenir des erreurs.
 
 ## Features
 
@@ -17,7 +22,7 @@ Published Windows x64 builds are listed under **Assets** on the [GitHub Releases
 - The redesigned startup screen shows the password field only when the vault is protected.
 - Choose **Dark** under **Settings → Theme** and apply it. The selected theme also applies to the startup screen after reopening.
 - Open **Help** on the Passwords or Settings page for a short guide. Settings highlights a mismatch as you enter or confirm a new master password.
-- Open **Project on GitHub** on the About page to find the source code, issues and releases.
+- Open **Project on GitHub** on the About page to find the source code and issues.
 - Use **Ctrl+F** to search, **Ctrl+N** to add an entry, **Ctrl+R** to reload and **Esc** to cancel.
 
 ## Screenshots
@@ -68,7 +73,7 @@ Publish a self-contained Windows x64 build with the following command.
 dotnet publish .\PasswordManager\PasswordManager\PasswordManager.csproj -c Release -r win-x64 --self-contained true
 ```
 
-To distribute the build, upload the ZIP as a GitHub release asset. Release assets are stored separately from the repository's Git history. Framework-dependent builds require the **.NET 8 Desktop Runtime for Windows (x64)**.
+Framework-dependent builds require the **.NET 8 Desktop Runtime for Windows (x64)**.
 
 ## Tests
 
@@ -87,12 +92,14 @@ The xUnit tests use isolated data and exercise vault authentication, storage ope
 - Add integration tests for storage migrations and interrupted saves.
 - Add a recovery screen for missing or damaged data files and a preview of archive metadata before import.
 
+## Credits
+
+The application icon was generated with AI.
+
 ## Copyright and usage
 
 Copyright (c) 2024-2026 LoginMatthew. All rights reserved.
 
-The application icon was generated with AI.
+This repository is published for portfolio and viewing purposes. This notice grants no additional license to copy, modify, distribute, or otherwise reuse LoginMatthew's original work.
 
-The interface translations were prepared with the help of an external translation tool.
-
-This repository is published for portfolio and viewing purposes. No license is granted to copy, modify, distribute, or otherwise reuse the project. Public GitHub repositories may still be viewed and forked through GitHub as allowed by GitHub's Terms of Service. Third-party components remain subject to their respective licenses.
+Rights under applicable law and [GitHub's Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#5-license-grant-to-other-users), including viewing and forking public repositories on GitHub, remain unaffected. Third-party components and assets remain subject to their respective licenses.
